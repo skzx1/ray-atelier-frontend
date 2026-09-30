@@ -1,0 +1,20 @@
+import {test,expect} from '@playwright/test';
+const baseURL=process.env.PLAYWRIGHT_BASE_URL||'http://127.0.0.1:3000';
+test('demo landing, both accounts, mobile and simulated payment',async({page,browser})=>{
+ await page.goto('/');await expect(page.locator('.demo-banner')).toContainText('ห้ามโอนเงินจริง');await expect(page.locator('.fish-card').first()).toBeVisible();
+ await expect(page.locator('.fish-image img').first()).not.toHaveAttribute('src','/ray.svg');
+ await page.screenshot({path:'test-results-public/landing-desktop.png',fullPage:true});
+ await page.setViewportSize({width:390,height:844});expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);await page.screenshot({path:'test-results-public/landing-mobile.png',fullPage:true});
+ await page.getByRole('button',{name:'ทดลองเป็นลูกค้า',exact:false}).click();await expect(page.getByTitle('ข้อมูลบัญชี')).toBeVisible();
+ await page.locator('.add-button:not(:disabled)').first().click();await page.getByRole('button',{name:'ตะกร้า',exact:true}).click();
+ await page.getByRole('button',{name:'ยืนยันรายการ',exact:false}).click();
+ const modal=page.getByRole('dialog');await modal.getByLabel('วันนัดหมาย').fill('2099-10-10');await modal.getByRole('button',{name:'ยืนยันและจองปลา',exact:false}).click();await expect(modal).not.toBeVisible();
+ const row=page.locator('.order-list tbody tr').first();const code=(await row.innerText()).match(/RAY-\d+/)![0];await row.getByRole('button',{name:'ดู '+code}).click();await modal.getByRole('button',{name:'แนบหลักฐานโอน',exact:false}).click();await expect(modal).toContainText('ไม่มีการโอนเงินจริง');await modal.getByRole('checkbox').check();await modal.getByRole('button',{name:'ส่งหลักฐานชำระจำลอง',exact:false}).click();await expect(modal).not.toBeVisible();
+ const headers={'Origin':baseURL,'X-Ray-Request':'1'};
+ expect((await page.request.post('/api/store',{headers,data:{action:'password',data:{current_password:'CustomerDemo2026!',new_password:'ChangedPassword2026!'}}})).status()).toBe(403);
+ const sellerContext=await browser.newContext({baseURL:baseURL});const seller=await sellerContext.newPage();await seller.goto('/');await seller.getByRole('button',{name:'ทดลองเป็นคนขาย',exact:false}).click();await expect(seller.locator('.metrics')).toBeVisible();
+ await seller.locator('.sidebar').getByRole('button',{name:/^ตรวจสอบการชำระเงิน/}).click();await seller.getByRole('button',{name:'ดู '+code}).click();await seller.getByRole('dialog').getByRole('button',{name:'ตรวจผ่าน',exact:true}).click();await seller.getByRole('dialog').getByRole('checkbox').check();await seller.getByRole('dialog').getByRole('button',{name:'ยืนยัน',exact:true}).click();await expect(seller.getByRole('dialog')).not.toBeVisible();
+ expect((await seller.request.post('/api/store',{headers,data:{action:'settings',data:{demo_mode:false}}})).status()).toBe(403);
+ await seller.locator('.sidebar').getByRole('button',{name:'ตั้งค่าร้านค้า',exact:true}).click();await expect(seller.locator('.settings-panel')).toContainText('DEMO-NO-TRANSFER');
+ await sellerContext.close();
+});

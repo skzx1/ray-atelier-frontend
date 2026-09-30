@@ -1,0 +1,56 @@
+# Ray Atelier Frontend
+
+หน้าเว็บระบบซื้อขายปลากระเบน Ray Atelier สร้างด้วย Next.js, React และ TypeScript
+
+Repository คู่กัน: https://github.com/skzx1/ray-atelier-backend
+
+## เริ่มใช้งาน
+
+ใช้ Node.js 22 ขึ้นไป เปิด backend ที่พอร์ต 4000 ก่อน แล้วรัน:
+
+```sh
+npm ci
+```
+
+คัดลอก `.env.example` เป็น `.env.local` โดยตั้ง `BACKEND_URL=http://127.0.0.1:4000` แล้วรัน `npm run dev`
+
+เปิด http://127.0.0.1:3000 มีหน้าร้าน `/` หน้าเข้าสู่ระบบ `/login` และสมัครสมาชิก `/register`
+
+Browser เรียก `/api/*` บนโดเมน frontend และ Next.js proxy ไป backend ตาม `BACKEND_URL` โดยคง cookie session และไฟล์ที่ได้รับผ่าน API ให้ตั้ง `APP_URL` ฝั่ง backend เป็น origin ของ frontend ให้ตรงกัน ไม่ต้องเปิด CORS กว้างและไม่ต้องใส่ database connection string ใน frontend
+
+## ตรวจโค้ดและ build
+
+```sh
+npm run typecheck
+npm run build
+```
+
+`BACKEND_URL` ต้องกำหนดก่อน build และต้อง build ใหม่เมื่อเปลี่ยนปลายทาง backend ค่าตัวแปรนี้ใช้บนเซิร์ฟเวอร์ ไม่ใช่ `NEXT_PUBLIC_*`
+
+## ทดสอบผ่านเบราว์เซอร์
+
+เปิด backend ด้วย `npm run demo` และ frontend ด้วย `npm run dev` ก่อน ตั้ง `TEST_SELLER_PASSWORD` เป็นรหัสคนขายจากไฟล์ `.local-data/demo-seller-access.txt` ที่ backend สร้างให้ (ห้ามนำไฟล์นี้เข้า Git) กำหนด `TEST_SELLER_USERNAME` ได้ถ้าไม่ได้ใช้ `owner`
+
+```sh
+npx playwright install chromium
+npm run test:e2e
+```
+
+สำหรับบัญชีสาธิตสาธารณะ ให้เปิด backend ด้วย `npm run demo:public` แทน แล้วรัน `npm run test:demo` ทั้งสองโหมดใช้ข้อมูล local เท่านั้น ตั้ง `PLAYWRIGHT_BASE_URL` ได้เมื่อเปลี่ยนพอร์ต frontend
+
+## Deploy
+
+สร้าง frontend project แยกจาก backend กำหนด `BACKEND_URL=https://your-backend.example` ใน build environment ของ frontend และตั้ง `APP_URL=https://your-frontend.example` ใน backend session cookie เป็น HttpOnly และถูกส่งผ่าน `/api` ของ frontend
+
+## โครงสร้าง
+
+- `src/app/` หน้าและ CSS
+- `src/components/` หน้าร้าน บัญชี คำสั่งซื้อ และฉากใต้น้ำ
+- `src/lib/types.ts` รูปแบบข้อมูล API และตัวช่วยแสดงผล
+- `src/lib/demo.ts` บัญชีสาธิตที่ตั้งใจแสดงสาธารณะ
+- `public/` ภาพประกอบและทรัพยากรที่หน้าเว็บใช้
+- `tests/` ชุดทดสอบ UI
+
+`types.ts` และ `demo.ts` เป็นสัญญาข้อมูลที่ใช้ร่วมกับ backend หากเปลี่ยนต้องปรับทั้งสอง repository ให้ตรงกัน
+
+ภาพธีมเป็นภาพประกอบ ลิงก์เครดิตอยู่ในส่วนท้ายเว็บ ไม่มีไฟล์รายงาน SA แผนภาพ สำรอง ฐานข้อมูลจริง หรือข้อมูลเข้าสู่ระบบส่วนตัวใน repository นี้
