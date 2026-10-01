@@ -2840,3 +2840,15 @@ tr:hover td {
     font-size: 23px;
   }
 }
+
+@theme inline {
+  --color-ink: var(--ink);
+  --color-brand: var(--green);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-paper: var(--paper);
+  --color-mint: var(--mint);
+  --color-gold: var(--gold);
+  --color-danger: var(--danger);
+  --font-sans: 'Poppins', 'Noto Sans Thai', Tahoma, sans-serif;
+}
