@@ -30,7 +30,7 @@ body {
 }
 
 .header .brand small {
-  color: #d2d9ff;
+  @apply text-[#d2d9ff];
 }
 
 .account-header .brand small {
@@ -718,7 +718,7 @@ body {
 }
 
 .brand small {
-  font-size: 10px;
+  @apply text-[length:10px];
 }
 
 .eyebrow {
@@ -1135,10 +1135,10 @@ footer>small {
     display: none;
   }
   .brand span {
-    font-size: 18px;
+    @apply text-[length:18px];
   }
   .brand small {
-    font-size: 8px;
+    @apply text-[length:8px];
   }
   .header-actions {
     gap: 3px;

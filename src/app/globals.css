@@ -153,30 +153,18 @@ small {
   z-index: 5;
 }
 
-.brand {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
-
 .brand img {
-  width: 43px;
-  height: 43px;
+  @apply w-[43px] h-[43px];
 }
 
 .brand span {
-  font-size: 22px;
-  font-weight: 800;
-  letter-spacing: -.6px;
+  @apply text-[length:22px];
+  @apply font-extrabold tracking-[-.6px];
 }
 
 .brand small {
-  display: block;
-  font-size: 8px;
-  font-weight: 600;
-  letter-spacing: 2.5px;
-  color: var(--muted);
-  line-height: 1.4;
+  @apply block text-[length:8px];
+  @apply font-semibold tracking-[2.5px] text-muted leading-[1.4];
 }
 
 .top-nav {
@@ -1896,7 +1884,7 @@ tr:hover td {
     height: 88px;
   }
   .brand span {
-    font-size: 19px;
+    @apply text-[length:19px];
   }
   .top-nav {
     gap: 20px;
@@ -1950,15 +1938,13 @@ tr:hover td {
     gap: 14px;
   }
   .brand img {
-    width: 35px;
-    height: 35px;
+    @apply w-[35px] h-[35px];
   }
   .brand span {
-    font-size: 18px;
+    @apply text-[length:18px];
   }
   .brand small {
-    font-size: 7px;
-    letter-spacing: 1.4px;
+    @apply text-[length:7px] tracking-[1.4px];
   }
   .top-nav {
     display: none;
