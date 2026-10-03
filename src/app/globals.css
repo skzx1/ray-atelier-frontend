@@ -141,16 +141,7 @@ small {
 }
 
 .header {
-  height: 100px;
-  padding: 0 5.5%;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 24px;
-  border-bottom: 1px solid var(--line);
-  background: #fff;
-  position: relative;
-  z-index: 5;
+  @apply h-[100px] p-[0_5.5%] flex items-center justify-between gap-[24px] [border-bottom:1px_solid_var(--line)] [background:#fff] relative z-[5];
 }
 
 .brand img {
@@ -168,30 +159,20 @@ small {
 }
 
 .top-nav {
-  display: flex;
-  gap: 30px;
+  @apply flex gap-[30px];
 }
 
 .top-nav button {
-  padding: 12px 0;
-  font-size: 13px;
-  color: var(--muted);
-  position: relative;
+  @apply p-[12px_0] text-[length:13px] text-muted relative;
 }
 
 .top-nav button.active {
-  color: var(--green);
-  font-weight: 700;
+  @apply text-brand font-bold;
 }
 
 .top-nav button.active:after {
   content: '';
-  height: 3px;
-  width: 18px;
-  background: var(--gold);
-  position: absolute;
-  bottom: 0;
-  left: calc(50% - 9px);
+  @apply h-[3px] w-[18px] [background:var(--gold)] absolute bottom-0 left-[calc(50%_-_9px)];
 }
 
 .header-actions {
@@ -1880,14 +1861,13 @@ tr:hover td {
     grid-template-columns: repeat(3,1fr);
   }
   .header {
-    padding: 0 4%;
-    height: 88px;
+    @apply p-[0_4%] h-[88px];
   }
   .brand span {
     @apply text-[length:19px];
   }
   .top-nav {
-    gap: 20px;
+    @apply gap-[20px];
   }
   .workspace {
     grid-template-columns: 210px 1fr;
@@ -1933,9 +1913,7 @@ tr:hover td {
 
 @media (max-width:760px) {
   .header {
-    height: 77px;
-    padding: 0 5%;
-    gap: 14px;
+    @apply h-[77px] p-[0_5%] gap-[14px];
   }
   .brand img {
     @apply w-[35px] h-[35px];
@@ -1947,7 +1925,7 @@ tr:hover td {
     @apply text-[length:7px] tracking-[1.4px];
   }
   .top-nav {
-    display: none;
+    @apply hidden;
   }
   .header-actions {
     gap: 5px;

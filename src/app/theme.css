@@ -18,9 +18,7 @@ body {
 }
 
 .header {
-  background: #5557b3;
-  border-color: #7375c4;
-  color: #fff;
+  @apply [background:#5557b3] border-[#7375c4] text-[#fff];
 }
 
 .account-header {
@@ -38,7 +36,7 @@ body {
 }
 
 .header a {
-  color: #fff;
+  @apply text-[#fff];
 }
 
 .account-header a {
@@ -46,15 +44,15 @@ body {
 }
 
 .top-nav button {
-  color: #e0e4ff;
+  @apply text-[#e0e4ff];
 }
 
 .top-nav button.active {
-  color: #fff;
+  @apply text-[#fff];
 }
 
 .top-nav button.active:after {
-  background: #bacfff;
+  @apply [background:#bacfff];
 }
 
 .header .icon-button:hover {
@@ -603,7 +601,7 @@ tr:hover td {
 
 @media (max-width:760px) {
   .header {
-    height: 80px;
+    @apply h-[80px];
   }
   .bag-button {
     padding: 8px 11px;
@@ -703,10 +701,7 @@ body {
 }
 
 .top-nav button {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  font-size: 15px;
+  @apply inline-flex items-center gap-[8px] text-[length:15px];
 }
 
 .login {
@@ -1125,7 +1120,7 @@ footer>small {
     @apply text-[length:15px];
   }
   .header {
-    gap: 9px;
+    @apply gap-[9px];
   }
   .login {
     font-size: 12px;
