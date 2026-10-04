@@ -56,18 +56,15 @@ body {
 }
 
 .header .icon-button:hover {
-  background: #7072c5;
+  @apply [background:#7072c5];
 }
 
 .bag-button {
-  background: #fff;
-  color: #4e4ea5;
-  border-radius: 24px;
+  @apply [background:#fff] text-[#4e4ea5] rounded-[24px];
 }
 
 .bag-button b {
-  background: #e9edff;
-  color: #5553b6;
+  @apply [background:#e9edff] text-[#5553b6];
 }
 
 .primary {
@@ -604,7 +601,7 @@ tr:hover td {
     @apply h-[80px];
   }
   .bag-button {
-    padding: 8px 11px;
+    @apply p-[8px_11px];
   }
   .ocean-hero {
     min-height: 690px;
@@ -705,11 +702,11 @@ body {
 }
 
 .login {
-  font-size: 14px;
+  @apply text-[length:14px];
 }
 
 .bag-button {
-  font-size: 14px;
+  @apply text-[length:14px];
 }
 
 .brand small {
@@ -1123,11 +1120,10 @@ footer>small {
     @apply gap-[9px];
   }
   .login {
-    font-size: 12px;
-    gap: 6px;
+    @apply text-[length:12px] gap-[6px];
   }
   .login>svg:last-child {
-    display: none;
+    @apply hidden;
   }
   .brand span {
     @apply text-[length:18px];
@@ -1136,7 +1132,7 @@ footer>small {
     @apply text-[length:8px];
   }
   .header-actions {
-    gap: 3px;
+    @apply gap-[3px];
   }
   .ocean-hero .hero-copy>p {
     font-size: 14px;
