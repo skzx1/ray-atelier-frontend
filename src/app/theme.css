@@ -124,35 +124,18 @@ body {
 }
 
 .ocean-hero {
-  position: relative;
-  isolation: isolate;
-  display: flex;
-  align-items: center;
-  max-width: none;
-  min-height: 650px;
-  margin: 0;
-  padding: 72px max(6%,calc((100vw - 1180px)/2)) 150px;
-  background: #6467be;
-  overflow: hidden;
+  @apply max-w-[none] min-h-[650px] m-0 p-[72px_max(6%,calc((100vw_-_1180px)/2))_150px] [background:#6467be];
 }
 
 .ocean-scene {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  max-width: none;
-  height: 100%;
-  object-fit: cover;
-  object-position: center 49%;
-  z-index: -2;
+  @apply absolute inset-0 w-full max-w-[none] h-full object-cover object-[center_49%] z-[-2];
 }
 
 .ocean-hero:before {
   content: '';
-  position: absolute;
-  inset: 0;
+  @apply absolute inset-0;
   background: linear-gradient(90deg,#393e911a 0%,#44499710 44%,transparent 70%);
-  z-index: -1;
+  @apply z-[-1];
 }
 
 .ocean-hero .hero-copy {
@@ -205,12 +188,7 @@ body {
 }
 
 .ocean-waves {
-  position: absolute;
-  bottom: -1px;
-  left: 0;
-  width: 100%;
-  height: 100px;
-  z-index: 2;
+  @apply absolute bottom-[-1px] left-0 w-full h-[100px] z-[2];
 }
 
 .demo-entry {
@@ -249,11 +227,11 @@ body {
 }
 
 .collection-count .live-dot {
-  background: #7a8cda;
+  @apply [background:#7a8cda];
 }
 
 .live-dot {
-  background: #7a8cda;
+  @apply [background:#7a8cda];
 }
 
 .filters select {
@@ -569,18 +547,17 @@ tr:hover td {
 
 @media (min-width:1700px) {
   .ocean-hero {
-    min-height: 720px;
+    @apply min-h-[720px];
   }
   .ocean-scene {
-    object-position: center 53%;
+    @apply object-[center_53%];
   }
 }
 
 @media (max-width:1100px) {
   .ocean-hero {
-    min-height: 610px;
-    padding-left: 6%;
-    padding-right: 6%;
+    @apply min-h-[610px] pl-[6%];
+    @apply pr-[6%];
   }
   .ocean-hero .hero-copy {
     width: 57%;
@@ -604,10 +581,7 @@ tr:hover td {
     @apply p-[8px_11px];
   }
   .ocean-hero {
-    min-height: 690px;
-    padding: 38px 6% 275px;
-    align-items: flex-start;
-    display: block;
+    @apply min-h-[690px] p-[38px_6%_275px] items-start block;
   }
   .ocean-hero .hero-copy {
     width: 100%;
@@ -633,18 +607,13 @@ tr:hover td {
     margin-bottom: 13px;
   }
   .ocean-scene {
-    width: 150%;
-    height: 75%;
-    left: -39%;
-    top: auto;
-    bottom: 0;
-    object-position: 73% 67%;
+    @apply w-[150%] h-[75%] left-[-39%] top-[auto] bottom-0 object-[73%_67%];
   }
   .ocean-hero:before {
     background: linear-gradient(180deg,#5c5fc2 0%,#5c5fc2 18%,transparent 57%);
   }
   .ocean-waves {
-    height: 55px;
+    @apply h-[55px];
   }
   .demo-entry {
     padding-top: 0;
@@ -1148,7 +1117,7 @@ footer>small {
     font-size: 11px;
   }
   .ocean-hero {
-    min-height: 725px;
+    @apply min-h-[725px];
   }
   .demo-entry>div>p {
     font-size: 12px;

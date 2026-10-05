@@ -276,13 +276,7 @@ small {
 }
 
 .hero {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 60px;
-  max-width: 1320px;
-  margin: 0 auto;
-  padding: 56px 5.5% 48px;
-  align-items: center;
+  @apply grid grid-cols-[1fr_1fr] gap-[60px] max-w-[1320px] m-[0_auto] p-[56px_5.5%_48px] items-center;
 }
 
 .hero-copy h1 {
@@ -323,60 +317,32 @@ small {
 }
 
 .hero-art {
-  position: relative;
-  overflow: hidden;
-  border-radius: 9px 65px 9px 9px;
-  background: #173f38;
-  aspect-ratio: 1.12;
+  @apply relative overflow-hidden rounded-[9px_65px_9px_9px] [background:#173f38] aspect-[1.12];
 }
 
 .hero-art>img {
-  height: 100%;
-  width: 100%;
-  object-fit: cover;
+  @apply h-full w-full object-cover;
   transform: scale(1.12);
 }
 
 .art-label {
-  position: absolute;
-  top: 24px;
-  left: 26px;
-  color: #e6e1cd;
-  font-size: 10px;
-  letter-spacing: 2px;
+  @apply absolute top-[24px] left-[26px] text-[#e6e1cd] text-[length:10px] tracking-[2px];
 }
 
 .art-label small {
-  font-size: 9px;
-  color: #9db9a9;
-  letter-spacing: 0;
+  @apply text-[length:9px] text-[#9db9a9] tracking-0;
 }
 
 .hero-tag {
-  position: absolute;
-  bottom: 19px;
-  left: 19px;
-  right: 19px;
-  background: #f4f6eeed;
-  border-radius: 7px;
-  padding: 16px;
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  font-size: 11px;
+  @apply absolute bottom-[19px] left-[19px] right-[19px] [background:#f4f6eeed] rounded-[7px] p-[16px] flex items-center gap-[10px] text-[length:11px];
 }
 
 .hero-tag svg {
-  margin-left: auto;
+  @apply ml-auto;
 }
 
 .live-dot {
-  display: inline-block;
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: #7e9e78;
-  flex-shrink: 0;
+  @apply inline-block w-[7px] h-[7px] rounded-[50%] [background:#7e9e78] shrink-0;
 }
 
 .service-strip {
@@ -1805,8 +1771,8 @@ tr:hover td {
 
 @media (min-width:1600px) {
   .hero {
-    padding-left: 30px;
-    padding-right: 30px;
+    @apply pl-[30px];
+    @apply pr-[30px];
   }
   .collection {
     padding-left: 30px;
@@ -1819,7 +1785,7 @@ tr:hover td {
 
 @media (max-width:1100px) {
   .hero {
-    gap: 35px;
+    @apply gap-[35px];
   }
   .fish-grid {
     grid-template-columns: repeat(3,1fr);
@@ -1907,9 +1873,7 @@ tr:hover td {
     @apply w-[30px] h-[30px];
   }
   .hero {
-    padding: 35px 5% 28px;
-    gap: 28px;
-    grid-template-columns: 1fr;
+    @apply p-[35px_5%_28px] gap-[28px] grid-cols-[1fr];
   }
   .hero-copy h1 {
     font-size: 39px;
@@ -1922,18 +1886,13 @@ tr:hover td {
     margin-top: 22px;
   }
   .hero-art {
-    aspect-ratio: 1.45;
-    border-top-right-radius: 50px;
+    @apply aspect-[1.45] rounded-tr-[50px];
   }
   .art-label {
-    top: 18px;
-    left: 18px;
+    @apply top-[18px] left-[18px];
   }
   .hero-tag {
-    bottom: 12px;
-    left: 12px;
-    right: 12px;
-    padding: 12px;
+    @apply bottom-[12px] left-[12px] right-[12px] p-[12px];
   }
   .service-strip {
     padding: 20px 5%;
