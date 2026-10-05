@@ -98,118 +98,96 @@
 
 @media (max-width:1100px) {
   .store-header {
-    height: 90px;
-    padding: 0 4%;
-    gap: 14px;
+    @apply h-[90px] p-[0_4%] gap-[14px];
   }
   .store-header .brand span {
-    font-size: 19px;
+    @apply text-[length:19px];
   }
   .store-header .brand small {
-    font-size: 8px;
+    @apply text-[length:8px];
   }
   .store-header .top-nav {
-    gap: 4px;
+    @apply gap-[4px];
   }
   .store-header .top-nav button {
-    font-size: 12px;
-    padding: 9px 10px;
+    @apply text-[length:12px] p-[9px_10px];
   }
   .store-header .header-actions {
-    gap: 6px;
+    @apply gap-[6px];
   }
   .store-header .login {
-    padding: 9px 12px;
-    font-size: 13px;
+    @apply p-[9px_12px] text-[length:13px];
   }
   .store-header .bag-button {
-    padding: 9px 12px;
+    @apply p-[9px_12px];
   }
 }
 
 @media (max-width:760px) {
   .store-header {
-    height: 82px;
-    padding: 0 5%;
-    gap: 8px;
+    @apply h-[82px] p-[0_5%] gap-[8px];
   }
   .store-header .brand {
-    gap: 9px;
+    @apply gap-[9px];
   }
   .store-header .brand span {
-    font-size: 17px;
+    @apply text-[length:17px];
   }
   .store-header .brand small {
-    font-size: 7px;
-    letter-spacing: 1.8px;
+    @apply text-[length:7px] tracking-[1.8px];
   }
   .store-header .brand img {
-    width: 34px;
-    height: 34px;
-    border-radius: 10px;
+    @apply w-[34px] h-[34px] rounded-[10px];
   }
   .store-header .header-actions {
-    gap: 4px;
+    @apply gap-[4px];
   }
   .store-header .header-actions>.icon-button {
-    width: 28px;
-    height: 30px;
-    border-color: transparent;
+    @apply w-[28px] h-[30px] border-[transparent];
   }
   .store-header .header-actions>.icon-button svg {
-    width: 18px;
-    height: 18px;
+    @apply w-[18px] h-[18px];
   }
   .store-header .login {
-    font-size: 12px;
-    padding: 8px 9px;
-    gap: 5px;
+    @apply text-[length:12px] p-[8px_9px] gap-[5px];
   }
   .store-header .login>svg {
-    width: 16px;
-    height: 16px;
+    @apply w-[16px] h-[16px];
   }
   .store-header .bag-button {
-    padding: 8px 10px;
-    gap: 6px;
-    font-size: 11px;
+    @apply p-[8px_10px] gap-[6px] text-[length:11px];
   }
   .store-header .bag-button b {
-    width: 17px;
-    height: 17px;
-    font-size: 9px;
+    @apply w-[17px] h-[17px] text-[length:9px];
   }
   .store-header .bag-button>svg {
-    width: 16px;
-    height: 16px;
+    @apply w-[16px] h-[16px];
   }
 }
 
 @media (max-width:360px) {
   .store-header {
-    padding: 0 4%;
-    gap: 5px;
+    @apply p-[0_4%] gap-[5px];
   }
   .store-header .brand {
-    gap: 6px;
+    @apply gap-[6px];
   }
   .store-header .brand span {
-    font-size: 15px;
+    @apply text-[length:15px];
   }
   .store-header .brand small {
-    font-size: 6px;
+    @apply text-[length:6px];
   }
   .store-header .header-actions {
-    gap: 2px;
+    @apply gap-[2px];
   }
   .store-header .header-actions>.icon-button {
-    width: 25px;
+    @apply w-[25px];
   }
   .store-header .login {
-    font-size: 11px;
-    padding: 7px;
+    @apply text-[length:11px] p-[7px];
   }
   .store-header .bag-button {
-    padding: 7px 8px;
+    @apply p-[7px_8px];
   }
 }
