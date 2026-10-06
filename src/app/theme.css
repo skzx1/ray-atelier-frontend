@@ -116,7 +116,7 @@ body {
 }
 
 .eyebrow {
-  color: #7272b3;
+  @apply text-[#7272b3];
 }
 
 .text-button {
@@ -139,36 +139,24 @@ body {
 }
 
 .ocean-hero .hero-copy {
-  max-width: 650px;
-  width: 53%;
-  position: relative;
-  z-index: 1;
+  @apply max-w-[650px] w-[53%] relative z-[1];
 }
 
 .ocean-hero .eyebrow {
-  color: #d2e2ff;
-  font-size: 11px;
-  letter-spacing: 3px;
+  @apply text-[#d2e2ff] text-[length:11px] tracking-[3px];
 }
 
 .ocean-hero .hero-copy h1 {
-  color: #d2e2ff;
-  font-size: clamp(36px,4.7vw,64px);
-  font-weight: 700;
-  letter-spacing: -1.5px;
-  line-height: 1.5;
+  @apply text-[#d2e2ff] text-[length:clamp(36px,4.7vw,64px)];
+  @apply font-bold tracking-[-1.5px] leading-[1.5];
 }
 
 .ocean-hero .hero-copy h1 em {
-  color: #fff;
-  font-weight: 500;
+  @apply text-[#fff] font-medium;
 }
 
 .ocean-hero .hero-copy>p {
-  color: #edf1ff;
-  max-width: 400px;
-  font-size: 14px;
-  line-height: 1.95;
+  @apply text-[#edf1ff] max-w-[400px] text-[length:14px] leading-[1.95];
 }
 
 .ocean-hero .primary {
@@ -180,11 +168,11 @@ body {
 }
 
 .ocean-hero .hero-assurance {
-  color: #fff;
+  @apply text-[#fff];
 }
 
 .ocean-hero .hero-assurance small {
-  color: #d7e3ff;
+  @apply text-[#d7e3ff];
 }
 
 .ocean-waves {
@@ -560,10 +548,10 @@ tr:hover td {
     @apply pr-[6%];
   }
   .ocean-hero .hero-copy {
-    width: 57%;
+    @apply w-[57%];
   }
   .ocean-hero .hero-copy h1 {
-    font-size: 48px;
+    @apply text-[length:48px];
   }
   .account-layout {
     gap: 35px;
@@ -584,27 +572,22 @@ tr:hover td {
     @apply min-h-[690px] p-[38px_6%_275px] items-start block;
   }
   .ocean-hero .hero-copy {
-    width: 100%;
-    max-width: 450px;
+    @apply w-full max-w-[450px];
   }
   .ocean-hero .hero-copy h1 {
-    font-size: 39px;
+    @apply text-[length:39px];
   }
   .ocean-hero .hero-copy>p {
-    font-size: 12px;
-    max-width: 340px;
-    margin-top: 15px;
+    @apply text-[length:12px] max-w-[340px] mt-[15px];
   }
   .ocean-hero .hero-copy .primary {
     @apply p-[11px_20px] text-[length:12px];
   }
   .ocean-hero .hero-assurance {
-    margin-top: 18px;
+    @apply mt-[18px];
   }
   .ocean-hero .eyebrow {
-    font-size: 9px;
-    letter-spacing: 2px;
-    margin-bottom: 13px;
+    @apply text-[length:9px] tracking-[2px] mb-[13px];
   }
   .ocean-scene {
     @apply w-[150%] h-[75%] left-[-39%] top-[auto] bottom-0 object-[73%_67%];
@@ -683,7 +666,7 @@ body {
 }
 
 .eyebrow {
-  font-size: 12px;
+  @apply text-[length:12px];
 }
 
 .primary {
@@ -707,8 +690,7 @@ body {
 }
 
 .ocean-hero .hero-copy>p {
-  font-size: 16px;
-  max-width: 450px;
+  @apply text-[length:16px] max-w-[450px];
 }
 
 .ocean-hero .primary {
@@ -716,11 +698,11 @@ body {
 }
 
 .hero-assurance {
-  font-size: 13px;
+  @apply text-[length:13px];
 }
 
 .hero-assurance small {
-  font-size: 12px;
+  @apply text-[length:12px];
 }
 
 .demo-entry>div>p {
@@ -1104,17 +1086,16 @@ footer>small {
     @apply gap-[3px];
   }
   .ocean-hero .hero-copy>p {
-    font-size: 14px;
-    max-width: 350px;
+    @apply text-[length:14px] max-w-[350px];
   }
   .ocean-hero .hero-copy .primary {
     @apply text-[length:14px];
   }
   .hero-assurance {
-    font-size: 12px;
+    @apply text-[length:12px];
   }
   .hero-assurance small {
-    font-size: 11px;
+    @apply text-[length:11px];
   }
   .ocean-hero {
     @apply min-h-[725px];

@@ -259,20 +259,12 @@ small {
 }
 
 .eyebrow {
-  font-size: 10px;
-  letter-spacing: 2.5px;
-  font-weight: 700;
-  display: flex;
-  gap: 10px;
-  align-items: center;
-  color: #6b786c;
-  margin-bottom: 19px;
+  @apply text-[length:10px] tracking-[2.5px];
+  @apply font-bold text-[#6b786c] mb-[19px];
 }
 
 .eyebrow>span {
-  width: 22px;
-  height: 1px;
-  background: var(--gold);
+  @apply w-[22px] h-[1px] [background:var(--gold)];
 }
 
 .hero {
@@ -280,22 +272,15 @@ small {
 }
 
 .hero-copy h1 {
-  font-size: clamp(32px,3.7vw,52px);
-  letter-spacing: -1.5px;
-  line-height: 1.45;
+  @apply text-[length:clamp(32px,3.7vw,52px)] tracking-[-1.5px] leading-[1.45];
 }
 
 .hero-copy h1 em {
-  color: #607c65;
-  font-style: normal;
+  @apply text-[#607c65] not-italic;
 }
 
 .hero-copy>p {
-  color: var(--muted);
-  margin: 22px 0 28px;
-  max-width: 350px;
-  font-size: 14px;
-  line-height: 1.9;
+  @apply text-muted m-[22px_0_28px] max-w-[350px] text-[length:14px] leading-[1.9];
 }
 
 .hero .primary {
@@ -303,17 +288,11 @@ small {
 }
 
 .hero-assurance {
-  display: flex;
-  gap: 12px;
-  align-items: center;
-  margin-top: 29px;
-  color: #4c6455;
-  font-size: 11px;
+  @apply mt-[29px] text-[#4c6455] text-[length:11px];
 }
 
 .hero-assurance small {
-  font-size: 10px;
-  color: var(--muted);
+  @apply text-[length:10px] text-muted;
 }
 
 .hero-art {
@@ -384,7 +363,7 @@ small {
 }
 
 .section-title .eyebrow {
-  margin-bottom: 7px;
+  @apply mb-[7px];
 }
 
 .section-title h2 {
@@ -591,7 +570,7 @@ small {
 }
 
 .how .eyebrow {
-  margin-bottom: 11px;
+  @apply mb-[11px];
 }
 
 .how h2 {
@@ -753,8 +732,7 @@ footer>small {
 }
 
 .workspace-title .eyebrow {
-  margin-bottom: 9px;
-  font-size: 9px;
+  @apply mb-[9px] text-[length:9px];
 }
 
 .workspace-title h1 {
@@ -1876,14 +1854,13 @@ tr:hover td {
     @apply p-[35px_5%_28px] gap-[28px] grid-cols-[1fr];
   }
   .hero-copy h1 {
-    font-size: 39px;
+    @apply text-[length:39px];
   }
   .hero-copy>p {
-    font-size: 12px;
-    margin: 17px 0 23px;
+    @apply text-[length:12px] m-[17px_0_23px];
   }
   .hero-assurance {
-    margin-top: 22px;
+    @apply mt-[22px];
   }
   .hero-art {
     @apply aspect-[1.45] rounded-tr-[50px];
@@ -1995,7 +1972,7 @@ tr:hover td {
     font-size: 23px;
   }
   .how .eyebrow {
-    font-size: 8px;
+    @apply text-[length:8px];
   }
   .how-step>span {
     font-size: 24px;
@@ -2070,7 +2047,7 @@ tr:hover td {
     @apply p-[9px_13px] text-[length:10px] whitespace-nowrap;
   }
   .workspace-title .eyebrow {
-    font-size: 8px;
+    @apply text-[length:8px];
   }
   .metrics {
     gap: 12px;
