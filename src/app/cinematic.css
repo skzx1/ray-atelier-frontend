@@ -595,39 +595,32 @@
 }
 
 .current-light {
-  position: absolute;
-  top: -30%;
-  height: 155%;
-  width: 18%;
+  @apply absolute top-[-30%] h-[155%] w-[18%];
   background: linear-gradient(180deg,#e4f7ff50,#e4f7ff12 60%,transparent);
   transform: rotate(-23deg);
   transform-origin: top;
-  opacity: .4;
+  @apply opacity-[.4];
   will-change: translate,opacity;
 }
 
 .current-light-0 {
-  left: 5%;
-  width: 10%;
+  @apply left-[5%] w-[10%];
 }
 
 .current-light-1 {
-  left: 43%;
-  width: 21%;
+  @apply left-[43%] w-[21%];
 }
 
 .current-light-2 {
-  left: 77%;
-  width: 8%;
+  @apply left-[77%] w-[8%];
 }
 
 .current-caustic {
-  position: absolute;
-  inset: 27% -10% -15%;
+  @apply absolute inset-[27%_-10%_-15%];
   background: repeating-radial-gradient(ellipse at 50% 90%,transparent 0 45px,#d8efff60 48px,transparent 53px 93px);
   mask-image: linear-gradient(transparent,#0009);
   transform: scaleY(.4) rotate(-8deg);
-  opacity: .15;
+  @apply opacity-[.15];
   will-change: translate,opacity;
 }
 
@@ -679,9 +672,9 @@
     width: 75px;
   }
   .current-caustic {
-    inset: 42% -40% -15%;
+    @apply inset-[42%_-40%_-15%];
   }
   .current-light-1 {
-    width: 28%;
+    @apply w-[28%];
   }
 }
