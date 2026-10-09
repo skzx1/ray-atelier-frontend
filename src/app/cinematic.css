@@ -541,7 +541,7 @@
 
 @media (prefers-reduced-motion:reduce) {
   .motion-toggle {
-    display: flex;
+    @apply flex;
   }
 }
 
