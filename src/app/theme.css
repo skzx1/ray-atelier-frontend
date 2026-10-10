@@ -184,17 +184,16 @@ body {
 }
 
 .demo-account {
-  background: #f7f7ff;
-  border-color: #e0e2f3;
-  border-radius: 18px;
+  @apply [background:#f7f7ff] border-[#e0e2f3];
+  @apply rounded-[18px];
 }
 
 .seller-demo {
-  background: #edf0ff;
+  @apply [background:#edf0ff];
 }
 
 .demo-account code {
-  color: #5352a4;
+  @apply text-[#5352a4];
 }
 
 .demo-entry h2 {
@@ -604,7 +603,7 @@ tr:hover td {
     @apply text-[length:22px];
   }
   .demo-account {
-    border-radius: 14px;
+    @apply rounded-[14px];
   }
   .fish-card {
     border-radius: 13px;
@@ -708,24 +707,23 @@ body {
 }
 
 .demo-account>strong {
-  font-size: 19px;
+  @apply text-[length:19px];
 }
 
 .demo-account code {
-  font-size: 14px;
+  @apply text-[length:14px];
 }
 
 .demo-account>small {
-  font-size: 12px;
+  @apply text-[length:12px];
 }
 
 .demo-account>button {
-  font-size: 13px;
+  @apply text-[length:13px];
 }
 
 .demo-account>svg {
-  width: 30px;
-  height: 30px;
+  @apply w-[30px] h-[30px];
 }
 
 .service-strip {
@@ -1050,7 +1048,7 @@ td small {
 }
 
 .demo-banner {
-  font-size: 12px;
+  @apply text-[length:12px];
 }
 
 footer {
@@ -1102,18 +1100,16 @@ footer>small {
     @apply text-[length:12px];
   }
   .demo-account>strong {
-    font-size: 16px;
+    @apply text-[length:16px];
   }
   .demo-account code {
-    font-size: 12px;
+    @apply text-[length:12px];
   }
   .demo-account>small {
-    font-size: 11px;
-    line-height: 1.8;
+    @apply text-[length:11px] leading-[1.8];
   }
   .demo-account>button {
-    font-size: 12px;
-    flex-wrap: wrap;
+    @apply text-[length:12px] flex-wrap;
   }
   .service-strip {
     font-size: 12px;
@@ -1319,7 +1315,7 @@ footer>small {
     font-size: 13px;
   }
   .demo-banner {
-    font-size: 11px;
+    @apply text-[length:11px];
   }
   .service-strip>span {
     font-size: 12px;
