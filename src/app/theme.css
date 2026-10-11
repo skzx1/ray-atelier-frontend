@@ -231,26 +231,24 @@ body {
 }
 
 .fish-card {
-  border-color: #e3e5f3;
-  border-radius: 16px;
+  @apply border-[#e3e5f3];
+  @apply rounded-[16px];
 }
 
 .fish-card:hover {
-  box-shadow: 0 15px 35px #5452a112;
+  @apply [box-shadow:0_15px_35px_#5452a112];
 }
 
 .fish-overline {
-  color: #807db4;
+  @apply text-[#807db4];
 }
 
 .add-button {
-  background: #edf0ff;
-  color: #6560b6;
-  border-radius: 50%;
+  @apply [background:#edf0ff] text-[#6560b6] rounded-[50%];
 }
 
 .add-button:hover {
-  background: #dce1ff;
+  @apply [background:#dce1ff];
 }
 
 .fish-id {
@@ -468,7 +466,7 @@ tr:hover td {
 
 .skeleton {
   background: linear-gradient(110deg,#eff0fb 8%,#fafaff 18%,#eff0fb 33%);
-  background-size: 200% 100%;
+  @apply [background-size:200%_100%];
 }
 
 .account-page {
@@ -604,7 +602,7 @@ tr:hover td {
     @apply rounded-[14px];
   }
   .fish-card {
-    border-radius: 13px;
+    @apply rounded-[13px];
   }
   .how {
     padding-top: 35px;
@@ -745,28 +743,27 @@ body {
 }
 
 .fish-title {
-  font-size: 18px;
+  @apply text-[length:18px];
 }
 
 .fish-overline {
-  font-size: 10px;
+  @apply text-[length:10px];
 }
 
 .fish-content>p {
-  font-size: 13px;
+  @apply text-[length:13px];
 }
 
 .fish-bottom {
-  gap: 8px;
-  flex-wrap: wrap;
+  @apply gap-[8px] flex-wrap;
 }
 
 .fish-bottom strong {
-  font-size: 19px;
+  @apply text-[length:19px];
 }
 
 .fish-bottom .add-button {
-  margin-left: auto;
+  @apply ml-auto;
 }
 
 .fish-id {
@@ -785,18 +782,15 @@ body {
 }
 
 .fish-meta {
-  flex-wrap: wrap;
-  gap: 8px;
+  @apply flex-wrap gap-[8px];
 }
 
 .fish-meta>span {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
+  @apply inline-flex items-center gap-[4px];
 }
 
 .fish-meta svg {
-  flex-shrink: 0;
+  @apply shrink-0;
 }
 
 .how>div>p {
@@ -1124,20 +1118,19 @@ footer>small {
     @apply text-[length:13px];
   }
   .fish-title {
-    font-size: 15px;
+    @apply text-[length:15px];
   }
   .fish-content {
-    padding: 15px 12px;
+    @apply p-[15px_12px];
   }
   .fish-content>p {
-    font-size: 11px;
-    gap: 6px;
+    @apply text-[length:11px] gap-[6px];
   }
   .fish-meta>span {
-    gap: 3px;
+    @apply gap-[3px];
   }
   .fish-bottom strong {
-    font-size: 16px;
+    @apply text-[length:16px];
   }
   .fish-id {
     font-size: 8px;
@@ -1163,8 +1156,7 @@ footer>small {
     font-size: 9px;
   }
   .fish-overline {
-    font-size: 8px;
-    letter-spacing: .7px;
+    @apply text-[length:8px] tracking-[.7px];
   }
   .how h2 {
     font-size: 24px;
