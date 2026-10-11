@@ -201,15 +201,15 @@ body {
 }
 
 .section-title h2 {
-  color: #4d4b9b;
+  @apply text-[#4d4b9b];
 }
 
 .service-strip {
-  color: #6b6890;
+  @apply text-[#6b6890];
 }
 
 .collection {
-  padding-top: 52px;
+  @apply pt-[52px];
 }
 
 .collection-count .live-dot {
@@ -221,15 +221,13 @@ body {
 }
 
 .filters select {
-  color: #68648c;
-  border-color: #e0e2f2;
-  border-radius: 12px;
+  @apply text-[#68648c] border-[#e0e2f2];
+  @apply rounded-[12px];
 }
 
 .search {
-  color: #68648c;
-  border-color: #e0e2f2;
-  border-radius: 12px;
+  @apply text-[#68648c] border-[#e0e2f2];
+  @apply rounded-[12px];
 }
 
 .fish-card {
@@ -727,23 +725,23 @@ body {
 }
 
 .service-strip {
-  font-size: 13px;
+  @apply text-[length:13px];
 }
 
 .section-title p {
-  font-size: 14px;
+  @apply text-[length:14px];
 }
 
 .collection-count {
-  font-size: 14px;
+  @apply text-[length:14px];
 }
 
 .search input {
-  font-size: 14px;
+  @apply text-[length:14px];
 }
 
 .filters select {
-  font-size: 14px;
+  @apply text-[length:14px];
 }
 
 .fish-title {
@@ -837,14 +835,8 @@ body {
 }
 
 .heading-symbol {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  background: #e8ecff;
-  color: #6560b4;
-  border: 1px solid #dce1fa;
-  border-radius: 14px;
-  flex-shrink: 0;
+  @apply inline-flex items-center justify-center [background:#e8ecff] text-[#6560b4] [border:1px_solid_#dce1fa];
+  @apply rounded-[14px] shrink-0;
 }
 
 .account-symbol {
@@ -864,14 +856,7 @@ body {
 }
 
 .heading-symbol {
-  width: 44px;
-  height: 44px;
-}
-
-.icon-heading {
-  display: flex;
-  align-items: center;
-  gap: 12px;
+  @apply w-[44px] h-[44px];
 }
 
 .account-symbol {
@@ -1112,34 +1097,31 @@ footer>small {
     @apply text-[length:12px] flex-wrap;
   }
   .service-strip {
-    font-size: 12px;
+    @apply text-[length:12px];
   }
   .section-title {
-    gap: 12px;
-    flex-wrap: wrap;
+    @apply gap-[12px] flex-wrap;
   }
   .section-title p {
-    font-size: 12px;
+    @apply text-[length:12px];
   }
   .collection-count {
-    font-size: 12px;
+    @apply text-[length:12px];
   }
   .collection-count {
-    margin-top: 0;
+    @apply mt-0;
   }
   .heading-symbol {
-    width: 38px;
-    height: 38px;
-    border-radius: 11px;
+    @apply w-[38px] h-[38px] rounded-[11px];
   }
   .icon-heading {
-    gap: 9px;
+    @apply gap-[9px];
   }
   .filters select {
-    font-size: 13px;
+    @apply text-[length:13px];
   }
   .search input {
-    font-size: 13px;
+    @apply text-[length:13px];
   }
   .fish-title {
     font-size: 15px;
@@ -1318,7 +1300,7 @@ footer>small {
     @apply text-[length:11px];
   }
   .service-strip>span {
-    font-size: 12px;
+    @apply text-[length:12px];
   }
   footer>p {
     font-size: 12px;
