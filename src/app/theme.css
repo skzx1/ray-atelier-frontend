@@ -268,24 +268,23 @@ body {
 }
 
 .how {
-  background: #f1f3ff;
-  position: relative;
+  @apply [background:#f1f3ff] relative;
 }
 
 .how h2 {
-  color: #4d4b9b;
+  @apply text-[#4d4b9b];
 }
 
 .how-step>span {
-  color: #aba8d8;
+  @apply text-[#aba8d8];
 }
 
 .how-step h3 {
-  color: #56509b;
+  @apply text-[#56509b];
 }
 
 .how-step p {
-  color: #777295;
+  @apply text-[#777295];
 }
 
 footer {
@@ -602,7 +601,7 @@ tr:hover td {
     @apply rounded-[13px];
   }
   .how {
-    padding-top: 35px;
+    @apply pt-[35px];
   }
   .account-layout {
     padding: 30px 5% 45px;
@@ -788,38 +787,24 @@ body {
 }
 
 .how>div>p {
-  font-size: 13px;
+  @apply text-[length:13px];
 }
 
 .how-step p {
-  font-size: 13px;
+  @apply text-[length:13px];
 }
 
 .how-step h3 {
-  font-size: 16px;
-}
-
-.how-step-top {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
+  @apply text-[length:16px];
 }
 
 .step-number {
-  font-size: 32px;
-  color: #9690c9;
+  @apply text-[length:32px] text-[#9690c9];
 }
 
 .step-icon {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  background: #e8ecff;
-  color: #6560b4;
-  border: 1px solid #dce1fa;
-  border-radius: 14px;
-  flex-shrink: 0;
+  @apply inline-flex items-center justify-center [background:#e8ecff] text-[#6560b4] [border:1px_solid_#dce1fa];
+  @apply rounded-[14px] shrink-0;
 }
 
 .heading-symbol {
@@ -839,8 +824,7 @@ body {
 }
 
 .step-icon {
-  width: 53px;
-  height: 53px;
+  @apply w-[53px] h-[53px];
 }
 
 .heading-symbol {
@@ -1145,27 +1129,25 @@ footer>small {
     @apply text-[length:8px] tracking-[.7px];
   }
   .how h2 {
-    font-size: 24px;
+    @apply text-[length:24px];
   }
   .how>div>p {
-    font-size: 12px;
+    @apply text-[length:12px];
   }
   .how-step p {
-    font-size: 12px;
+    @apply text-[length:12px];
   }
   .how-step h3 {
-    font-size: 14px;
+    @apply text-[length:14px];
   }
   .step-icon {
-    width: 44px;
-    height: 44px;
+    @apply w-[44px] h-[44px];
   }
   .step-icon svg {
-    width: 23px;
-    height: 23px;
+    @apply w-[23px] h-[23px];
   }
   .step-number {
-    font-size: 28px;
+    @apply text-[length:28px];
   }
   .account-header>.text-button {
     font-size: 12px;
