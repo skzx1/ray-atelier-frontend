@@ -300,7 +300,7 @@ footer {
 }
 
 .workspace {
-  background: #f5f6ff;
+  @apply [background:#f5f6ff];
 }
 
 .sidebar>button.selected {
@@ -893,7 +893,7 @@ body {
 }
 
 .workspace-title p {
-  font-size: 14px;
+  @apply text-[length:14px];
 }
 
 .metric>div {
@@ -1173,7 +1173,7 @@ footer>small {
     margin-bottom: 16px;
   }
   .workspace-title p {
-    font-size: 12px;
+    @apply text-[length:12px];
   }
   .sidebar>button {
     font-size: 13px;
