@@ -494,41 +494,31 @@ small {
 }
 
 footer {
-  margin-top: 0;
-  padding: 36px 5.5%;
-  display: flex;
-  align-items: center;
-  gap: 30px;
-  border-top: 1px solid var(--line);
-  font-size: 11px;
-  color: var(--muted);
+  @apply mt-0 p-[36px_5.5%] flex items-center gap-[30px] [border-top:1px_solid_var(--line)] text-[length:11px] text-muted;
 }
 
 footer .brand {
-  margin-right: auto;
+  @apply mr-auto;
 }
 
 footer .brand img {
-  width: 33px;
-  height: 33px;
+  @apply w-[33px] h-[33px];
 }
 
 footer .brand span {
-  font-size: 17px;
+  @apply text-[length:17px];
 }
 
 footer .brand small {
-  font-size: 7px;
+  @apply text-[length:7px];
 }
 
 footer>a {
-  display: flex;
-  gap: 8px;
-  align-items: center;
+  @apply flex gap-[8px] items-center;
 }
 
 footer>small {
-  font-size: 9px;
+  @apply text-[length:9px];
 }
 
 .workspace {
@@ -1694,10 +1684,10 @@ tr:hover td {
     grid-template-columns: 1fr;
   }
   footer {
-    flex-wrap: wrap;
+    @apply flex-wrap;
   }
   footer>p {
-    max-width: 250px;
+    @apply max-w-[250px];
   }
   td {
     @apply p-[15px_16px];
@@ -1844,18 +1834,16 @@ tr:hover td {
     @apply text-[length:10px];
   }
   footer {
-    padding: 27px 5%;
-    gap: 17px;
+    @apply p-[27px_5%] gap-[17px];
   }
   footer .brand {
-    width: 100%;
+    @apply w-full;
   }
   footer>p {
-    max-width: 100%;
-    font-size: 10px;
+    @apply max-w-full text-[length:10px];
   }
   footer>small {
-    margin-left: auto;
+    @apply ml-auto;
   }
   .workspace {
     display: block;
