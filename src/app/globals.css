@@ -636,31 +636,20 @@ footer>small {
 }
 
 .quick-grid {
-  display: grid;
-  grid-template-columns: repeat(3,1fr);
-  gap: 18px;
-  margin-bottom: 27px;
+  @apply grid-cols-[repeat(3,1fr)] gap-[18px] mb-[27px];
 }
 
 .quick-grid button {
-  padding: 17px 20px;
-  text-align: left;
-  border: 1px solid var(--line);
-  border-radius: 10px;
-  background: #edf2e8;
-  display: flex;
-  gap: 15px;
-  align-items: center;
-  font-size: 11px;
+  @apply p-[17px_20px] text-left [border:1px_solid_var(--line)];
+  @apply rounded-[10px] [background:#edf2e8] flex gap-[15px] items-center text-[length:11px];
 }
 
 .quick-grid strong {
-  margin-left: auto;
-  font-size: 21px;
+  @apply ml-auto text-[length:21px];
 }
 
 .quick-grid svg {
-  color: #73916b;
+  @apply text-[#73916b];
 }
 
 .table-wrap {
@@ -1858,14 +1847,13 @@ tr:hover td {
     @apply text-[length:8px];
   }
   .quick-grid {
-    grid-template-columns: 1fr;
-    gap: 9px;
+    @apply grid-cols-[1fr] gap-[9px];
   }
   .quick-grid button {
-    padding: 12px 16px;
+    @apply p-[12px_16px];
   }
   .quick-grid strong {
-    font-size: 18px;
+    @apply text-[length:18px];
   }
   .panel-title {
     padding: 19px 18px;
