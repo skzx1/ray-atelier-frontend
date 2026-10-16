@@ -919,11 +919,11 @@ td small {
 }
 
 .tab-row button {
-  font-size: 13px;
+  @apply text-[length:13px];
 }
 
 .pagination {
-  font-size: 13px;
+  @apply text-[length:13px];
 }
 
 .fish-specs {
@@ -1203,7 +1203,7 @@ footer>small {
     @apply text-[length:12px];
   }
   .pagination {
-    font-size: 12px;
+    @apply text-[length:12px];
   }
   .fish-specs {
     font-size: 12px;
