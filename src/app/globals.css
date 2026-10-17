@@ -829,44 +829,35 @@ tr:hover td {
 }
 
 .cart-summary {
-  padding: 25px;
+  @apply p-[25px];
 }
 
 .cart-summary h3 {
-  font-size: 17px;
+  @apply text-[length:17px];
 }
 
 .cart-summary dl {
-  display: grid;
-  grid-template-columns: 1fr auto;
-  gap: 12px;
-  font-size: 12px;
-  margin: 23px 0;
+  @apply grid grid-cols-[1fr_auto] gap-[12px] text-[length:12px] m-[23px_0];
 }
 
 .total {
-  display: grid;
-  grid-template-columns: 1fr auto;
-  gap: 12px;
-  font-size: 12px;
-  margin: 23px 0;
+  @apply grid grid-cols-[1fr_auto] gap-[12px] text-[length:12px] m-[23px_0];
 }
 
 .cart-summary dt {
-  color: var(--muted);
+  @apply text-muted;
 }
 
 .cart-summary dd {
-  margin: 0;
+  @apply m-0;
 }
 
 .total {
-  padding-top: 20px;
-  border-top: 1px solid var(--line);
+  @apply pt-[20px] [border-top:1px_solid_var(--line)];
 }
 
 .total strong {
-  font-size: 18px;
+  @apply text-[length:18px];
 }
 
 .hint {
@@ -1513,7 +1504,7 @@ tr:hover td {
     @apply grid-cols-[1fr];
   }
   .cart-summary {
-    max-width: 500px;
+    @apply max-w-[500px];
   }
   .how {
     @apply gap-[30px] p-[42px_5.5%];
@@ -1796,7 +1787,7 @@ tr:hover td {
     @apply w-[24px];
   }
   .cart-summary {
-    padding: 22px;
+    @apply p-[22px];
   }
   .species-grid {
     grid-template-columns: 1fr;
