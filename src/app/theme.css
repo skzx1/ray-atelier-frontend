@@ -426,12 +426,11 @@ tr:hover td {
 }
 
 .notice.unread {
-  background: #f3f4ff;
+  @apply [background:#f3f4ff];
 }
 
 .notice-icon {
-  background: #e8ecff;
-  color: #625bb1;
+  @apply [background:#e8ecff] text-[#625bb1];
 }
 
 .check-line input {
@@ -966,11 +965,11 @@ td small {
 }
 
 .notice strong {
-  font-size: 14px;
+  @apply text-[length:14px];
 }
 
 .notice small {
-  font-size: 12px;
+  @apply text-[length:12px];
 }
 
 .toast {
@@ -1222,7 +1221,7 @@ footer>small {
     font-size: 10px;
   }
   .notice strong {
-    font-size: 13px;
+    @apply text-[length:13px];
   }
   .toast {
     font-size: 13px;

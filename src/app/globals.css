@@ -868,44 +868,28 @@ tr:hover td {
 }
 
 .notice {
-  padding: 23px;
-  width: 100%;
-  display: flex;
-  align-items: center;
-  gap: 18px;
-  border-bottom: 1px solid var(--line);
-  text-align: left;
+  @apply p-[23px] [border-bottom:1px_solid_var(--line)];
 }
 
 .notice.unread {
-  background: #f5f8ef;
+  @apply [background:#f5f8ef];
 }
 
 .notice-icon {
-  background: var(--mint);
-  width: 42px;
-  height: 42px;
-  border-radius: 50%;
-  display: grid;
-  place-items: center;
-  flex-shrink: 0;
+  @apply [background:var(--mint)] w-[42px] h-[42px] rounded-[50%];
 }
 
 .notice>span:nth-child(2) {
-  flex: 1;
+  @apply flex-1;
 }
 
 .notice strong {
-  font-size: 12px;
-  font-weight: 600;
-  display: block;
+  @apply text-[length:12px];
+  @apply font-semibold block;
 }
 
 .notice small {
-  display: block;
-  font-size: 10px;
-  color: var(--muted);
-  margin-top: 6px;
+  @apply block text-[length:10px] text-muted mt-[6px];
 }
 
 .species-grid {
@@ -1859,14 +1843,13 @@ tr:hover td {
     font-size: 12px;
   }
   .notice {
-    padding: 18px;
-    gap: 12px;
+    @apply p-[18px] gap-[12px];
   }
   .notice strong {
-    font-size: 11px;
+    @apply text-[length:11px];
   }
   .notice small {
-    font-size: 9px;
+    @apply text-[length:9px];
   }
   .error-banner {
     font-size: 12px;
