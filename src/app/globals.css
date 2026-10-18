@@ -893,32 +893,23 @@ tr:hover td {
 }
 
 .species-grid {
-  display: grid;
-  grid-template-columns: repeat(3,1fr);
-  gap: 20px;
+  @apply grid-cols-[repeat(3,1fr)] gap-[20px];
 }
 
 .species-card {
-  padding: 25px;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
+  @apply p-[25px];
 }
 
 .species-card svg {
-  color: #98a989;
+  @apply text-[#98a989];
 }
 
 .species-card h3 {
-  font-size: 17px;
-  margin: 20px 0 12px;
+  @apply text-[length:17px] m-[20px_0_12px];
 }
 
 .species-card p {
-  font-size: 11px;
-  color: var(--muted);
-  margin-bottom: 22px;
-  flex: 1;
+  @apply text-[length:11px] text-muted mb-[22px] flex-1;
 }
 
 .two-columns {
@@ -1494,7 +1485,7 @@ tr:hover td {
     @apply gap-[30px] p-[42px_5.5%];
   }
   .species-grid {
-    grid-template-columns: repeat(2,1fr);
+    @apply grid-cols-[repeat(2,1fr)];
   }
   .two-columns {
     grid-template-columns: 1fr;
@@ -1774,10 +1765,10 @@ tr:hover td {
     @apply p-[22px];
   }
   .species-grid {
-    grid-template-columns: 1fr;
+    @apply grid-cols-[1fr];
   }
   .species-card {
-    padding: 22px;
+    @apply p-[22px];
   }
   .form-panel {
     padding: 22px;
