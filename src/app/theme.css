@@ -85,34 +85,30 @@ body {
 }
 
 .field input {
-  border-color: #dfe1f3;
-  color: var(--ink);
-  border-radius: 9px;
+  @apply border-[#dfe1f3] text-ink;
+  @apply rounded-[9px];
 }
 
 .field select {
-  border-color: #dfe1f3;
-  color: var(--ink);
-  border-radius: 9px;
+  @apply border-[#dfe1f3] text-ink;
+  @apply rounded-[9px];
 }
 
 .field textarea {
-  border-color: #dfe1f3;
-  color: var(--ink);
-  border-radius: 9px;
+  @apply border-[#dfe1f3] text-ink;
+  @apply rounded-[9px];
 }
 
 .field>span {
-  color: #514d78;
+  @apply text-[#514d78];
 }
 
 .field i {
-  color: #7777c9;
+  @apply text-[#7777c9];
 }
 
 .field input[type=file]::file-selector-button {
-  background: #edefff;
-  color: #5553b6;
+  @apply [background:#edefff] text-[#5553b6];
 }
 
 .eyebrow {
@@ -814,27 +810,23 @@ body {
 }
 
 .field>span {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  font-size: 14px;
+  @apply flex items-center gap-[6px] text-[length:14px];
 }
 
 .field>span svg {
-  color: #8781c2;
-  flex-shrink: 0;
+  @apply text-[#8781c2] shrink-0;
 }
 
 .field input {
-  font-size: 15px;
+  @apply text-[length:15px];
 }
 
 .field select {
-  font-size: 15px;
+  @apply text-[length:15px];
 }
 
 .field textarea {
-  font-size: 15px;
+  @apply text-[length:15px];
 }
 
 .account-card>p:not(.switch) {
@@ -854,7 +846,7 @@ body {
 }
 
 .hint {
-  font-size: 13px;
+  @apply text-[length:13px];
 }
 
 .check-line {
@@ -1134,19 +1126,19 @@ footer>small {
     font-size: 13px;
   }
   .field>span {
-    font-size: 14px;
+    @apply text-[length:14px];
   }
   .modal-body .field>span {
-    font-size: 14px;
+    @apply text-[length:14px];
   }
   .field input {
-    font-size: 16px;
+    @apply text-[length:16px];
   }
   .field select {
-    font-size: 16px;
+    @apply text-[length:16px];
   }
   .field textarea {
-    font-size: 16px;
+    @apply text-[length:16px];
   }
   .account-symbol {
     width: 49px;
@@ -1190,7 +1182,7 @@ footer>small {
     font-size: 12px;
   }
   .hint {
-    font-size: 12px;
+    @apply text-[length:12px];
   }
   .note {
     @apply text-[length:12px];
