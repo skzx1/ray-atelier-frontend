@@ -910,10 +910,7 @@ tr:hover td {
 }
 
 .two-columns {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 24px;
-  align-items: start;
+  @apply grid-cols-[1fr_1fr] gap-[24px] [align-items:start];
 }
 
 .form-panel {
@@ -962,26 +959,15 @@ tr:hover td {
 }
 
 .form-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 0 18px;
+  @apply grid-cols-[1fr_1fr] gap-[0_18px];
 }
 
 .check-line {
-  display: flex;
-  align-items: flex-start;
-  gap: 10px;
-  margin: 20px 0;
-  font-size: 12px;
-  color: #63705b;
+  @apply m-[20px_0] text-[length:12px] text-[#63705b];
 }
 
 .check-line input {
-  accent-color: var(--green);
-  width: 16px;
-  height: 16px;
-  margin-top: 3px;
-  flex-shrink: 0;
+  @apply [accent-color:var(--green)] w-[16px] h-[16px] mt-[3px] shrink-0;
 }
 
 .schedule-row {
@@ -1448,7 +1434,7 @@ tr:hover td {
     @apply grid-cols-[repeat(2,1fr)];
   }
   .two-columns {
-    grid-template-columns: 1fr;
+    @apply grid-cols-[1fr];
   }
   footer {
     @apply flex-wrap;
@@ -1734,7 +1720,7 @@ tr:hover td {
     @apply p-[22px];
   }
   .form-grid {
-    gap: 0 12px;
+    @apply gap-[0_12px];
   }
   .schedule-row {
     padding: 16px;
