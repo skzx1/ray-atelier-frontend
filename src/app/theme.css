@@ -917,14 +917,11 @@ td small {
 }
 
 .fish-specs {
-  font-size: 13px;
-  flex-wrap: wrap;
+  @apply text-[length:13px] flex-wrap;
 }
 
 .fish-specs>span {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
+  @apply inline-flex items-center gap-[7px];
 }
 
 .modal-header p {
@@ -1196,8 +1193,7 @@ footer>small {
     @apply text-[length:12px];
   }
   .fish-specs {
-    font-size: 12px;
-    gap: 8px;
+    @apply text-[length:12px] gap-[8px];
   }
   .modal-header p {
     @apply text-[length:12px];
