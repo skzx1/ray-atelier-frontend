@@ -1101,14 +1101,8 @@ tr:hover td {
   @apply mt-[22px];
 }
 
-.order-heading {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-}
-
 .order-heading>strong {
-  font-size: 22px;
+  @apply text-[length:22px];
 }
 
 .timeline {
@@ -1149,72 +1143,51 @@ tr:hover td {
 }
 
 .order-items>div {
-  display: flex;
-  gap: 14px;
-  align-items: center;
-  padding: 14px 0;
-  border-bottom: 1px solid var(--line);
-  font-size: 12px;
+  @apply flex gap-[14px] items-center p-[14px_0] [border-bottom:1px_solid_var(--line)] text-[length:12px];
 }
 
 .order-items img {
-  width: 55px;
-  height: 50px;
-  border-radius: 5px;
-  object-fit: cover;
+  @apply w-[55px] h-[50px] rounded-[5px] object-cover;
 }
 
 .order-items span {
-  flex: 1;
+  @apply flex-1;
 }
 
 .order-items small {
-  display: block;
-  color: var(--muted);
-  font-size: 10px;
-  margin-top: 4px;
+  @apply block text-muted text-[length:10px] mt-[4px];
 }
 
 .order-items strong {
-  font-size: 13px;
+  @apply text-[length:13px];
 }
 
 .details {
-  display: grid;
-  grid-template-columns: 110px 1fr;
-  gap: 13px;
-  font-size: 12px;
-  margin: 25px 0;
+  @apply grid-cols-[110px_1fr] gap-[13px] text-[length:12px] m-[25px_0];
 }
 
 .details dt {
-  color: var(--muted);
+  @apply text-muted;
 }
 
 .details dd {
-  margin: 0;
-  overflow-wrap: anywhere;
+  @apply m-0 [overflow-wrap:anywhere];
 }
 
 .details dd a {
-  font-size: 11px;
-  color: var(--green);
-  text-decoration: underline;
+  @apply text-[length:11px] text-brand underline;
 }
 
 .details dd p {
-  margin-top: 8px;
+  @apply mt-[8px];
 }
 
 .order-actions {
-  display: flex;
-  gap: 10px;
-  flex-wrap: wrap;
-  margin-top: 22px;
+  @apply mt-[22px];
 }
 
 .order-actions button {
-  font-size: 11px;
+  @apply text-[length:11px];
 }
 
 .toast {
@@ -1669,26 +1642,22 @@ tr:hover td {
     @apply text-[length:16px];
   }
   .order-heading>strong {
-    font-size: 20px;
+    @apply text-[length:20px];
   }
   .timeline small {
     @apply text-[length:8px];
   }
   .details {
-    grid-template-columns: 90px 1fr;
-    font-size: 11px;
-    gap: 12px;
+    @apply grid-cols-[90px_1fr] text-[length:11px] gap-[12px];
   }
   .order-items>div {
-    font-size: 11px;
-    gap: 10px;
+    @apply text-[length:11px] gap-[10px];
   }
   .order-items img {
-    width: 46px;
-    height: 43px;
+    @apply w-[46px] h-[43px];
   }
   .order-items strong {
-    font-size: 12px;
+    @apply text-[length:12px];
   }
   .notice {
     @apply p-[18px] gap-[12px];

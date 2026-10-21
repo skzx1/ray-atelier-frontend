@@ -929,11 +929,11 @@ td small {
 }
 
 .details {
-  font-size: 14px;
+  @apply text-[length:14px];
 }
 
 .order-items>div {
-  font-size: 14px;
+  @apply text-[length:14px];
 }
 
 .modal-body>p {
@@ -941,7 +941,7 @@ td small {
 }
 
 .order-items small {
-  font-size: 11px;
+  @apply text-[length:11px];
 }
 
 .timeline small {
@@ -949,7 +949,7 @@ td small {
 }
 
 .order-actions button {
-  font-size: 13px;
+  @apply text-[length:13px];
 }
 
 .notice strong {
@@ -1199,10 +1199,10 @@ footer>small {
     @apply text-[length:12px];
   }
   .details {
-    font-size: 12px;
+    @apply text-[length:12px];
   }
   .order-items>div {
-    font-size: 12px;
+    @apply text-[length:12px];
   }
   .timeline small {
     @apply text-[length:10px];
