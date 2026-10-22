@@ -400,12 +400,11 @@ tr:hover td {
 }
 
 .toast {
-  background: #454190;
-  border-color: #7370b8;
+  @apply [background:#454190] border-[#7370b8];
 }
 
 .toast button {
-  color: #d5d8ff;
+  @apply text-[#d5d8ff];
 }
 
 .timeline .done span {
@@ -961,7 +960,7 @@ td small {
 }
 
 .toast {
-  font-size: 14px;
+  @apply text-[length:14px];
 }
 
 .demo-banner {
@@ -1211,7 +1210,7 @@ footer>small {
     @apply text-[length:13px];
   }
   .toast {
-    font-size: 13px;
+    @apply text-[length:13px];
   }
   .demo-banner {
     @apply text-[length:11px];
