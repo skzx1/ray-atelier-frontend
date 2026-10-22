@@ -1833,8 +1833,7 @@ tr:hover td {
 }
 
 .account-page {
-  min-height: 100vh;
-  background: var(--paper);
+  @apply min-h-[100vh] [background:var(--paper)];
 }
 
 .account-header {
@@ -1852,13 +1851,7 @@ tr:hover td {
 }
 
 .account-layout {
-  max-width: 1130px;
-  margin: auto;
-  padding: 55px 35px 65px;
-  display: grid;
-  grid-template-columns: 1fr 440px;
-  gap: 85px;
-  align-items: center;
+  @apply max-w-[1130px] m-auto p-[55px_35px_65px] grid-cols-[1fr_440px] gap-[85px];
 }
 
 .account-story h1 {
@@ -1946,9 +1939,7 @@ tr:hover td {
 
 @media (max-width:900px) {
   .account-layout {
-    gap: 35px;
-    grid-template-columns: 1fr 400px;
-    padding: 40px 5%;
+    @apply gap-[35px] grid-cols-[1fr_400px] p-[40px_5%];
   }
   .account-story h1 {
     font-size: 30px;
@@ -1977,10 +1968,7 @@ tr:hover td {
     gap: 5px;
   }
   .account-layout {
-    grid-template-columns: 1fr;
-    gap: 24px;
-    padding: 32px 5% 45px;
-    max-width: 500px;
+    @apply grid-cols-[1fr] gap-[24px] p-[32px_5%_45px] max-w-[500px];
   }
   .account-story .eyebrow {
     margin-bottom: 9px;
