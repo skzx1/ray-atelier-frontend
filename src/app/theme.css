@@ -22,9 +22,7 @@ body {
 }
 
 .account-header {
-  background: #5557b3;
-  border-color: #7375c4;
-  color: #fff;
+  @apply [background:#5557b3] border-[#7375c4] text-[#fff];
 }
 
 .header .brand small {
@@ -32,7 +30,7 @@ body {
 }
 
 .account-header .brand small {
-  color: #d2d9ff;
+  @apply text-[#d2d9ff];
 }
 
 .header a {
@@ -40,7 +38,7 @@ body {
 }
 
 .account-header a {
-  color: #fff;
+  @apply text-[#fff];
 }
 
 .top-nav button {
@@ -474,21 +472,20 @@ tr:hover td {
 }
 
 .account-card {
-  border-color: #e1e3f5;
-  box-shadow: 0 14px 55px #5553b60a;
-  border-radius: 23px;
+  @apply border-[#e1e3f5] [box-shadow:0_14px_55px_#5553b60a];
+  @apply rounded-[23px];
 }
 
 .account-card h2 {
-  color: #514b9b;
+  @apply text-[#514b9b];
 }
 
 .account-card>.eyebrow {
-  color: #9b96c7;
+  @apply text-[#9b96c7];
 }
 
 .account-card .primary {
-  margin-top: 5px;
+  @apply mt-[5px];
 }
 
 @media (min-width:1700px) {
@@ -584,7 +581,7 @@ tr:hover td {
     font-size: 11px;
   }
   .account-card {
-    border-radius: 19px;
+    @apply rounded-[19px];
   }
   .theme-credit {
     @apply text-[length:9px] pb-[15px];
@@ -823,7 +820,7 @@ body {
 }
 
 .account-card>p:not(.switch) {
-  font-size: 14px;
+  @apply text-[length:14px];
 }
 
 .account-story>p {
@@ -831,11 +828,11 @@ body {
 }
 
 .account-card .switch {
-  font-size: 14px;
+  @apply text-[length:14px];
 }
 
 .account-header>.text-button {
-  font-size: 14px;
+  @apply text-[length:14px];
 }
 
 .hint {
@@ -1104,16 +1101,16 @@ footer>small {
     @apply text-[length:28px];
   }
   .account-header>.text-button {
-    font-size: 12px;
+    @apply text-[length:12px];
   }
   .account-card>p:not(.switch) {
-    font-size: 13px;
+    @apply text-[length:13px];
   }
   .account-story>p {
     font-size: 13px;
   }
   .account-card .switch {
-    font-size: 13px;
+    @apply text-[length:13px];
   }
   .field>span {
     @apply text-[length:14px];
