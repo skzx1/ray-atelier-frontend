@@ -54,83 +54,49 @@
 }
 
 .login-art {
-  height: 300px;
-  position: relative;
-  margin: 10px -15px 12px;
-  isolation: isolate;
+  @apply h-[300px] m-[10px_-15px_12px];
 }
 
 .login-ray {
-  position: absolute;
-  inset: -10px 0 0;
-  width: 100%;
-  height: 330px;
-  object-fit: contain;
+  @apply absolute inset-[-10px_0_0] w-full h-[330px] object-contain;
   filter: drop-shadow(0 24px 20px #191d5930);
   will-change: translate,rotate;
 }
 
 .login-orbit {
-  position: absolute;
-  left: 15%;
-  top: 15%;
-  width: 260px;
-  height: 260px;
-  border-radius: 50%;
-  border: 1px solid #d2e9ff30;
+  @apply absolute left-[15%] top-[15%] w-[260px] h-[260px] rounded-[50%];
+  @apply [border:1px_solid_#d2e9ff30];
   will-change: rotate;
 }
 
 .login-orbit:before {
   content: '';
-  position: absolute;
-  left: 14%;
-  top: 13%;
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: #d9edff;
-  box-shadow: 0 0 22px #ceeaff;
+  @apply absolute left-[14%] top-[13%] w-[7px] h-[7px] rounded-[50%] [background:#d9edff] [box-shadow:0_0_22px_#ceeaff];
 }
 
 .login-orbit-inner {
-  width: 210px;
-  height: 210px;
-  left: calc(15% + 25px);
-  top: calc(15% + 25px);
-  border-style: dashed;
-  opacity: .45;
+  @apply w-[210px] h-[210px] left-[calc(15%_+_25px)] top-[calc(15%_+_25px)] [border-style:dashed] opacity-[.45];
 }
 
 .login-orbit-inner:before {
-  display: none;
+  @apply hidden;
 }
 
 .login-species {
-  position: absolute;
-  bottom: 10px;
-  right: 0;
-  text-align: right;
-  text-shadow: 0 2px 10px #303363;
+  @apply absolute bottom-[10px] right-0 text-right [text-shadow:0_2px_10px_#303363];
 }
 
 .login-species>span {
-  display: block;
-  font-size: 8px;
-  letter-spacing: 2px;
-  color: #c6d6ff;
+  @apply block text-[length:8px] tracking-[2px] text-[#c6d6ff];
 }
 
 .login-species strong {
-  display: block;
-  font-size: 20px;
-  font-weight: 500;
-  color: #fff;
+  @apply block text-[length:20px];
+  @apply font-medium text-[#fff];
 }
 
 .login-species small {
-  font-size: 10px;
-  color: #d3e4ff;
+  @apply text-[length:10px] text-[#d3e4ff];
 }
 
 .login-journey {
@@ -325,10 +291,10 @@
     @apply text-[length:36px];
   }
   .login-species {
-    right: 7px;
+    @apply right-[7px];
   }
   .login-art {
-    height: 280px;
+    @apply h-[280px];
   }
 }
 
@@ -364,38 +330,28 @@
     @apply hidden;
   }
   .login-art {
-    height: 145px;
-    max-width: 320px;
-    margin: 0 auto;
+    @apply h-[145px] max-w-[320px] m-[0_auto];
   }
   .login-ray {
-    height: 195px;
-    top: -8px;
+    @apply h-[195px] top-[-8px];
   }
   .login-orbit {
-    width: 130px;
-    height: 130px;
-    left: 22%;
-    top: 13px;
+    @apply w-[130px] h-[130px] left-[22%] top-[13px];
   }
   .login-orbit-inner {
-    width: 100px;
-    height: 100px;
-    left: calc(22% + 15px);
-    top: 28px;
+    @apply w-[100px] h-[100px] left-[calc(22%_+_15px)] top-[28px];
   }
   .login-species {
-    right: -8px;
-    bottom: 6px;
+    @apply right-[-8px] bottom-[6px];
   }
   .login-species>span {
-    display: none;
+    @apply hidden;
   }
   .login-species strong {
-    font-size: 14px;
+    @apply text-[length:14px];
   }
   .login-species small {
-    font-size: 8px;
+    @apply text-[length:8px];
   }
   .login-journey {
     @apply hidden;
