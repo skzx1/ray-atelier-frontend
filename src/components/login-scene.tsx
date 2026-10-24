@@ -8,5 +8,5 @@ export default function LoginScene(){return <section className="account-story lo
   <div className="login-orbit" aria-hidden="true"/><div className="login-orbit login-orbit-inner" aria-hidden="true"/>
   <img className="login-ray" src="/theme/login-ray.svg" alt="ภาพประกอบปลากระเบน Black Diamond"/>
  </div>
- <div className="login-journey"><span><Fish size={19} aria-hidden="true"/>เลือกปลารายตัว</span><span><CalendarDays size={19} aria-hidden="true"/>จองวันรับ</span><span><PackageCheck size={19} aria-hidden="true"/>ติดตามคำสั่งซื้อ</span></div>
+ <div className="login-journey flex gap-[22px]"><span><Fish size={19} aria-hidden="true"/>เลือกปลารายตัว</span><span><CalendarDays size={19} aria-hidden="true"/>จองวันรับ</span><span><PackageCheck size={19} aria-hidden="true"/>ติดตามคำสั่งซื้อ</span></div>
 </section>;}

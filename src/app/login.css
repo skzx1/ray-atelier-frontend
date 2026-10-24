@@ -4,45 +4,32 @@
 
 .login-ocean {
   background: radial-gradient(ellipse at 16% 30%,#7779d5 0%,#4f50a4 45%,#282953 100%);
-  color: #f2f5ff;
-  min-height: 100svh;
+  @apply text-[#f2f5ff] min-h-[100svh];
 }
 
 .login-backdrop {
-  position: absolute;
-  inset: -25px;
-  pointer-events: none;
+  @apply absolute inset-[-25px] pointer-events-none;
   background: linear-gradient(90deg,#42479130,#27285288),url('/theme/ocean-background.svg') center/cover;
-  opacity: .44;
+  @apply opacity-[.44];
   will-change: translate;
 }
 
 .login-ocean .account-header {
-  background: #29295820;
-  border-bottom: 1px solid #d4e4ff20;
-  padding: 23px max(5.5%,calc((100vw - 1180px)/2));
+  @apply [background:#29295820] [border-bottom:1px_solid_#d4e4ff20] p-[23px_max(5.5%,calc((100vw_-_1180px)/2))];
   backdrop-filter: blur(14px);
 }
 
 .login-ocean .account-header .text-button {
-  border: 1px solid #dbe6ff38;
-  padding: 9px 16px;
-  border-radius: 24px;
-  color: #edf4ff;
+  @apply [border:1px_solid_#dbe6ff38] p-[9px_16px];
+  @apply rounded-[24px] text-[#edf4ff];
 }
 
 .login-ocean .demo-banner {
-  background: #eff2ffed;
-  color: #555175;
-  border-bottom: 1px solid #d6dfff55;
+  @apply [background:#eff2ffed] text-[#555175] [border-bottom:1px_solid_#d6dfff55];
 }
 
 .login-ocean .account-layout {
-  max-width: 1240px;
-  grid-template-columns: minmax(0,1fr) 440px;
-  gap: 75px;
-  min-height: calc(100svh - 155px);
-  padding: 55px 40px 65px;
+  @apply max-w-[1240px] grid-cols-[minmax(0,1fr)_440px] gap-[75px] min-h-[calc(100svh_-_155px)] p-[55px_40px_65px];
 }
 
 .login-ocean .account-story {
@@ -50,32 +37,20 @@
 }
 
 .login-story .eyebrow {
-  color: #c5e4ff;
-  letter-spacing: 3px;
-  font-size: 11px;
-  gap: 11px;
+  @apply text-[#c5e4ff] tracking-[3px] text-[length:11px] gap-[11px];
 }
 
 .login-ocean .login-story h1 {
-  color: #fff;
-  font-size: clamp(34px,3.5vw,49px);
-  font-weight: 600;
-  line-height: 1.48;
-  letter-spacing: -1.3px;
-  text-shadow: 0 3px 30px #20245030;
+  @apply text-[#fff] text-[length:clamp(34px,3.5vw,49px)];
+  @apply font-semibold leading-[1.48] tracking-[-1.3px] [text-shadow:0_3px_30px_#20245030];
 }
 
 .login-ocean .login-story h1 em {
-  color: #c7e9ff;
-  font-weight: 400;
+  @apply text-[#c7e9ff] font-normal;
 }
 
 .login-ocean .login-story>p {
-  color: #e1e8ff;
-  font-size: 15px;
-  line-height: 1.9;
-  max-width: 430px;
-  margin: 19px 0 0;
+  @apply text-[#e1e8ff] text-[length:15px] leading-[1.9] max-w-[430px] m-[19px_0_0];
 }
 
 .login-art {
@@ -159,24 +134,15 @@
 }
 
 .login-journey {
-  display: flex;
-  gap: 22px;
-  padding-top: 17px;
-  border-top: 1px solid #d3e6ff30;
+  @apply pt-[17px] [border-top:1px_solid_#d3e6ff30];
 }
 
 .login-journey span {
-  display: flex;
-  align-items: center;
-  gap: 7px;
-  font-size: 12px;
-  white-space: nowrap;
-  color: #e5edff;
+  @apply flex items-center gap-[7px] text-[length:12px] whitespace-nowrap text-[#e5edff];
 }
 
 .login-journey svg {
-  color: #b8e0ff;
-  flex-shrink: 0;
+  @apply text-[#b8e0ff] shrink-0;
 }
 
 .login-ocean .account-card {
@@ -324,45 +290,39 @@
 }
 
 .login-ocean .theme-credit {
-  color: #c8d4fa;
-  background: transparent;
-  padding-bottom: 22px;
-  font-size: 9px;
+  @apply text-[#c8d4fa] [background:transparent] pb-[22px] text-[length:9px];
 }
 
 .login-ocean .theme-credit a {
-  color: #d2e1ff;
+  @apply text-[#d2e1ff];
 }
 
 .login-ocean .current-school {
-  color: #151e5755;
+  @apply text-[#151e5755];
 }
 
 @media (max-width:760px) {
   .login-ocean .login-story h1 br {
-    display: block;
+    @apply block;
   }
 }
 
 @media (max-width:1100px) {
   .login-ocean .account-layout {
-    grid-template-columns: minmax(0,1fr) 400px;
-    gap: 35px;
-    padding-left: 35px;
-    padding-right: 35px;
+    @apply grid-cols-[minmax(0,1fr)_400px] gap-[35px] pl-[35px];
+    @apply pr-[35px];
   }
   .login-ocean .account-card {
     padding: 32px;
   }
   .login-journey {
-    gap: 12px;
-    flex-wrap: wrap;
+    @apply gap-[12px] flex-wrap;
   }
   .login-journey span {
-    font-size: 11px;
+    @apply text-[length:11px];
   }
   .login-story h1 {
-    font-size: 36px;
+    @apply text-[length:36px];
   }
   .login-species {
     right: 7px;
@@ -374,49 +334,34 @@
 
 @media (max-width:760px) {
   .login-ocean .account-header {
-    padding: 20px 6%;
-    gap: 10px;
+    @apply p-[20px_6%] gap-[10px];
   }
   .login-ocean .account-header .text-button {
-    font-size: 11px;
-    padding: 8px 10px;
-    gap: 5px;
+    @apply text-[length:11px] p-[8px_10px] gap-[5px];
   }
   .login-ocean .account-header .brand span {
-    font-size: 17px;
+    @apply text-[length:17px];
   }
   .login-ocean .account-layout {
-    display: flex;
-    flex-direction: column;
-    gap: 25px;
-    padding: 32px 6% 85px;
-    min-height: 0;
+    @apply flex flex-col gap-[25px] p-[32px_6%_85px] min-h-0;
   }
   .login-story {
-    width: 100%;
-    text-align: center;
+    @apply w-full text-center;
   }
   .login-story .eyebrow {
-    justify-content: center;
-    font-size: 9px;
-    letter-spacing: 2px;
-    margin-bottom: 13px;
+    @apply justify-center text-[length:9px] tracking-[2px] mb-[13px];
   }
   .login-ocean .login-story h1 {
-    font-size: 30px;
-    line-height: 1.4;
-    letter-spacing: -.7px;
+    @apply text-[length:30px] leading-[1.4] tracking-[-.7px];
   }
   .login-ocean .login-story h1 em {
-    display: inline;
+    @apply inline;
   }
   .login-ocean .login-story>p {
-    font-size: 12px;
-    margin: 12px auto 0;
-    max-width: 300px;
+    @apply text-[length:12px] m-[12px_auto_0] max-w-[300px];
   }
   .login-desktop-break {
-    display: none;
+    @apply hidden;
   }
   .login-art {
     height: 145px;
@@ -453,7 +398,7 @@
     font-size: 8px;
   }
   .login-journey {
-    display: none;
+    @apply hidden;
   }
   .login-ocean .account-card {
     width: 100%;
@@ -478,12 +423,12 @@
     font-size: 13px;
   }
   .login-ocean .theme-credit {
-    padding-bottom: 24px;
+    @apply pb-[24px];
   }
   .login-card-note {
     font-size: 10px;
   }
   .login-ocean .current-caustic {
-    inset: 15% -40% -15%;
+    @apply inset-[15%_-40%_-15%];
   }
 }
