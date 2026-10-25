@@ -141,10 +141,7 @@
 }
 
 .login-ocean .account-card>p:not(.switch) {
-  font-size: 14px;
-  line-height: 1.8;
-  color: #777b98;
-  margin: 10px 0 28px;
+  @apply text-[length:14px] leading-[1.8] text-[#777b98] m-[10px_0_28px];
 }
 
 .login-ocean .field {
@@ -164,43 +161,28 @@
   @apply border-[#9299d8] [box-shadow:0_0_0_4px_#959cdf1a] [background:#fff];
 }
 
-.account-password {
-  position: relative;
-}
-
 .account-password input {
-  width: 100%;
+  @apply w-full;
 }
 
 .login-ocean .account-password input {
-  padding-right: 52px;
+  @apply pr-[52px];
 }
 
 .password-toggle {
-  position: absolute;
-  right: 7px;
-  top: 50%;
+  @apply right-[7px] top-[50%];
   transform: translateY(-50%);
-  width: 40px;
-  height: 40px;
-  display: grid;
-  place-items: center;
-  border-radius: 10px;
-  color: #7c80a1;
+  @apply w-[40px] h-[40px] rounded-[10px] text-[#7c80a1];
 }
 
 .password-toggle:hover {
-  background: #e9edff;
+  @apply [background:#e9edff];
 }
 
 .login-ocean .account-card .primary {
-  min-height: 53px;
-  border-radius: 13px;
+  @apply min-h-[53px] rounded-[13px];
   background: linear-gradient(110deg,#6569c4,#454c9e);
-  box-shadow: 0 9px 20px #535bc528;
-  justify-content: space-between;
-  padding: 14px 19px;
-  font-size: 16px;
+  @apply [box-shadow:0_9px_20px_#535bc528] justify-between p-[14px_19px] text-[length:16px];
 }
 
 .login-ocean .account-card .primary:hover {
@@ -208,28 +190,15 @@
 }
 
 .login-ocean .account-card .switch {
-  text-align: center;
-  font-size: 14px;
-  color: #777b96;
-  margin-top: 26px;
+  @apply text-center text-[length:14px] text-[#777b96] mt-[26px];
 }
 
 .login-ocean .switch .text-button {
-  font-size: 14px;
-  color: #555fae;
-  display: inline-flex;
+  @apply text-[length:14px] text-[#555fae] inline-flex;
 }
 
 .login-card-note {
-  border-top: 1px solid #dce1f0;
-  margin-top: 27px;
-  padding-top: 18px;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  gap: 8px;
-  font-size: 11px;
-  color: #8b8fa8;
+  @apply [border-top:1px_solid_#dce1f0] mt-[27px] pt-[18px] text-[length:11px] text-[#8b8fa8];
 }
 
 .login-ocean .theme-credit {
@@ -343,17 +312,16 @@
     @apply text-[length:26px];
   }
   .login-ocean .account-card>p:not(.switch) {
-    font-size: 13px;
-    margin-bottom: 23px;
+    @apply text-[length:13px] mb-[23px];
   }
   .login-ocean .account-card .switch {
-    font-size: 13px;
+    @apply text-[length:13px];
   }
   .login-ocean .theme-credit {
     @apply pb-[24px];
   }
   .login-card-note {
-    font-size: 10px;
+    @apply text-[length:10px];
   }
   .login-ocean .current-caustic {
     @apply inset-[15%_-40%_-15%];
