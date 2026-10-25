@@ -112,47 +112,32 @@
 }
 
 .login-ocean .account-card {
-  position: relative;
-  padding: 40px;
-  border: 1px solid #ffffffc0;
-  border-radius: 28px;
+  @apply relative p-[40px] [border:1px_solid_#ffffffc0];
+  @apply rounded-[28px];
   background: linear-gradient(140deg,#fffffff7,#eef2fff5);
-  box-shadow: 0 25px 80px #141a523d,inset 0 1px #fff;
-  color: #343352;
+  @apply [box-shadow:0_25px_80px_#141a523d,inset_0_1px_#fff] text-[#343352];
   backdrop-filter: blur(18px);
 }
 
 .login-ocean .account-card:before {
   content: '';
-  position: absolute;
-  top: 0;
-  left: 40px;
-  right: 40px;
-  height: 2px;
+  @apply absolute top-0 left-[40px] right-[40px] h-[2px];
   background: linear-gradient(90deg,transparent,#b9ccff,transparent);
 }
 
 .login-ocean .account-symbol {
-  width: 60px;
-  height: 60px;
+  @apply w-[60px] h-[60px];
   background: linear-gradient(145deg,#686bc9,#45499a);
-  color: white;
-  border-color: #838ed5;
-  box-shadow: 0 8px 20px #636cca26;
-  border-radius: 19px;
+  @apply text-[white] border-[#838ed5] [box-shadow:0_8px_20px_#636cca26];
+  @apply rounded-[19px];
 }
 
 .login-ocean .account-card .eyebrow {
-  font-size: 10px;
-  letter-spacing: 2.5px;
-  color: #8183a4;
-  margin-bottom: 8px;
+  @apply text-[length:10px] tracking-[2.5px] text-[#8183a4] mb-[8px];
 }
 
 .login-ocean .account-card h2 {
-  font-size: 29px;
-  color: #343660;
-  letter-spacing: -.7px;
+  @apply text-[length:29px] text-[#343660] tracking-[-.7px];
 }
 
 .login-ocean .account-card>p:not(.switch) {
@@ -163,28 +148,20 @@
 }
 
 .login-ocean .field {
-  margin-bottom: 21px;
+  @apply mb-[21px];
 }
 
 .login-ocean .field>span {
-  font-size: 14px;
-  margin-bottom: 9px;
-  color: #515470;
+  @apply text-[length:14px] mb-[9px] text-[#515470];
 }
 
 .login-ocean .field input {
-  background: #fff9;
-  border: 1px solid #dce1f0;
-  border-radius: 13px;
-  padding: 14px 16px;
-  min-height: 53px;
-  font-size: 16px;
+  @apply [background:#fff9] [border:1px_solid_#dce1f0];
+  @apply rounded-[13px] p-[14px_16px] min-h-[53px] text-[length:16px];
 }
 
 .login-ocean .field input:focus {
-  border-color: #9299d8;
-  box-shadow: 0 0 0 4px #959cdf1a;
-  background: #fff;
+  @apply border-[#9299d8] [box-shadow:0_0_0_4px_#959cdf1a] [background:#fff];
 }
 
 .account-password {
@@ -279,7 +256,7 @@
     @apply pr-[35px];
   }
   .login-ocean .account-card {
-    padding: 32px;
+    @apply p-[32px];
   }
   .login-journey {
     @apply gap-[12px] flex-wrap;
@@ -357,19 +334,13 @@
     @apply hidden;
   }
   .login-ocean .account-card {
-    width: 100%;
-    max-width: 440px;
-    padding: 28px 25px;
-    border-radius: 24px;
+    @apply w-full max-w-[440px] p-[28px_25px] rounded-[24px];
   }
   .login-ocean .account-symbol {
-    width: 50px;
-    height: 50px;
-    border-radius: 16px;
-    margin-bottom: 16px;
+    @apply w-[50px] h-[50px] rounded-[16px] mb-[16px];
   }
   .login-ocean .account-card h2 {
-    font-size: 26px;
+    @apply text-[length:26px];
   }
   .login-ocean .account-card>p:not(.switch) {
     font-size: 13px;
