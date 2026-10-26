@@ -25,7 +25,7 @@ export default function AccountForm({register=false}:{register?:boolean}){
  }
  return <div className={'account-page'+(register?'':' login-ocean')}>
   {register?<OceanAtmosphere/>:<><div className="login-backdrop" aria-hidden="true"/><OceanCurrent/></>}
-  <header className="account-header"><Link href="/" className="brand flex items-center gap-3"><img src="/icon.svg" alt=""/><span>Ray Atelier<small>STINGRAY SELECTED</small></span></Link><Link href="/" className="text-button"><ArrowLeft size={16}/>กลับหน้าร้าน</Link></header>
+  <header className="account-header flex items-center justify-between gap-5"><Link href="/" className="brand flex items-center gap-3"><img src="/icon.svg" alt=""/><span>Ray Atelier<small>STINGRAY SELECTED</small></span></Link><Link href="/" className="text-button"><ArrowLeft size={16}/>กลับหน้าร้าน</Link></header>
   {demo&&<div className="demo-banner">ระบบสาธิต · ห้ามโอนเงินจริงและกรอกข้อมูลส่วนตัวจริง</div>}
   <main className="account-layout grid items-center">
    {register?<section className="account-story"><div className="eyebrow flex items-center gap-2.5"><Waves size={18} aria-hidden="true"/>SELECTED WITH CARE</div><h1>พบกระเบนตัวที่ใช่<br/><em>ดูแลทุกขั้นตอน</em></h1><p>เลือกปลารายตัว นัดรับ และติดตามคำสั่งซื้อได้ในบัญชีของคุณ</p><div className="account-art"><img src="/theme/ocean-scene.svg" alt="ภาพประกอบปลากระเบนในธีมใต้น้ำ"/><small>ภาพประกอบสายพันธุ์</small></div><p className="account-assurance"><ShieldCheck size={19}/>เลือกรายตัว · ติดตามการส่งมอบได้ในที่เดียว</p></section>:<LoginScene/>}

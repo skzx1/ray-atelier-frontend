@@ -1837,17 +1837,11 @@ tr:hover td {
 }
 
 .account-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 20px;
-  padding: 25px 5.5%;
-  background: #fff;
-  border-bottom: 1px solid var(--line);
+  @apply p-[25px_5.5%] [background:#fff] [border-bottom:1px_solid_var(--line)];
 }
 
 .account-header>.text-button {
-  font-size: 12px;
+  @apply text-[length:12px];
 }
 
 .account-layout {
@@ -1904,29 +1898,24 @@ tr:hover td {
 }
 
 .account-card {
-  background: #fff;
-  border: 1px solid var(--line);
-  border-radius: 16px;
-  padding: 35px;
-  box-shadow: 0 12px 35px #17382a06;
+  @apply [background:#fff] [border:1px_solid_var(--line)];
+  @apply rounded-[16px] p-[35px] [box-shadow:0_12px_35px_#17382a06];
 }
 
 .account-card .eyebrow {
-  margin-bottom: 10px;
+  @apply mb-[10px];
 }
 
 .account-card h2 {
-  font-size: 26px;
+  @apply text-[length:26px];
 }
 
 .account-card>p:not(.switch) {
-  font-size: 12px;
-  color: var(--muted);
-  margin: 10px 0 26px;
+  @apply text-[length:12px] text-muted m-[10px_0_26px];
 }
 
 .account-card .switch {
-  margin-top: 24px;
+  @apply mt-[24px];
 }
 
 .account-error {
@@ -1945,27 +1934,25 @@ tr:hover td {
     font-size: 30px;
   }
   .account-card {
-    padding: 28px;
+    @apply p-[28px];
   }
 }
 
 @media (max-width:700px) {
   .account-header {
-    padding: 20px 5%;
+    @apply p-[20px_5%];
   }
   .account-header .brand img {
-    width: 34px;
-    height: 34px;
+    @apply w-[34px] h-[34px];
   }
   .account-header .brand span {
-    font-size: 18px;
+    @apply text-[length:18px];
   }
   .account-header .brand small {
-    font-size: 7px;
+    @apply text-[length:7px];
   }
   .account-header>.text-button {
-    font-size: 10px;
-    gap: 5px;
+    @apply text-[length:10px] gap-[5px];
   }
   .account-layout {
     @apply grid-cols-[1fr] gap-[24px] p-[32px_5%_45px] max-w-[500px];
@@ -1990,10 +1977,10 @@ tr:hover td {
     display: none;
   }
   .account-card {
-    padding: 25px 22px;
+    @apply p-[25px_22px];
   }
   .account-card h2 {
-    font-size: 23px;
+    @apply text-[length:23px];
   }
 }
 
