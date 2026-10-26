@@ -1,13 +1,7 @@
 @reference "./globals.css";
 
 .ocean-atmosphere {
-  position: absolute;
-  inset: 0;
-  overflow: hidden;
-  pointer-events: none;
-  border-radius: inherit;
-  z-index: 0;
-  contain: paint;
+  @apply absolute inset-0 overflow-hidden pointer-events-none rounded-[inherit] z-0 [contain:paint];
 }
 
 .water-bubble {
@@ -26,7 +20,7 @@
 }
 
 .ocean-hero .ocean-atmosphere {
-  z-index: 0;
+  @apply z-0;
 }
 
 .ocean-hero .ocean-ray {
@@ -64,33 +58,27 @@
 }
 
 .account-page {
-  position: relative;
-  isolation: isolate;
-  overflow: hidden;
+  @apply relative isolate overflow-hidden;
 }
 
 .account-page>.account-header {
-  position: relative;
-  z-index: 1;
+  @apply relative z-[1];
 }
 
 .account-page>.demo-banner {
-  position: relative;
-  z-index: 1;
+  @apply relative z-[1];
 }
 
 .account-page>.account-layout {
-  position: relative;
-  z-index: 1;
+  @apply relative z-[1];
 }
 
 .account-page>.theme-credit {
-  position: relative;
-  z-index: 1;
+  @apply relative z-[1];
 }
 
 .account-page>.ocean-atmosphere {
-  z-index: 0;
+  @apply z-0;
 }
 
 .account-page .water-bubble {
@@ -171,21 +159,16 @@
 }
 
 .primary {
-  position: relative;
-  overflow: hidden;
+  @apply relative overflow-hidden;
 }
 
 .secondary {
-  position: relative;
-  overflow: hidden;
+  @apply relative overflow-hidden;
 }
 
 .primary:after {
   content: '';
-  position: absolute;
-  pointer-events: none;
-  inset: -30% auto -30% -55%;
-  width: 32%;
+  @apply absolute pointer-events-none inset-[-30%_auto_-30%_-55%] w-[32%];
   background: linear-gradient(90deg,transparent,#fff4,transparent);
   transform: skewX(-22deg);
   transition: left .65s ease;
@@ -193,31 +176,28 @@
 
 .secondary:after {
   content: '';
-  position: absolute;
-  pointer-events: none;
-  inset: -30% auto -30% -55%;
-  width: 32%;
+  @apply absolute pointer-events-none inset-[-30%_auto_-30%_-55%] w-[32%];
   background: linear-gradient(90deg,transparent,#fff4,transparent);
   transform: skewX(-22deg);
   transition: left .65s ease;
 }
 
 .primary:hover:not(:disabled):after {
-  left: 135%;
+  @apply left-[135%];
 }
 
 .secondary:hover:not(:disabled):after {
-  left: 135%;
+  @apply left-[135%];
 }
 
 .primary:hover:not(:disabled) {
   transform: translateY(-2px);
-  box-shadow: 0 7px 19px #5553b628;
+  @apply [box-shadow:0_7px_19px_#5553b628];
 }
 
 .secondary:hover:not(:disabled) {
   transform: translateY(-2px);
-  box-shadow: 0 7px 19px #5553b628;
+  @apply [box-shadow:0_7px_19px_#5553b628];
 }
 
 .primary:active:not(:disabled) {
@@ -245,18 +225,15 @@
 }
 
 .field input:focus {
-  border-color: #8a85d7;
-  box-shadow: 0 0 0 4px #8a85d71a;
+  @apply border-[#8a85d7] [box-shadow:0_0_0_4px_#8a85d71a];
 }
 
 .field select:focus {
-  border-color: #8a85d7;
-  box-shadow: 0 0 0 4px #8a85d71a;
+  @apply border-[#8a85d7] [box-shadow:0_0_0_4px_#8a85d71a];
 }
 
 .field textarea:focus {
-  border-color: #8a85d7;
-  box-shadow: 0 0 0 4px #8a85d71a;
+  @apply border-[#8a85d7] [box-shadow:0_0_0_4px_#8a85d71a];
 }
 
 .modal[open] {
@@ -297,7 +274,7 @@
 }
 
 .motion-paused .ocean-atmosphere {
-  display: none;
+  @apply hidden;
 }
 
 @keyframes surface-in {
@@ -411,11 +388,11 @@
 @media (hover:hover) and (pointer:fine) {
   .fish-card:hover {
     transform: translateY(-6px);
-    box-shadow: 0 16px 40px #5653b11c;
+    @apply [box-shadow:0_16px_40px_#5653b11c];
   }
   .demo-account:hover {
     transform: translateY(-4px);
-    box-shadow: 0 12px 30px #5653b115;
+    @apply [box-shadow:0_12px_30px_#5653b115];
   }
   .add-button:hover {
     transform: rotate(6deg) scale(1.08);
@@ -469,7 +446,7 @@
     scroll-behavior: auto !important;
   }
   .ocean-atmosphere {
-    display: none;
+    @apply hidden;
   }
   .motion-toggle {
     @apply hidden;
