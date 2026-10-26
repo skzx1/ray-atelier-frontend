@@ -1191,28 +1191,14 @@ tr:hover td {
 }
 
 .toast {
-  position: fixed;
-  bottom: 24px;
-  left: 50%;
+  @apply fixed bottom-[24px] left-[50%];
   transform: translateX(-50%);
-  background: #163b32;
-  color: #fff;
-  border: 1px solid #4f7764;
-  border-radius: 9px;
-  box-shadow: 0 8px 35px #172f2a30;
-  padding: 15px 20px;
-  display: flex;
-  gap: 18px;
-  align-items: center;
-  z-index: 100;
-  max-width: calc(100vw - 30px);
-  font-size: 12px;
-  width: max-content;
+  @apply [background:#163b32] text-[#fff] [border:1px_solid_#4f7764];
+  @apply rounded-[9px] [box-shadow:0_8px_35px_#172f2a30] p-[15px_20px] flex gap-[18px] items-center z-[100] max-w-[calc(100vw_-_30px)] text-[length:12px] w-[max-content];
 }
 
 .toast button {
-  display: flex;
-  color: #c4d3bc;
+  @apply flex text-[#c4d3bc];
 }
 
 .demo-banner {
@@ -1220,20 +1206,11 @@ tr:hover td {
 }
 
 .error-banner {
-  padding: 18px 5.5%;
-  background: #fbefec;
-  color: var(--danger);
-  display: flex;
-  gap: 12px;
-  align-items: center;
+  @apply p-[18px_5.5%] [background:#fbefec] text-danger flex gap-[12px] items-center;
 }
 
 .error-banner button {
-  display: flex;
-  gap: 10px;
-  align-items: center;
-  font-size: 12px;
-  margin-left: auto;
+  @apply flex gap-[10px] items-center text-[length:12px] ml-auto;
 }
 
 .skeleton {
@@ -1669,12 +1646,10 @@ tr:hover td {
     @apply text-[length:9px];
   }
   .error-banner {
-    font-size: 12px;
+    @apply text-[length:12px];
   }
   .toast {
-    bottom: 14px;
-    padding: 13px 16px;
-    font-size: 11px;
+    @apply bottom-[14px] p-[13px_16px] text-[length:11px];
   }
   .demo-banner {
     @apply text-[length:10px];
@@ -1962,20 +1937,11 @@ tr:hover td {
 }
 
 .account-error {
-  display: flex;
-  gap: 10px;
-  align-items: flex-start;
-  background: #fbefec;
-  color: var(--danger);
-  padding: 12px 14px;
-  margin-bottom: 20px;
-  border-radius: 7px;
-  font-size: 12px;
+  @apply [background:#fbefec] text-danger p-[12px_14px] mb-[20px] rounded-[7px] text-[length:12px];
 }
 
 .account-error svg {
-  flex-shrink: 0;
-  margin-top: 2px;
+  @apply shrink-0 mt-[2px];
 }
 
 @media (max-width:900px) {
