@@ -185,56 +185,37 @@
 }
 
 .scene-controls {
-  position: absolute;
-  bottom: 105px;
-  right: max(7%,calc((100vw - 1180px)/2));
-  display: flex;
-  align-items: center;
-  gap: 20px;
-  z-index: 3;
+  @apply absolute bottom-[105px] right-[max(7%,calc((100vw_-_1180px)/2))] flex items-center gap-[20px] z-[3];
   animation: surface-in 1s .8s backwards;
 }
 
 .scene-controls button {
-  color: #edf2ff;
-  background: transparent;
+  @apply text-[#edf2ff] [background:transparent];
 }
 
 .scene-choice {
-  display: flex;
-  gap: 8px;
-  align-items: center;
-  position: relative;
-  padding: 13px 0;
-  font-size: 12px;
-  opacity: .55;
+  @apply flex gap-[8px] items-center relative p-[13px_0] text-[length:12px] opacity-[.55];
   transition: opacity .25s;
 }
 
 .scene-choice>span {
-  font-size: 9px;
-  letter-spacing: 1px;
+  @apply text-[length:9px] tracking-[1px];
 }
 
 .scene-choice:after {
   content: '';
-  position: absolute;
-  bottom: 0;
-  left: 0;
-  right: 0;
-  height: 2px;
-  background: #d7e7ff;
+  @apply absolute bottom-0 left-0 right-0 h-[2px] [background:#d7e7ff];
   transform: scaleX(0);
   transform-origin: left;
   transition: transform .45s cubic-bezier(.16,1,.3,1);
 }
 
 .scene-choice.selected {
-  opacity: 1;
+  @apply opacity-[1];
 }
 
 .scene-choice:hover {
-  opacity: 1;
+  @apply opacity-[1];
 }
 
 .scene-choice.selected:after {
@@ -242,57 +223,36 @@
 }
 
 .scene-arrow {
-  border: 1px solid #d7e4ff55;
-  border-radius: 50%;
-  width: 36px;
-  height: 36px;
-  display: grid;
-  place-items: center;
+  @apply [border:1px_solid_#d7e4ff55];
+  @apply rounded-[50%] w-[36px] h-[36px] grid place-items-center;
   transition: background .2s,transform .2s;
 }
 
 .scene-arrow:hover {
-  background: #ffffff1c;
+  @apply [background:#ffffff1c];
   transform: scale(1.08);
 }
 
 .scene-controls button:focus-visible {
-  outline: 2px solid #fff;
-  outline-offset: 6px;
+  @apply [outline:2px_solid_#fff] [outline-offset:6px];
 }
 
 .scene-scroll:focus-visible {
-  outline: 2px solid #fff;
-  outline-offset: 6px;
+  @apply [outline:2px_solid_#fff] [outline-offset:6px];
 }
 
 .scene-scroll {
-  position: absolute;
-  left: max(6%,calc((100vw - 1180px)/2));
-  bottom: 115px;
-  background: none;
-  color: #dfe7ff;
-  z-index: 3;
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  font-size: 11px;
+  @apply absolute left-[max(6%,calc((100vw_-_1180px)/2))] bottom-[115px] [background:none] text-[#dfe7ff] z-[3] flex items-center gap-[14px] text-[length:11px];
   animation: surface-in 1s 1s backwards;
 }
 
 .scroll-line {
-  position: relative;
-  width: 45px;
-  height: 1px;
-  background: #d2ddff45;
-  overflow: hidden;
+  @apply relative w-[45px] h-[1px] [background:#d2ddff45] overflow-hidden;
 }
 
 .scroll-line:after {
   content: '';
-  position: absolute;
-  inset: 0;
-  background: #e0edff;
+  @apply absolute inset-0 [background:#e0edff];
   animation: scroll-current 2.4s ease-in-out infinite;
 }
 
@@ -381,10 +341,10 @@
     min-height: 750px;
   }
   .scene-controls {
-    gap: 13px;
+    @apply gap-[13px];
   }
   .scene-scroll {
-    bottom: 165px;
+    @apply bottom-[165px];
   }
   .scene-caption {
     @apply bottom-[205px];
@@ -450,26 +410,19 @@
     @apply absolute right-0 bottom-0;
   }
   .scene-controls {
-    left: 6%;
-    right: 6%;
-    bottom: 79px;
-    gap: 12px;
-    justify-content: space-between;
+    @apply left-[6%] right-[6%] bottom-[79px] gap-[12px] justify-between;
   }
   .scene-choice {
-    font-size: 10px;
-    gap: 4px;
+    @apply text-[length:10px] gap-[4px];
   }
   .scene-choice>span {
-    font-size: 8px;
+    @apply text-[length:8px];
   }
   .scene-arrow {
-    width: 31px;
-    height: 31px;
-    flex-shrink: 0;
+    @apply w-[31px] h-[31px] shrink-0;
   }
   .scene-scroll {
-    display: none;
+    @apply hidden;
   }
   .cinematic-hero .ocean-waves {
     height: 45px;
@@ -541,24 +494,19 @@
 }
 
 .scene-choice {
-  width: 38px;
-  height: 42px;
-  justify-content: center;
-  padding: 0;
-  opacity: .7;
+  @apply w-[38px] h-[42px] justify-center p-0 opacity-[.7];
 }
 
 .scene-choice>span {
-  font-size: 12px;
-  letter-spacing: 1px;
+  @apply text-[length:12px] tracking-[1px];
 }
 
 .scene-choice.selected {
-  opacity: 1;
+  @apply opacity-[1];
 }
 
 .scene-controls {
-  gap: 13px;
+  @apply gap-[13px];
 }
 
 .scene-3 .hero-backdrop {
@@ -579,15 +527,13 @@
     letter-spacing: -1px;
   }
   .scene-controls {
-    gap: 9px;
-    justify-content: flex-end;
+    @apply gap-[9px] justify-end;
   }
   .scene-choice {
-    width: 34px;
-    height: 38px;
+    @apply w-[34px] h-[38px];
   }
   .scene-choice>span {
-    font-size: 11px;
+    @apply text-[length:11px];
   }
   .scene-number {
     @apply right-[58px];
