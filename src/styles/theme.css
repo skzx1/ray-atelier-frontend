@@ -12,7 +12,7 @@
 }
 
 body {
-  font-family: 'Poppins','Noto Sans Thai',Tahoma,sans-serif;
+  @apply font-sans;
 }
 
 .header {
@@ -116,6 +116,7 @@ body {
 }
 
 .ocean-hero {
+  @apply flex;
   @apply max-w-[none] min-h-[650px] m-0 p-[72px_max(6%,calc((100vw_-_1180px)/2))_150px] [background:#6467be];
 }
 

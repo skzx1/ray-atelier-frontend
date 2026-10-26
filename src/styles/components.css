@@ -301,7 +301,7 @@ small {
 }
 
 .art-label small {
-  @apply text-[length:9px] text-[#9db9a9] tracking-0;
+  @apply text-[length:9px] text-[#9db9a9] tracking-[0];
 }
 
 .hero-tag {
