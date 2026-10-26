@@ -272,25 +272,13 @@
 }
 
 .motion-toggle {
-  position: fixed;
-  right: 20px;
-  bottom: 22px;
-  z-index: 75;
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  background: #fffef9f2;
-  border: 1px solid #dce1f5;
-  color: #625bb2;
-  border-radius: 24px;
-  padding: 11px 15px;
-  font-size: 12px;
-  box-shadow: 0 5px 20px #4f4f9920;
+  @apply fixed right-[20px] bottom-[22px] z-[75] flex items-center gap-[8px] [background:#fffef9f2] [border:1px_solid_#dce1f5] text-[#625bb2];
+  @apply rounded-[24px] p-[11px_15px] text-[length:12px] [box-shadow:0_5px_20px_#4f4f9920];
   backdrop-filter: blur(10px);
 }
 
 .motion-toggle:hover {
-  background: #ecefff;
+  @apply [background:#ecefff];
 }
 
 .motion-paused * {
@@ -442,15 +430,10 @@
 
 @media (max-width:760px) {
   .motion-toggle {
-    right: 14px;
-    bottom: 86px;
-    width: 42px;
-    height: 42px;
-    justify-content: center;
-    padding: 0;
+    @apply right-[14px] bottom-[86px] w-[42px] h-[42px] justify-center p-0;
   }
   .motion-toggle span {
-    display: none;
+    @apply hidden;
   }
   .ocean-atmosphere .water-bubble:nth-of-type(n+8) {
     @apply hidden;
@@ -489,6 +472,6 @@
     display: none;
   }
   .motion-toggle {
-    display: none;
+    @apply hidden;
   }
 }
