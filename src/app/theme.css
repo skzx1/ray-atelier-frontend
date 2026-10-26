@@ -392,8 +392,7 @@ tr:hover td {
 }
 
 .bank-box {
-  background: #f4f5ff;
-  border-color: #e0e3f3;
+  @apply [background:#f4f5ff] border-[#e0e3f3];
 }
 
 .settings-toggle {
@@ -929,7 +928,7 @@ td small {
 }
 
 .modal-header p {
-  font-size: 14px;
+  @apply text-[length:14px];
 }
 
 .details {
@@ -941,7 +940,7 @@ td small {
 }
 
 .modal-body>p {
-  font-size: 15px;
+  @apply text-[length:15px];
 }
 
 .order-items small {
@@ -1201,7 +1200,7 @@ footer>small {
     gap: 8px;
   }
   .modal-header p {
-    font-size: 12px;
+    @apply text-[length:12px];
   }
   .details {
     font-size: 12px;

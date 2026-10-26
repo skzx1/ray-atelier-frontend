@@ -1003,97 +1003,70 @@ tr:hover td {
 }
 
 .modal {
-  border: 0;
-  border-radius: 16px;
-  padding: 0;
-  width: min(620px,calc(100vw - 32px));
-  max-height: 90vh;
-  color: var(--ink);
-  box-shadow: 0 25px 100px #17362833;
-  background: white;
-  overflow: auto;
+  @apply [border:0];
+  @apply rounded-[16px] p-0 w-[min(620px,calc(100vw_-_32px))] max-h-[90vh] text-ink [box-shadow:0_25px_100px_#17362833] [background:white] overflow-auto;
 }
 
 .modal::backdrop {
-  background: #16332880;
+  @apply [background:#16332880];
   backdrop-filter: blur(5px);
 }
 
 .modal-header {
-  padding: 27px 28px 20px;
-  display: flex;
-  gap: 20px;
-  align-items: flex-start;
-  border-bottom: 1px solid var(--line);
+  @apply p-[27px_28px_20px] [border-bottom:1px_solid_var(--line)];
 }
 
 .modal-header>div {
-  flex: 1;
+  @apply flex-1;
 }
 
 .modal-header h2 {
-  font-size: 22px;
+  @apply text-[length:22px];
 }
 
 .modal-header p {
-  font-size: 12px;
-  color: var(--muted);
-  margin-top: 10px;
+  @apply text-[length:12px] text-muted mt-[10px];
 }
 
 .modal-body {
-  padding: 25px 28px;
+  @apply p-[25px_28px];
 }
 
 .modal-footer {
-  display: flex;
-  justify-content: flex-end;
-  gap: 12px;
-  padding: 19px 28px;
-  border-top: 1px solid var(--line);
-  background: #fafbf8;
+  @apply p-[19px_28px] [border-top:1px_solid_var(--line)] [background:#fafbf8];
 }
 
 .switch {
-  text-align: center;
-  font-size: 12px;
-  color: var(--muted);
-  margin-top: 20px;
+  @apply text-center text-[length:12px] text-muted mt-[20px];
 }
 
 .bank-box {
-  border: 1px solid var(--line);
-  background: var(--paper);
-  padding: 20px;
-  border-radius: 8px;
-  margin-bottom: 24px;
+  @apply [border:1px_solid_var(--line)] [background:var(--paper)] p-[20px];
+  @apply rounded-[8px] mb-[24px];
 }
 
 .bank-box small {
-  display: block;
+  @apply block;
 }
 
 .bank-box span {
-  display: block;
+  @apply block;
 }
 
 .bank-box strong {
-  display: block;
+  @apply block;
 }
 
 .bank-box strong {
-  font-size: 16px;
-  margin: 9px 0;
+  @apply text-[length:16px] m-[9px_0];
 }
 
 .bank-box span {
-  font-size: 13px;
+  @apply text-[length:13px];
 }
 
 .bank-box p {
-  font-size: 11px;
-  color: var(--muted);
-  margin-top: 13px;
+  @apply text-[length:11px] text-muted mt-[13px];
 }
 
 .detail-photo {
@@ -1132,14 +1105,11 @@ tr:hover td {
 }
 
 .modal-body>h2 {
-  font-size: 25px;
-  margin-bottom: 15px;
+  @apply text-[length:25px] mb-[15px];
 }
 
 .modal-body>p {
-  font-size: 13px;
-  color: var(--muted);
-  margin-bottom: 20px;
+  @apply text-[length:13px] text-muted mb-[20px];
 }
 
 .modal-body>.wide {
@@ -1352,19 +1322,11 @@ tr:hover td {
 }
 
 .modal-notice {
-  display: flex;
-  gap: 10px;
-  align-items: center;
-  margin: 18px 28px 0;
-  padding: 12px 15px;
-  background: #fbefec;
-  color: var(--danger);
-  font-size: 12px;
-  border-radius: 7px;
+  @apply flex gap-[10px] items-center m-[18px_28px_0] p-[12px_15px] [background:#fbefec] text-danger text-[length:12px] rounded-[7px];
 }
 
 .modal-notice svg {
-  flex-shrink: 0;
+  @apply shrink-0;
 }
 
 @media (min-width:1600px) {
@@ -1717,20 +1679,19 @@ tr:hover td {
     @apply w-[17px];
   }
   .modal-header {
-    padding: 23px 21px 18px;
-    gap: 10px;
+    @apply p-[23px_21px_18px] gap-[10px];
   }
   .modal-header h2 {
-    font-size: 19px;
+    @apply text-[length:19px];
   }
   .modal-body {
-    padding: 22px 21px;
+    @apply p-[22px_21px];
   }
   .modal-footer {
-    padding: 17px 21px;
+    @apply p-[17px_21px];
   }
   .modal-header p {
-    font-size: 11px;
+    @apply text-[length:11px];
   }
   .modal-body .field>span {
     @apply text-[length:11px];
