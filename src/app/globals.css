@@ -861,10 +861,7 @@ tr:hover td {
 }
 
 .hint {
-  font-size: 11px;
-  line-height: 1.9;
-  color: var(--muted);
-  margin: 10px 0 18px;
+  @apply text-[length:11px] leading-[1.9] text-muted m-[10px_0_18px];
 }
 
 .notice {
@@ -920,85 +917,48 @@ tr:hover td {
 }
 
 .form-panel {
-  padding: 28px;
+  @apply p-[28px];
 }
 
 .form-panel h3 {
-  font-size: 17px;
-  margin-bottom: 20px;
-}
-
-.field {
-  display: block;
-  margin-bottom: 18px;
+  @apply text-[length:17px] mb-[20px];
 }
 
 .field>span {
-  display: block;
-  font-size: 12px;
-  font-weight: 500;
-  margin-bottom: 8px;
-  color: #53664f;
+  @apply block text-[length:12px];
+  @apply font-medium mb-[8px] text-[#53664f];
 }
 
 .field i {
-  color: #aa8c5c;
-  font-style: normal;
+  @apply text-[#aa8c5c] not-italic;
 }
 
 .field input {
-  width: 100%;
-  border: 1px solid #dde3d7;
-  background: #fff;
-  padding: 11px 12px;
-  border-radius: 6px;
-  color: var(--ink);
-  font-size: 13px;
-  line-height: 1.6;
-  min-width: 0;
+  @apply w-full [border:1px_solid_#dde3d7] [background:#fff] p-[11px_12px];
+  @apply rounded-[6px] text-ink text-[length:13px] leading-[1.6] min-w-0;
 }
 
 .field select {
-  width: 100%;
-  border: 1px solid #dde3d7;
-  background: #fff;
-  padding: 11px 12px;
-  border-radius: 6px;
-  color: var(--ink);
-  font-size: 13px;
-  line-height: 1.6;
-  min-width: 0;
+  @apply w-full [border:1px_solid_#dde3d7] [background:#fff] p-[11px_12px];
+  @apply rounded-[6px] text-ink text-[length:13px] leading-[1.6] min-w-0;
 }
 
 .field textarea {
-  width: 100%;
-  border: 1px solid #dde3d7;
-  background: #fff;
-  padding: 11px 12px;
-  border-radius: 6px;
-  color: var(--ink);
-  font-size: 13px;
-  line-height: 1.6;
-  min-width: 0;
+  @apply w-full [border:1px_solid_#dde3d7] [background:#fff] p-[11px_12px];
+  @apply rounded-[6px] text-ink text-[length:13px] leading-[1.6] min-w-0;
 }
 
 .field textarea {
-  min-height: 85px;
-  resize: vertical;
+  @apply min-h-[85px] resize-y;
 }
 
 .field input[type=file] {
-  padding: 10px;
-  font-size: 11px;
+  @apply p-[10px] text-[length:11px];
 }
 
 .field input[type=file]::file-selector-button {
-  background: var(--mint);
-  border: 0;
-  border-radius: 4px;
-  padding: 6px 10px;
-  margin-right: 10px;
-  color: var(--green);
+  @apply [background:var(--mint)] [border:0];
+  @apply rounded-[4px] p-[6px_10px] mr-[10px] text-brand;
 }
 
 .form-grid {
@@ -1771,7 +1731,7 @@ tr:hover td {
     @apply p-[22px];
   }
   .form-panel {
-    padding: 22px;
+    @apply p-[22px];
   }
   .form-grid {
     gap: 0 12px;
@@ -1800,16 +1760,16 @@ tr:hover td {
     font-size: 11px;
   }
   .modal-body .field>span {
-    font-size: 11px;
+    @apply text-[length:11px];
   }
   .field input {
-    font-size: 16px;
+    @apply text-[length:16px];
   }
   .field select {
-    font-size: 16px;
+    @apply text-[length:16px];
   }
   .field textarea {
-    font-size: 16px;
+    @apply text-[length:16px];
   }
   .order-heading>strong {
     font-size: 20px;
