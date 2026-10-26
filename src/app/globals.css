@@ -325,41 +325,24 @@ small {
 }
 
 .service-strip {
-  max-width: 1175px;
-  margin: 0 auto;
-  padding: 24px 2%;
-  display: flex;
-  justify-content: space-around;
-  border-top: 1px solid var(--line);
-  border-bottom: 1px solid var(--line);
-  gap: 18px;
-  color: #637366;
-  font-size: 11px;
+  @apply max-w-[1175px] m-[0_auto] p-[24px_2%] flex justify-around [border-top:1px_solid_var(--line)];
+  @apply [border-bottom:1px_solid_var(--line)] gap-[18px] text-[#637366] text-[length:11px];
 }
 
 .service-strip span {
-  display: flex;
-  align-items: center;
-  gap: 12px;
+  @apply flex items-center gap-[12px];
 }
 
 .service-strip svg {
-  width: 20px;
-  stroke-width: 1.5;
+  @apply w-[20px] [stroke-width:1.5];
 }
 
 .collection {
-  max-width: 1320px;
-  padding: 58px 5.5% 65px;
-  margin: auto;
-  scroll-margin-top: 25px;
+  @apply max-w-[1320px] p-[58px_5.5%_65px] m-auto scroll-mt-[25px];
 }
 
 .section-title {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 30px;
+  @apply flex justify-between items-center mb-[30px];
 }
 
 .section-title .eyebrow {
@@ -367,61 +350,37 @@ small {
 }
 
 .section-title h2 {
-  font-size: 29px;
-  letter-spacing: -.5px;
+  @apply text-[length:29px] tracking-[-.5px];
 }
 
 .section-title p {
-  color: var(--muted);
-  font-size: 12px;
-  margin-top: 9px;
+  @apply text-muted text-[length:12px] mt-[9px];
 }
 
 .collection-count {
-  color: var(--muted);
-  font-size: 11px;
-  display: flex;
-  gap: 12px;
-  align-items: center;
+  @apply text-muted text-[length:11px];
 }
 
 .filters {
-  display: flex;
-  gap: 12px;
-  margin-bottom: 25px;
+  @apply mb-[25px];
 }
 
 .filters .search {
-  flex: 1;
+  @apply flex-1;
 }
 
 .search {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  border: 1px solid var(--line);
-  border-radius: 7px;
-  padding: 11px 15px;
-  color: #8b938b;
-  background: #fff;
+  @apply [border:1px_solid_var(--line)];
+  @apply rounded-[7px] p-[11px_15px] text-[#8b938b] [background:#fff];
 }
 
 .search input {
-  width: 100%;
-  border: 0;
-  outline: none;
-  background: transparent;
-  font-size: 12px;
+  @apply w-full [border:0] [outline:none] [background:transparent] text-[length:12px];
 }
 
 .filters select {
-  border: 1px solid var(--line);
-  background: #fff;
-  border-radius: 7px;
-  padding: 10px 15px;
-  min-width: 155px;
-  font-size: 12px;
-  color: #647164;
+  @apply [border:1px_solid_var(--line)] [background:#fff];
+  @apply rounded-[7px] p-[10px_15px] min-w-[155px] text-[length:12px] text-[#647164];
 }
 
 .fish-grid {
@@ -1749,8 +1708,8 @@ tr:hover td {
     @apply pr-[30px];
   }
   .collection {
-    padding-left: 30px;
-    padding-right: 30px;
+    @apply pl-[30px];
+    @apply pr-[30px];
   }
   .workspace-main {
     padding: 50px;
@@ -1868,50 +1827,37 @@ tr:hover td {
     @apply bottom-[12px] left-[12px] right-[12px] p-[12px];
   }
   .service-strip {
-    padding: 20px 5%;
-    justify-content: flex-start;
-    overflow: auto;
-    gap: 28px;
-    margin: 0 5%;
+    @apply p-[20px_5%] justify-start overflow-auto gap-[28px] m-[0_5%];
   }
   .service-strip>span {
-    white-space: nowrap;
-    font-size: 10px;
+    @apply whitespace-nowrap text-[length:10px];
   }
   .service-strip svg {
-    width: 17px;
+    @apply w-[17px];
   }
   .collection {
-    padding: 35px 5% 40px;
+    @apply p-[35px_5%_40px];
   }
   .section-title {
-    align-items: flex-start;
-    margin-bottom: 24px;
+    @apply items-start mb-[24px];
   }
   .section-title h2 {
-    font-size: 24px;
+    @apply text-[length:24px];
   }
   .section-title p {
-    font-size: 11px;
+    @apply text-[length:11px];
   }
   .collection-count {
-    font-size: 9px;
-    gap: 8px;
-    white-space: nowrap;
-    margin-top: 29px;
+    @apply text-[length:9px] gap-[8px] whitespace-nowrap mt-[29px];
   }
   .filters {
-    flex-wrap: wrap;
-    gap: 10px;
+    @apply flex-wrap gap-[10px];
   }
   .filters .search {
-    flex: 1 1 100%;
+    @apply [flex:1_1_100%];
   }
   .filters select {
-    flex: 1;
-    min-width: 0;
-    padding: 10px;
-    font-size: 11px;
+    @apply flex-1 min-w-0 p-[10px] text-[length:11px];
   }
   .fish-grid {
     grid-template-columns: repeat(2,minmax(0,1fr));
@@ -2262,7 +2208,7 @@ tr:hover td {
 }
 
 .order-toolbar .search {
-  flex: 1;
+  @apply flex-1;
 }
 
 .order-list-loading {
@@ -2315,7 +2261,7 @@ tr:hover td {
     padding: 16px;
   }
   .order-toolbar .search {
-    flex: 1 1 100%;
+    @apply [flex:1_1_100%];
   }
   .order-toolbar .compact {
     @apply ml-auto;
