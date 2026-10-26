@@ -465,11 +465,7 @@ small {
 }
 
 .how {
-  background: var(--paper);
-  padding: 48px 7%;
-  display: grid;
-  grid-template-columns: 1.2fr 1fr 1fr 1fr;
-  gap: 50px;
+  @apply [background:var(--paper)] p-[48px_7%] grid grid-cols-[1.2fr_1fr_1fr_1fr] gap-[50px];
 }
 
 .how .eyebrow {
@@ -477,30 +473,24 @@ small {
 }
 
 .how h2 {
-  font-size: 25px;
+  @apply text-[length:25px];
 }
 
 .how>div>p {
-  font-size: 11px;
-  color: var(--muted);
-  margin-top: 14px;
+  @apply text-[length:11px] text-muted mt-[14px];
 }
 
 .how-step>span {
-  font-size: 28px;
-  color: #a7b09e;
-  font-weight: 400;
+  @apply text-[length:28px] text-[#a7b09e];
+  @apply font-normal;
 }
 
 .how-step h3 {
-  font-size: 14px;
-  margin-top: 20px;
+  @apply text-[length:14px] mt-[20px];
 }
 
 .how-step p {
-  font-size: 11px;
-  line-height: 1.9;
-  color: var(--muted);
+  @apply text-[length:11px] leading-[1.9] text-muted;
 }
 
 footer {
@@ -1695,8 +1685,7 @@ tr:hover td {
     max-width: 500px;
   }
   .how {
-    gap: 30px;
-    padding: 42px 5.5%;
+    @apply gap-[30px] p-[42px_5.5%];
   }
   .species-grid {
     grid-template-columns: repeat(2,1fr);
@@ -1837,25 +1826,22 @@ tr:hover td {
     @apply text-[length:7px] right-[7px] bottom-[7px];
   }
   .how {
-    grid-template-columns: 1fr 1fr;
-    gap: 25px;
-    padding: 35px 5%;
+    @apply grid-cols-[1fr_1fr] gap-[25px] p-[35px_5%];
   }
   .how h2 {
-    font-size: 23px;
+    @apply text-[length:23px];
   }
   .how .eyebrow {
     @apply text-[length:8px];
   }
   .how-step>span {
-    font-size: 24px;
+    @apply text-[length:24px];
   }
   .how-step h3 {
-    font-size: 12px;
-    margin-top: 15px;
+    @apply text-[length:12px] mt-[15px];
   }
   .how-step p {
-    font-size: 10px;
+    @apply text-[length:10px];
   }
   footer {
     padding: 27px 5%;
