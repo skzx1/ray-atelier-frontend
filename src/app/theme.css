@@ -252,22 +252,19 @@ body {
 }
 
 .fish-id {
-  background: #f7f8ffed;
-  color: #545176;
+  @apply [background:#f7f8ffed] text-[#545176];
 }
 
 .available-dot {
-  background: #f7f8ffed;
-  color: #545176;
+  @apply [background:#f7f8ffed] text-[#545176];
 }
 
 .available-dot>span {
-  background: #7584ca;
+  @apply [background:#7584ca];
 }
 
 .illustration {
-  background: #2e2a718c;
-  color: #edf0ff;
+  @apply [background:#2e2a718c] text-[#edf0ff];
 }
 
 .how {
@@ -767,18 +764,15 @@ body {
 }
 
 .fish-id {
-  display: inline-flex;
-  gap: 3px;
-  align-items: center;
-  font-size: 10px;
+  @apply inline-flex gap-[3px] items-center text-[length:10px];
 }
 
 .available-dot {
-  font-size: 10px;
+  @apply text-[length:10px];
 }
 
 .illustration {
-  font-size: 11px;
+  @apply text-[length:11px];
 }
 
 .fish-meta {
@@ -1133,27 +1127,19 @@ footer>small {
     @apply text-[length:16px];
   }
   .fish-id {
-    font-size: 8px;
-    padding: 4px 5px;
-    left: 7px;
-    top: 9px;
+    @apply text-[length:8px] p-[4px_5px] left-[7px] top-[9px];
   }
   .fish-id svg {
-    width: 9px;
+    @apply w-[9px];
   }
   .available-dot {
-    font-size: 8px;
-    right: 6px;
-    top: 9px;
-    padding: 4px 5px;
-    gap: 3px;
+    @apply text-[length:8px] right-[6px] top-[9px] p-[4px_5px] gap-[3px];
   }
   .available-dot svg {
-    width: 10px;
-    height: 10px;
+    @apply w-[10px] h-[10px];
   }
   .illustration {
-    font-size: 9px;
+    @apply text-[length:9px];
   }
   .fish-overline {
     @apply text-[length:8px] tracking-[.7px];

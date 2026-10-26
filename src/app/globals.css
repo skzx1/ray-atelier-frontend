@@ -400,19 +400,11 @@ small {
 }
 
 .fish-image {
-  padding: 0;
-  width: 100%;
-  position: relative;
-  display: block;
-  overflow: hidden;
-  aspect-ratio: 1.1;
-  background: #dce3d6;
+  @apply p-0 aspect-[1.1] [background:#dce3d6];
 }
 
 .fish-image img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
+  @apply w-full h-full object-cover;
   transition: transform .4s;
 }
 
@@ -421,46 +413,20 @@ small {
 }
 
 .fish-id {
-  position: absolute;
-  top: 14px;
-  left: 14px;
-  padding: 4px 7px;
-  background: #f9faf0d9;
-  border-radius: 4px;
-  font-size: 9px;
-  font-weight: 700;
-  letter-spacing: 1px;
+  @apply absolute top-[14px] left-[14px] p-[4px_7px] [background:#f9faf0d9] rounded-[4px] text-[length:9px];
+  @apply font-bold tracking-[1px];
 }
 
 .available-dot {
-  position: absolute;
-  right: 12px;
-  top: 14px;
-  background: #f9faf0d9;
-  display: flex;
-  gap: 5px;
-  align-items: center;
-  font-size: 9px;
-  padding: 4px 7px;
-  border-radius: 4px;
+  @apply absolute right-[12px] top-[14px] [background:#f9faf0d9] flex gap-[5px] items-center text-[length:9px] p-[4px_7px] rounded-[4px];
 }
 
 .available-dot>span {
-  width: 5px;
-  height: 5px;
-  background: #718b60;
-  border-radius: 50%;
+  @apply w-[5px] h-[5px] [background:#718b60] rounded-[50%];
 }
 
 .illustration {
-  position: absolute;
-  bottom: 10px;
-  right: 10px;
-  background: #163c3580;
-  color: #e8eddc;
-  font-size: 9px;
-  padding: 3px 7px;
-  border-radius: 3px;
+  @apply absolute bottom-[10px] right-[10px] [background:#163c3580] text-[#e8eddc] text-[length:9px] p-[3px_7px] rounded-[3px];
 }
 
 .fish-content {
@@ -1853,16 +1819,10 @@ tr:hover td {
     @apply text-[length:9px] gap-[5px];
   }
   .fish-id {
-    font-size: 7px;
-    top: 9px;
-    left: 8px;
-    padding: 3px 5px;
+    @apply text-[length:7px] top-[9px] left-[8px] p-[3px_5px];
   }
   .available-dot {
-    font-size: 7px;
-    top: 9px;
-    right: 7px;
-    padding: 3px 5px;
+    @apply text-[length:7px] top-[9px] right-[7px] p-[3px_5px];
   }
   .fish-bottom {
     @apply mt-[12px] pt-[11px];
@@ -1874,9 +1834,7 @@ tr:hover td {
     @apply w-[27px] h-[27px];
   }
   .illustration {
-    font-size: 7px;
-    right: 7px;
-    bottom: 7px;
+    @apply text-[length:7px] right-[7px] bottom-[7px];
   }
   .how {
     grid-template-columns: 1fr 1fr;
