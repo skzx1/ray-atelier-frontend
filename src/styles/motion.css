@@ -1,5 +1,3 @@
-@reference "./globals.css";
-
 .ocean-atmosphere {
   @apply absolute inset-0 overflow-hidden pointer-events-none rounded-[inherit] z-0 [contain:paint];
 }
