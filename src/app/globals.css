@@ -19,36 +19,33 @@
 }
 
 * {
-  box-sizing: border-box;
+  @apply box-border;
 }
 
 html {
-  scroll-behavior: smooth;
+  @apply scroll-smooth;
 }
 
 body {
-  margin: 0;
-  background: #fff;
-  color: var(--ink);
+  @apply m-0 [background:#fff] text-ink;
   font-family: 'Manrope','Noto Sans Thai',Tahoma,sans-serif;
-  font-size: 14px;
-  line-height: 1.65;
+  @apply text-[length:14px] leading-[1.65];
 }
 
 button {
-  font: inherit;
+  @apply [font:inherit];
 }
 
 input {
-  font: inherit;
+  @apply [font:inherit];
 }
 
 select {
-  font: inherit;
+  @apply [font:inherit];
 }
 
 textarea {
-  font: inherit;
+  @apply [font:inherit];
 }
 
 button {
@@ -72,88 +69,75 @@ textarea {
 }
 
 button {
-  cursor: pointer;
+  @apply cursor-pointer;
 }
 
 button:disabled {
-  cursor: not-allowed;
-  opacity: .5;
+  @apply cursor-not-allowed opacity-[.5];
 }
 
 a {
-  color: var(--green);
-  text-decoration: none;
+  @apply text-brand no-underline;
 }
 
 button {
-  border: 0;
-  background: none;
-  color: inherit;
+  @apply [border:0] [background:none] text-[inherit];
 }
 
 button:focus-visible {
-  outline: 3px solid #bda16a;
-  outline-offset: 3px;
+  @apply [outline:3px_solid_#bda16a] [outline-offset:3px];
 }
 
 a:focus-visible {
-  outline: 3px solid #bda16a;
-  outline-offset: 3px;
+  @apply [outline:3px_solid_#bda16a] [outline-offset:3px];
 }
 
 input:focus-visible {
-  outline: 3px solid #bda16a;
-  outline-offset: 3px;
+  @apply [outline:3px_solid_#bda16a] [outline-offset:3px];
 }
 
 select:focus-visible {
-  outline: 3px solid #bda16a;
-  outline-offset: 3px;
+  @apply [outline:3px_solid_#bda16a] [outline-offset:3px];
 }
 
 textarea:focus-visible {
-  outline: 3px solid #bda16a;
-  outline-offset: 3px;
+  @apply [outline:3px_solid_#bda16a] [outline-offset:3px];
 }
 
 h1 {
-  margin: 0;
+  @apply m-0;
 }
 
 h2 {
-  margin: 0;
+  @apply m-0;
 }
 
 h3 {
-  margin: 0;
+  @apply m-0;
 }
 
 p {
-  margin: 0;
+  @apply m-0;
 }
 
 h1 {
-  font-weight: 600;
-  line-height: 1.4;
+  @apply font-semibold leading-[1.4];
 }
 
 h2 {
-  font-weight: 600;
-  line-height: 1.4;
+  @apply font-semibold leading-[1.4];
 }
 
 h3 {
-  font-weight: 600;
-  line-height: 1.4;
+  @apply font-semibold leading-[1.4];
 }
 
 img {
-  display: block;
-  max-width: 100%;
+  @apply block max-w-full;
 }
 
 small {
-  font-size: 12px;
+  @apply text-[length:12px];
 }
 
 .header {
@@ -1010,42 +994,28 @@ footer>small {
 }
 
 table {
-  width: 100%;
-  border-collapse: collapse;
-  text-align: left;
-  white-space: normal;
-  font-size: 12px;
+  @apply w-full border-collapse text-left whitespace-normal text-[length:12px];
 }
 
 th {
-  padding: 13px 22px;
-  background: #f7f9f4;
-  color: #798975;
-  font-weight: 500;
-  font-size: 10px;
-  white-space: nowrap;
+  @apply p-[13px_22px] [background:#f7f9f4] text-[#798975] font-medium;
+  @apply text-[length:10px] whitespace-nowrap;
 }
 
 td {
-  padding: 17px 22px;
-  border-top: 1px solid var(--line);
-  vertical-align: middle;
+  @apply p-[17px_22px] [border-top:1px_solid_var(--line)] [vertical-align:middle];
 }
 
 td strong {
-  font-weight: 600;
-  white-space: nowrap;
+  @apply font-semibold whitespace-nowrap;
 }
 
 td small {
-  display: block;
-  color: var(--muted);
-  font-size: 10px;
-  margin-top: 5px;
+  @apply block text-muted text-[length:10px] mt-[5px];
 }
 
 tr:hover td {
-  background: #fcfdfb;
+  @apply [background:#fcfdfb];
 }
 
 .badge {
@@ -2000,10 +1970,10 @@ tr:hover td {
     max-width: 250px;
   }
   td {
-    padding: 15px 16px;
+    @apply p-[15px_16px];
   }
   th {
-    padding: 13px 16px;
+    @apply p-[13px_16px];
   }
 }
 
@@ -2436,7 +2406,7 @@ tr:hover td {
 
 @media (prefers-reduced-motion:reduce) {
   html {
-    scroll-behavior: auto;
+    @apply [scroll-behavior:auto];
   }
   * {
     animation: none !important;

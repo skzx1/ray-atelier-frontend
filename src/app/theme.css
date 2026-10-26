@@ -458,12 +458,11 @@ footer {
 }
 
 th {
-  background: #f4f5ff;
-  color: #817e9a;
+  @apply [background:#f4f5ff] text-[#817e9a];
 }
 
 tr:hover td {
-  background: #fafaff;
+  @apply [background:#fafaff];
 }
 
 .note {
@@ -706,7 +705,7 @@ tr:hover td {
 /* Slightly larger reading sizes, with consistent icons alongside labels. */
 
 body {
-  font-size: 16px;
+  @apply text-[length:16px];
 }
 
 .top-nav button {
@@ -1033,15 +1032,15 @@ body {
 }
 
 table {
-  font-size: 14px;
+  @apply text-[length:14px];
 }
 
 th {
-  font-size: 12px;
+  @apply text-[length:12px];
 }
 
 td small {
-  font-size: 12px;
+  @apply text-[length:12px];
 }
 
 .badge {
@@ -1129,7 +1128,7 @@ footer>small {
 
 @media (max-width:760px) {
   body {
-    font-size: 15px;
+    @apply text-[length:15px];
   }
   .header {
     gap: 9px;
@@ -1333,7 +1332,7 @@ footer>small {
     font-size: 11px;
   }
   td small {
-    font-size: 11px;
+    @apply text-[length:11px];
   }
   .badge {
     font-size: 11px;
