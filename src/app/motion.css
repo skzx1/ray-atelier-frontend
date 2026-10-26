@@ -24,11 +24,7 @@
 }
 
 .water-light {
-  position: absolute;
-  left: -30%;
-  top: -25%;
-  width: 42%;
-  height: 150%;
+  @apply absolute left-[-30%] top-[-25%] w-[42%] h-[150%];
   background: linear-gradient(90deg,transparent,#e5efff20,transparent);
   transform: skewX(-23deg);
   animation: light-sweep 19s ease-in-out infinite;
