@@ -1686,11 +1686,7 @@ tr:hover td {
 }
 
 .demo-banner {
-  padding: 10px;
-  text-align: center;
-  background: #fff3d6;
-  color: #8b7448;
-  font-size: 11px;
+  @apply p-[10px] text-center [background:#fff3d6] text-[#8b7448] text-[length:11px];
 }
 
 .error-banner {
@@ -2210,7 +2206,7 @@ tr:hover td {
     font-size: 11px;
   }
   .demo-banner {
-    font-size: 10px;
+    @apply text-[length:10px];
   }
   .empty {
     min-height: 230px;
@@ -2349,49 +2345,36 @@ tr:hover td {
 }
 
 .demo-account {
-  border: 1px solid var(--line);
-  padding: 23px;
-  border-radius: 12px;
-  background: var(--paper);
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
+  @apply [border:1px_solid_var(--line)] p-[23px];
+  @apply rounded-[12px] [background:var(--paper)];
 }
 
 .demo-account>svg {
-  color: var(--green);
-  margin-bottom: 14px;
+  @apply text-brand mb-[14px];
 }
 
 .demo-account>strong {
-  font-size: 17px;
+  @apply text-[length:17px];
 }
 
 .demo-account code {
-  font-size: 12px;
-  color: var(--green);
-  overflow-wrap: anywhere;
+  @apply text-[length:12px] text-brand [overflow-wrap:anywhere];
 }
 
 .demo-account>small {
-  font-size: 10px;
-  color: var(--muted);
-  margin: 5px 0 17px;
-  overflow-wrap: anywhere;
+  @apply text-[length:10px] text-muted m-[5px_0_17px] [overflow-wrap:anywhere];
 }
 
 .demo-account>button {
-  width: 100%;
-  font-size: 11px;
+  @apply w-full text-[length:11px];
 }
 
 .seller-demo {
-  background: #edf2e8;
+  @apply [background:#edf2e8];
 }
 
 .demo-banner {
-  line-height: 1.8;
-  padding: 10px 5%;
+  @apply leading-[1.8] p-[10px_5%];
 }
 
 @media (max-width:1250px) {
@@ -2411,28 +2394,25 @@ tr:hover td {
     @apply text-[length:22px];
   }
   .demo-account {
-    padding: 15px;
-    min-width: 0;
+    @apply p-[15px] min-w-0;
   }
   .demo-account>strong {
-    font-size: 14px;
+    @apply text-[length:14px];
   }
   .demo-entry>div>p {
     @apply text-[length:10px];
   }
   .demo-account code {
-    font-size: 10px;
+    @apply text-[length:10px];
   }
   .demo-account>small {
-    font-size: 9px;
+    @apply text-[length:9px];
   }
   .demo-account>button {
-    padding: 10px 6px;
-    gap: 5px;
-    font-size: 10px;
+    @apply p-[10px_6px] gap-[5px] text-[length:10px];
   }
   .demo-account>button svg {
-    width: 13px;
+    @apply w-[13px];
   }
 }
 
