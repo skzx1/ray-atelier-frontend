@@ -430,7 +430,7 @@ tr:hover td {
 }
 
 .check-line input {
-  accent-color: #6560bd;
+  @apply [accent-color:#6560bd];
 }
 
 .skeleton {
@@ -850,7 +850,7 @@ body {
 }
 
 .check-line {
-  font-size: 13px;
+  @apply text-[length:13px];
 }
 
 .note {
@@ -1179,7 +1179,7 @@ footer>small {
     @apply text-[length:15px];
   }
   .check-line {
-    font-size: 12px;
+    @apply text-[length:12px];
   }
   .hint {
     @apply text-[length:12px];
