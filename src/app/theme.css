@@ -332,12 +332,11 @@ footer {
 }
 
 .quick-grid button {
-  background: #eef1ff;
-  border-color: #dee3f8;
+  @apply [background:#eef1ff] border-[#dee3f8];
 }
 
 .quick-grid svg {
-  color: #7b76c5;
+  @apply text-[#7b76c5];
 }
 
 .metric>div svg {
@@ -903,7 +902,7 @@ body {
 }
 
 .quick-grid button {
-  font-size: 13px;
+  @apply text-[length:13px];
 }
 
 .panel-title h3 {
@@ -1183,7 +1182,7 @@ footer>small {
     @apply text-[length:10px];
   }
   .quick-grid button {
-    font-size: 12px;
+    @apply text-[length:12px];
   }
   .table-wrap table {
     font-size: 13px;
