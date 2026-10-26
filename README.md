@@ -2,6 +2,10 @@
 
 หน้าเว็บระบบซื้อขายปลากระเบน Ray Atelier สร้างด้วย Next.js, React, TypeScript และ Tailwind CSS v4
 
+เว็บ Production: https://ray-atelier-lake.vercel.app
+
+API Production: https://ray-atelier-backend.vercel.app
+
 Repository คู่กัน: https://github.com/skzx1/ray-atelier-backend
 
 ## เริ่มใช้งาน
@@ -41,6 +45,8 @@ npm run test:e2e
 ## Deploy
 
 สร้าง frontend project แยกจาก backend กำหนด `BACKEND_URL=https://your-backend.example` ใน build environment ของ frontend และตั้ง `APP_URL=https://your-frontend.example` ใน backend session cookie เป็น HttpOnly และถูกส่งผ่าน `/api` ของ frontend
+
+โปรเจกต์ Vercel ปัจจุบันของ frontend คือ `big-d2/ray-atelier` โดยตั้ง `BACKEND_URL=https://ray-atelier-backend.vercel.app` ส่วน `.vercelignore` กรองข้อมูล local, env, dependencies และผลทดสอบออกจากไฟล์ deploy
 
 ## โครงสร้าง
 
