@@ -180,8 +180,7 @@ body {
 }
 
 .demo-entry {
-  padding-top: 10px;
-  margin-bottom: 42px;
+  @apply pt-[10px] mb-[42px];
 }
 
 .demo-account {
@@ -199,7 +198,7 @@ body {
 }
 
 .demo-entry h2 {
-  color: #4d4b9b;
+  @apply text-[#4d4b9b];
 }
 
 .section-title h2 {
@@ -599,11 +598,10 @@ tr:hover td {
     @apply h-[55px];
   }
   .demo-entry {
-    padding-top: 0;
-    margin-bottom: 30px;
+    @apply pt-0 mb-[30px];
   }
   .demo-entry h2 {
-    font-size: 22px;
+    @apply text-[length:22px];
   }
   .demo-account {
     border-radius: 14px;
@@ -706,7 +704,7 @@ body {
 }
 
 .demo-entry>div>p {
-  font-size: 14px;
+  @apply text-[length:14px];
 }
 
 .demo-account>strong {
@@ -1101,7 +1099,7 @@ footer>small {
     @apply min-h-[725px];
   }
   .demo-entry>div>p {
-    font-size: 12px;
+    @apply text-[length:12px];
   }
   .demo-account>strong {
     font-size: 16px;

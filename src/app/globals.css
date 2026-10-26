@@ -2337,24 +2337,15 @@ tr:hover td {
 }
 
 .demo-entry {
-  max-width: 1175px;
-  margin: 0 auto 40px;
-  display: grid;
-  grid-template-columns: 1.15fr 1fr 1fr;
-  gap: 22px;
-  padding: 26px 0;
-  align-items: center;
+  @apply max-w-[1175px] m-[0_auto_40px] grid-cols-[1.15fr_1fr_1fr] gap-[22px] p-[26px_0];
 }
 
 .demo-entry h2 {
-  font-size: 25px;
+  @apply text-[length:25px];
 }
 
 .demo-entry>div>p {
-  font-size: 12px;
-  color: var(--muted);
-  margin: 10px 0;
-  line-height: 1.9;
+  @apply text-[length:12px] text-muted m-[10px_0] leading-[1.9];
 }
 
 .demo-account {
@@ -2405,22 +2396,19 @@ tr:hover td {
 
 @media (max-width:1250px) {
   .demo-entry {
-    margin: 0 5.5% 30px;
+    @apply m-[0_5.5%_30px];
   }
 }
 
 @media (max-width:760px) {
   .demo-entry {
-    grid-template-columns: 1fr 1fr;
-    gap: 12px;
-    margin: 0 5% 25px;
-    padding: 15px 0;
+    @apply grid-cols-[1fr_1fr] gap-[12px] m-[0_5%_25px] p-[15px_0];
   }
   .demo-entry>div:first-child {
-    grid-column: 1/-1;
+    @apply [grid-column:1/-1];
   }
   .demo-entry h2 {
-    font-size: 22px;
+    @apply text-[length:22px];
   }
   .demo-account {
     padding: 15px;
@@ -2430,7 +2418,7 @@ tr:hover td {
     font-size: 14px;
   }
   .demo-entry>div>p {
-    font-size: 10px;
+    @apply text-[length:10px];
   }
   .demo-account code {
     font-size: 10px;
