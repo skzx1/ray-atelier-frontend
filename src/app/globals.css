@@ -522,10 +522,7 @@ footer>small {
 }
 
 .workspace {
-  display: grid;
-  grid-template-columns: 240px minmax(0,1fr);
-  min-height: calc(100vh - 200px);
-  background: var(--paper);
+  @apply grid-cols-[240px_minmax(0,1fr)] min-h-[calc(100vh_-_200px)] [background:var(--paper)];
 }
 
 .sidebar {
@@ -600,18 +597,11 @@ footer>small {
 }
 
 .workspace-main {
-  padding: 42px 4%;
-  min-width: 0;
-  max-width: 1500px;
-  width: 100%;
+  @apply p-[42px_4%] max-w-[1500px];
 }
 
 .workspace-title {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 20px;
-  margin-bottom: 30px;
+  @apply flex items-center justify-between gap-[20px] mb-[30px];
 }
 
 .workspace-title .eyebrow {
@@ -619,13 +609,11 @@ footer>small {
 }
 
 .workspace-title h1 {
-  font-size: 28px;
+  @apply text-[length:28px];
 }
 
 .workspace-title p {
-  color: var(--muted);
-  font-size: 12px;
-  margin-top: 10px;
+  @apply text-muted text-[length:12px] mt-[10px];
 }
 
 .panel {
@@ -1636,7 +1624,7 @@ tr:hover td {
     @apply pr-[30px];
   }
   .workspace-main {
-    padding: 50px;
+    @apply p-[50px];
   }
 }
 
@@ -1657,13 +1645,13 @@ tr:hover td {
     @apply gap-[20px];
   }
   .workspace {
-    grid-template-columns: 210px 1fr;
+    @apply grid-cols-[210px_1fr];
   }
   .sidebar {
     padding: 25px 12px;
   }
   .workspace-main {
-    padding: 32px 3%;
+    @apply p-[32px_3%];
   }
   .metrics {
     grid-template-columns: repeat(2,1fr);
@@ -1846,7 +1834,7 @@ tr:hover td {
     @apply ml-auto;
   }
   .workspace {
-    display: block;
+    @apply block;
   }
   .sidebar {
     display: none;
@@ -1864,7 +1852,7 @@ tr:hover td {
     padding: 10px 12px;
   }
   .workspace-main {
-    padding: 24px 5% 32px;
+    @apply p-[24px_5%_32px];
   }
   .mobile-nav {
     display: flex;
@@ -1876,16 +1864,13 @@ tr:hover td {
     padding: 0;
   }
   .workspace-title {
-    margin-bottom: 23px;
-    align-items: flex-start;
-    gap: 12px;
+    @apply mb-[23px] items-start gap-[12px];
   }
   .workspace-title h1 {
-    font-size: 23px;
+    @apply text-[length:23px];
   }
   .workspace-title p {
-    font-size: 10px;
-    line-height: 1.8;
+    @apply text-[length:10px] leading-[1.8];
   }
   .workspace-title .primary {
     @apply p-[9px_13px] text-[length:10px] whitespace-nowrap;
