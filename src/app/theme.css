@@ -324,7 +324,7 @@ footer {
 }
 
 .panel {
-  border-color: #e3e5f4;
+  @apply border-[#e3e5f4];
 }
 
 .metric {
@@ -401,9 +401,7 @@ tr:hover td {
 }
 
 .note {
-  background: #f2f4ff;
-  border-color: #dde3fa;
-  color: #656490;
+  @apply [background:#f2f4ff] border-[#dde3fa] text-[#656490];
 }
 
 .bank-box {
@@ -874,7 +872,7 @@ body {
 }
 
 .note {
-  font-size: 13px;
+  @apply text-[length:13px];
 }
 
 .sidebar>button {
@@ -906,7 +904,7 @@ body {
 }
 
 .panel-title h3 {
-  font-size: 17px;
+  @apply text-[length:17px];
 }
 
 table {
@@ -1202,7 +1200,7 @@ footer>small {
     height: 12px;
   }
   .panel-title h3 {
-    font-size: 15px;
+    @apply text-[length:15px];
   }
   .check-line {
     font-size: 12px;
@@ -1211,7 +1209,7 @@ footer>small {
     font-size: 12px;
   }
   .note {
-    font-size: 12px;
+    @apply text-[length:12px];
   }
   .workspace-title .primary {
     @apply text-[length:12px];
