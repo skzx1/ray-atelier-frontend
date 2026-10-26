@@ -1,0 +1,1 @@
+export default function ThemeCredit(){return <div className="theme-credit">Theme inspiration: <a href="https://www.freepik.com" target="_blank" rel="noopener noreferrer">pikisuperstar / Freepik</a></div>;}
