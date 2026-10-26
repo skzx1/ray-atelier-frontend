@@ -271,90 +271,58 @@ small {
 }
 
 .primary {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 10px;
-  min-height: 44px;
-  border-radius: 7px;
-  padding: 11px 20px;
-  font-weight: 600;
-  font-size: 13px;
+  @apply min-h-[44px] rounded-[7px] p-[11px_20px] font-semibold;
+  @apply text-[length:13px];
   transition: background .2s;
 }
 
 .secondary {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 10px;
-  min-height: 44px;
-  border-radius: 7px;
-  padding: 11px 20px;
-  font-weight: 600;
-  font-size: 13px;
+  @apply min-h-[44px] rounded-[7px] p-[11px_20px] font-semibold;
+  @apply text-[length:13px];
   transition: background .2s;
 }
 
 .danger {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 10px;
-  min-height: 44px;
-  border-radius: 7px;
-  padding: 11px 20px;
-  font-weight: 600;
-  font-size: 13px;
+  @apply min-h-[44px] rounded-[7px] p-[11px_20px] font-semibold;
+  @apply text-[length:13px];
   transition: background .2s;
 }
 
 .primary {
-  background: var(--green);
-  color: #fff;
+  @apply [background:var(--green)] text-[#fff];
 }
 
 .primary:hover:not(:disabled) {
-  background: #133c31;
+  @apply [background:#133c31];
 }
 
 .secondary {
-  border: 1px solid var(--line);
-  background: white;
-  color: var(--green);
+  @apply [border:1px_solid_var(--line)] [background:white] text-brand;
 }
 
 .secondary:hover {
-  background: var(--paper);
+  @apply [background:var(--paper)];
 }
 
 .danger {
-  background: #fbefec;
-  color: var(--danger);
+  @apply [background:#fbefec] text-danger;
 }
 
 .wide {
-  width: 100%;
+  @apply w-full;
 }
 
 .compact {
-  min-height: 32px;
-  padding: 5px 12px;
-  font-size: 12px;
+  @apply min-h-[32px] p-[5px_12px] text-[length:12px];
 }
 
 .text-button {
-  color: var(--green);
-  display: inline-flex;
-  gap: 7px;
-  align-items: center;
-  font-size: 13px;
-  font-weight: 600;
-  padding: 0;
+  @apply text-brand inline-flex gap-[7px] items-center text-[length:13px];
+  @apply font-semibold p-0;
 }
 
 .danger-text {
-  color: var(--danger);
+  @apply text-danger;
 }
 
 .eyebrow {
@@ -404,8 +372,7 @@ small {
 }
 
 .hero .primary {
-  padding: 14px 24px;
-  font-size: 13px;
+  @apply p-[14px_24px] text-[length:13px];
 }
 
 .hero-assurance {
@@ -1156,8 +1123,7 @@ tr:hover td {
 }
 
 .row-actions .text-button {
-  font-size: 10px;
-  white-space: nowrap;
+  @apply text-[length:10px] whitespace-nowrap;
 }
 
 .empty {
@@ -1505,7 +1471,7 @@ tr:hover td {
 }
 
 .schedule-row .text-button {
-  font-size: 10px;
+  @apply text-[length:10px];
 }
 
 .settings-panel {
@@ -1676,7 +1642,7 @@ tr:hover td {
 }
 
 .modal-body>.wide {
-  margin-top: 22px;
+  @apply mt-[22px];
 }
 
 .order-heading {
@@ -2214,14 +2180,10 @@ tr:hover td {
     line-height: 1.8;
   }
   .workspace-title .primary {
-    padding: 9px 13px;
-    font-size: 10px;
-    white-space: nowrap;
+    @apply p-[9px_13px] text-[length:10px] whitespace-nowrap;
   }
   .workspace-title .secondary {
-    padding: 9px 13px;
-    font-size: 10px;
-    white-space: nowrap;
+    @apply p-[9px_13px] text-[length:10px] whitespace-nowrap;
   }
   .workspace-title .eyebrow {
     font-size: 8px;
@@ -2483,7 +2445,7 @@ tr:hover td {
 }
 
 .pagination .compact {
-  padding: 6px 10px;
+  @apply p-[6px_10px];
 }
 
 .pagination>span {
@@ -2499,7 +2461,7 @@ tr:hover td {
     flex: 1 1 100%;
   }
   .order-toolbar .compact {
-    margin-left: auto;
+    @apply ml-auto;
   }
   .pagination {
     flex-wrap: wrap;

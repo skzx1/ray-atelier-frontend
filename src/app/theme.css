@@ -73,23 +73,20 @@ body {
 }
 
 .primary {
-  background: #6564c9;
-  border-radius: 24px;
-  box-shadow: 0 4px 14px #5553b615;
+  @apply [background:#6564c9] rounded-[24px] [box-shadow:0_4px_14px_#5553b615];
 }
 
 .primary:hover:not(:disabled) {
-  background: #4b48a9;
+  @apply [background:#4b48a9];
 }
 
 .secondary {
-  border-color: #cfd1ed;
-  border-radius: 24px;
-  color: #5553b6;
+  @apply border-[#cfd1ed];
+  @apply rounded-[24px] text-[#5553b6];
 }
 
 .secondary:hover {
-  background: #f0f1ff;
+  @apply [background:#f0f1ff];
 }
 
 .field input {
@@ -128,7 +125,7 @@ body {
 }
 
 .text-button {
-  color: #5553b6;
+  @apply text-[#5553b6];
 }
 
 .ocean-hero {
@@ -197,13 +194,11 @@ body {
 }
 
 .ocean-hero .primary {
-  background: #fff;
-  color: #5153aa;
-  padding: 14px 26px;
+  @apply [background:#fff] text-[#5153aa] p-[14px_26px];
 }
 
 .ocean-hero .primary:hover {
-  background: #dfe9ff;
+  @apply [background:#dfe9ff];
 }
 
 .ocean-hero .hero-assurance {
@@ -632,8 +627,7 @@ tr:hover td {
     margin-top: 15px;
   }
   .ocean-hero .hero-copy .primary {
-    padding: 11px 20px;
-    font-size: 12px;
+    @apply p-[11px_20px] text-[length:12px];
   }
   .ocean-hero .hero-assurance {
     margin-top: 18px;
@@ -732,23 +726,23 @@ body {
 }
 
 .primary {
-  font-size: 15px;
+  @apply text-[length:15px];
 }
 
 .secondary {
-  font-size: 15px;
+  @apply text-[length:15px];
 }
 
 .danger {
-  font-size: 15px;
+  @apply text-[length:15px];
 }
 
 .text-button {
-  font-size: 15px;
+  @apply text-[length:15px];
 }
 
 .compact {
-  font-size: 13px;
+  @apply text-[length:13px];
 }
 
 .ocean-hero .hero-copy>p {
@@ -757,7 +751,7 @@ body {
 }
 
 .ocean-hero .primary {
-  font-size: 15px;
+  @apply text-[length:15px];
 }
 
 .hero-assurance {
@@ -1154,7 +1148,7 @@ footer>small {
     max-width: 350px;
   }
   .ocean-hero .hero-copy .primary {
-    font-size: 14px;
+    @apply text-[length:14px];
   }
   .hero-assurance {
     font-size: 12px;
@@ -1355,10 +1349,10 @@ footer>small {
     font-size: 12px;
   }
   .workspace-title .primary {
-    font-size: 12px;
+    @apply text-[length:12px];
   }
   .workspace-title .secondary {
-    font-size: 12px;
+    @apply text-[length:12px];
   }
   .pagination {
     font-size: 12px;
