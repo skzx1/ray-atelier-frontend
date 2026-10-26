@@ -11,16 +11,11 @@
 }
 
 .water-bubble {
-  position: absolute;
-  left: var(--bubble-x);
-  bottom: -30px;
-  width: var(--bubble-size);
-  height: var(--bubble-size);
-  border: 1px solid #e0ebff8c;
-  border-radius: 50%;
+  @apply absolute left-[var(--bubble-x)] bottom-[-30px] w-[var(--bubble-size)] h-[var(--bubble-size)] [border:1px_solid_#e0ebff8c];
+  @apply rounded-[50%];
   background: radial-gradient(circle at 30% 28%,#f2f8ff8c,transparent 50%);
   animation: bubble-rise var(--bubble-duration) var(--bubble-delay) linear infinite;
-  opacity: 0;
+  @apply opacity-0;
 }
 
 .water-light {
@@ -99,7 +94,7 @@
 }
 
 .account-page .water-bubble {
-  border-color: #a9b5ef80;
+  @apply border-[#a9b5ef80];
   background: radial-gradient(circle at 30% 28%,#c5d1ff77,transparent 55%);
 }
 
@@ -458,7 +453,7 @@
     display: none;
   }
   .ocean-atmosphere .water-bubble:nth-of-type(n+8) {
-    display: none;
+    @apply hidden;
   }
   .ocean-hero .ocean-ray {
     animation-name: ray-glide-mobile;

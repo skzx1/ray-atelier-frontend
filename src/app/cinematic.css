@@ -586,12 +586,7 @@
 /* Slow currents, drifting sunlight and bubbles sit behind the storefront copy. */
 
 .ocean-current {
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-  overflow: hidden;
-  pointer-events: none;
-  contain: paint;
+  @apply absolute inset-0 z-0 overflow-hidden pointer-events-none [contain:paint];
 }
 
 .current-light {
@@ -625,33 +620,24 @@
 }
 
 .current-bubble {
-  position: absolute;
-  bottom: -25px;
-  border: 1px solid #edfbff9c;
-  border-radius: 50%;
+  @apply absolute bottom-[-25px] [border:1px_solid_#edfbff9c];
+  @apply rounded-[50%];
   background: radial-gradient(circle at 28% 25%,#fff9,transparent 55%);
-  box-shadow: inset -1px -1px 3px #dceaff26;
-  opacity: 0;
+  @apply [box-shadow:inset_-1px_-1px_3px_#dceaff26] opacity-0;
   will-change: translate,opacity;
 }
 
 .current-school {
-  position: absolute;
-  width: 145px;
-  height: 75px;
-  color: #292e7540;
+  @apply absolute w-[145px] h-[75px] text-[#292e7540];
   will-change: translate;
 }
 
 .current-school-0 {
-  top: 17%;
-  left: 3%;
+  @apply top-[17%] left-[3%];
 }
 
 .current-school-1 {
-  top: 31%;
-  right: 4%;
-  width: 105px;
+  @apply top-[31%] right-[4%] w-[105px];
   transform: scaleX(-1);
 }
 
@@ -661,15 +647,13 @@
 
 @media (max-width:760px) {
   .current-bubble:nth-of-type(n+10) {
-    display: none;
+    @apply hidden;
   }
   .current-school {
-    width: 85px;
+    @apply w-[85px];
   }
   .current-school-1 {
-    top: 52%;
-    right: 0;
-    width: 75px;
+    @apply top-[52%] right-0 w-[75px];
   }
   .current-caustic {
     @apply inset-[42%_-40%_-15%];
