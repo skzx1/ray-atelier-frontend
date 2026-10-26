@@ -1,6 +1,6 @@
 # Ray Atelier Frontend
 
-หน้าเว็บระบบซื้อขายปลากระเบน Ray Atelier สร้างด้วย Next.js, React และ TypeScript
+หน้าเว็บระบบซื้อขายปลากระเบน Ray Atelier สร้างด้วย Next.js, React, TypeScript และ Tailwind CSS v4
 
 Repository คู่กัน: https://github.com/skzx1/ray-atelier-backend
 
@@ -54,3 +54,13 @@ npm run test:e2e
 `types.ts` และ `demo.ts` เป็นสัญญาข้อมูลที่ใช้ร่วมกับ backend หากเปลี่ยนต้องปรับทั้งสอง repository ให้ตรงกัน
 
 ภาพธีมเป็นภาพประกอบ ลิงก์เครดิตอยู่ในส่วนท้ายเว็บ ไม่มีไฟล์รายงาน SA แผนภาพ สำรอง ฐานข้อมูลจริง หรือข้อมูลเข้าสู่ระบบส่วนตัวใน repository นี้
+
+## การจัดสไตล์ด้วย Tailwind
+
+ใช้ Tailwind CSS v4 ผ่าน `@tailwindcss/postcss` และ `postcss.config.mjs` จุดนำเข้าเดียวคือ `src/app/globals.css` ซึ่งกำหนดสี `brand`, `ink`, `muted`, `line`, `paper`, `mint`, `gold`, `danger` และฟอนต์ `sans` ด้วย `@theme inline`
+
+โครงสร้าง component ใช้ utility classes ใน JSX เช่น `flex`, `grid`, `items-center`, `gap-3` และ `overflow-hidden` สไตล์ร่วมและ scoped variants สำหรับปุ่ม ฟอร์ม ตาราง การ์ด และหน้า login อยู่ใน `src/styles/` โดยใช้ `@apply` ส่วน keyframes, gradients และการเคลื่อนฉากรายเฟรมใช้ CSS/ค่าตัวแปรเฉพาะของฉาก
+
+ยังคง reset ของเว็บเดิมไว้แทน Preflight เพื่อรักษารูปแบบของ form, dialog และ typography คลาสชื่อเดิมบางส่วนเป็น hooks ของ animation, scoped variants และ UI tests จึงต้องคงไว้เมื่อปรับ utility classes
+
+เมื่อต้องการแก้หน้า ให้แก้ layout ที่ JSX และแก้รูปแบบ component ที่ใช้ซ้ำใน `src/styles/` ตรวจจอ desktop/mobile ด้วย `npm run build` และ `npm run test:demo` หลังเปิด backend และ frontend ตามคำแนะนำด้านบน
