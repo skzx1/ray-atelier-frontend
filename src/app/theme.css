@@ -437,14 +437,11 @@ tr:hover td {
 }
 
 .account-page {
-  background: #f2f3ff;
+  @apply [background:#f2f3ff];
 }
 
 .account-layout {
-  max-width: 1180px;
-  gap: 75px;
-  padding-top: 55px;
-  min-height: calc(100vh - 150px);
+  @apply max-w-[1180px] gap-[75px] pt-[55px] min-h-[calc(100vh_-_150px)];
 }
 
 .account-story h1 {
@@ -515,7 +512,7 @@ tr:hover td {
     @apply text-[length:48px];
   }
   .account-layout {
-    gap: 35px;
+    @apply gap-[35px];
   }
   .account-story h1 {
     font-size: 30px;
@@ -575,9 +572,7 @@ tr:hover td {
     @apply pt-[35px];
   }
   .account-layout {
-    padding: 30px 5% 45px;
-    gap: 24px;
-    min-height: calc(100vh - 140px);
+    @apply p-[30px_5%_45px] gap-[24px] min-h-[calc(100vh_-_140px)];
   }
   .account-story h1 {
     font-size: 25px;
