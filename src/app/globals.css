@@ -971,16 +971,11 @@ tr:hover td {
 }
 
 .schedule-row {
-  display: flex;
-  gap: 14px;
-  align-items: center;
-  padding: 18px 23px;
-  border-top: 1px solid var(--line);
-  font-size: 11px;
+  @apply p-[18px_23px] [border-top:1px_solid_var(--line)] text-[length:11px];
 }
 
 .schedule-row>span:nth-child(2) {
-  flex: 1;
+  @apply flex-1;
 }
 
 .schedule-row .text-button {
@@ -988,30 +983,23 @@ tr:hover td {
 }
 
 .settings-panel {
-  max-width: 760px;
+  @apply max-w-[760px];
 }
 
 .settings-panel h3:not(:first-child) {
-  margin-top: 30px;
-  border-top: 1px solid var(--line);
-  padding-top: 28px;
+  @apply mt-[30px] [border-top:1px_solid_var(--line)] pt-[28px];
 }
 
 .settings-toggle {
-  padding: 20px;
-  background: var(--paper);
-  border-radius: 7px;
+  @apply p-[20px] [background:var(--paper)] rounded-[7px];
 }
 
 .settings-toggle strong {
-  display: block;
+  @apply block;
 }
 
 .settings-toggle small {
-  display: block;
-  margin-top: 5px;
-  color: var(--muted);
-  font-size: 10px;
+  @apply block mt-[5px] text-muted text-[length:10px];
 }
 
 .modal {
@@ -1723,11 +1711,10 @@ tr:hover td {
     @apply gap-[0_12px];
   }
   .schedule-row {
-    padding: 16px;
-    gap: 10px;
+    @apply p-[16px] gap-[10px];
   }
   .schedule-row svg {
-    width: 17px;
+    @apply w-[17px];
   }
   .modal-header {
     padding: 23px 21px 18px;

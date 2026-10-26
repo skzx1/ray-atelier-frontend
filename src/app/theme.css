@@ -397,7 +397,7 @@ tr:hover td {
 }
 
 .settings-toggle {
-  background: #f4f5ff;
+  @apply [background:#f4f5ff];
 }
 
 .toast {
