@@ -384,22 +384,19 @@ small {
 }
 
 .fish-grid {
-  display: grid;
-  grid-template-columns: repeat(4,minmax(0,1fr));
-  gap: 23px;
+  @apply grid-cols-[repeat(4,minmax(0,1fr))] gap-[23px];
 }
 
 .fish-card {
-  border: 1px solid var(--line);
-  border-radius: 10px;
-  overflow: hidden;
+  @apply [border:1px_solid_var(--line)];
+  @apply rounded-[10px];
   transition: transform .2s,box-shadow .2s;
-  background: #fff;
+  @apply [background:#fff];
 }
 
 .fish-card:hover {
   transform: translateY(-4px);
-  box-shadow: 0 12px 30px #17382a0a;
+  @apply [box-shadow:0_12px_30px_#17382a0a];
 }
 
 .fish-image {
@@ -467,57 +464,38 @@ small {
 }
 
 .fish-content {
-  padding: 19px 17px 15px;
+  @apply p-[19px_17px_15px];
 }
 
 .fish-overline {
-  letter-spacing: 1.3px;
-  font-size: 8px;
-  color: #91a18a;
-  margin-bottom: 5px;
-  font-weight: 600;
+  @apply tracking-[1.3px] text-[length:8px] text-[#91a18a] mb-[5px];
+  @apply font-semibold;
 }
 
 .fish-title {
-  font-size: 16px;
-  font-weight: 700;
-  padding: 0;
+  @apply text-[length:16px];
+  @apply font-bold p-0;
 }
 
 .fish-content>p {
-  font-size: 11px;
-  color: var(--muted);
-  margin-top: 7px;
-  display: flex;
-  gap: 7px;
+  @apply text-[length:11px] text-muted mt-[7px] flex gap-[7px];
 }
 
 .fish-bottom {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-top: 17px;
-  padding-top: 14px;
-  border-top: 1px solid #edf0e9;
+  @apply mt-[17px] pt-[14px] [border-top:1px_solid_#edf0e9];
 }
 
 .fish-bottom strong {
-  font-size: 17px;
-  font-weight: 700;
+  @apply text-[length:17px];
+  @apply font-bold;
 }
 
 .add-button {
-  height: 31px;
-  width: 31px;
-  border-radius: 6px;
-  background: #edf2e9;
-  color: var(--green);
-  display: grid;
-  place-items: center;
+  @apply h-[31px] w-[31px] rounded-[6px] [background:#edf2e9] text-brand grid place-items-center;
 }
 
 .add-button:hover {
-  background: #dce8d7;
+  @apply [background:#dce8d7];
 }
 
 .how {
@@ -1666,9 +1644,9 @@ tr:hover td {
 }
 
 .skeleton {
-  height: 330px;
+  @apply h-[330px];
   background: linear-gradient(110deg,#eef2e9 8%,#f9faf7 18%,#eef2e9 33%);
-  background-size: 200% 100%;
+  @apply [background-size:200%_100%];
   animation: shimmer 1.4s linear infinite;
 }
 
@@ -1721,7 +1699,7 @@ tr:hover td {
     @apply gap-[35px];
   }
   .fish-grid {
-    grid-template-columns: repeat(3,1fr);
+    @apply grid-cols-[repeat(3,1fr)];
   }
   .header {
     @apply p-[0_4%] h-[88px];
@@ -1860,22 +1838,19 @@ tr:hover td {
     @apply flex-1 min-w-0 p-[10px] text-[length:11px];
   }
   .fish-grid {
-    grid-template-columns: repeat(2,minmax(0,1fr));
-    gap: 13px;
+    @apply grid-cols-[repeat(2,minmax(0,1fr))] gap-[13px];
   }
   .fish-content {
-    padding: 13px 12px;
+    @apply p-[13px_12px];
   }
   .fish-overline {
-    font-size: 6px;
-    letter-spacing: 1px;
+    @apply text-[length:6px] tracking-[1px];
   }
   .fish-title {
-    font-size: 13px;
+    @apply text-[length:13px];
   }
   .fish-content>p {
-    font-size: 9px;
-    gap: 5px;
+    @apply text-[length:9px] gap-[5px];
   }
   .fish-id {
     font-size: 7px;
@@ -1890,15 +1865,13 @@ tr:hover td {
     padding: 3px 5px;
   }
   .fish-bottom {
-    margin-top: 12px;
-    padding-top: 11px;
+    @apply mt-[12px] pt-[11px];
   }
   .fish-bottom strong {
-    font-size: 14px;
+    @apply text-[length:14px];
   }
   .add-button {
-    width: 27px;
-    height: 27px;
+    @apply w-[27px] h-[27px];
   }
   .illustration {
     font-size: 7px;
