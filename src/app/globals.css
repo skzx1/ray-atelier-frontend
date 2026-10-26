@@ -526,74 +526,48 @@ footer>small {
 }
 
 .sidebar {
-  background: #fff;
-  border-right: 1px solid var(--line);
-  padding: 28px 18px;
+  @apply [background:#fff] [border-right:1px_solid_var(--line)] p-[28px_18px];
 }
 
 .account-summary {
-  padding: 0 12px 23px;
-  border-bottom: 1px solid var(--line);
-  margin-bottom: 19px;
+  @apply p-[0_12px_23px] [border-bottom:1px_solid_var(--line)] mb-[19px];
 }
 
 .avatar {
-  height: 38px;
-  width: 38px;
-  background: var(--mint);
-  border-radius: 11px;
-  display: grid;
-  place-items: center;
-  font-weight: 700;
-  margin-bottom: 12px;
+  @apply h-[38px] w-[38px] [background:var(--mint)] rounded-[11px] grid place-items-center font-bold mb-[12px];
 }
 
 .account-summary>strong {
-  display: block;
-  font-size: 13px;
+  @apply block text-[length:13px];
 }
 
 .account-summary>small {
-  color: var(--muted);
-  font-size: 10px;
+  @apply text-muted text-[length:10px];
 }
 
 .sidebar>button {
-  width: 100%;
-  padding: 11px 12px;
-  text-align: left;
-  font-size: 12px;
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  margin-bottom: 4px;
-  border-radius: 7px;
-  color: #718174;
+  @apply w-full p-[11px_12px] text-left text-[length:12px] flex items-center gap-[12px] mb-[4px] rounded-[7px] text-[#718174];
 }
 
 .sidebar>button.selected {
-  background: var(--mint);
-  color: var(--green);
-  font-weight: 600;
+  @apply [background:var(--mint)] text-brand font-semibold;
 }
 
 .sidebar>button:hover {
-  background: var(--paper);
+  @apply [background:var(--paper)];
 }
 
 .sidebar button b {
-  margin-left: auto;
+  @apply ml-auto;
 }
 
 .sidebar button small {
-  margin-left: auto;
+  @apply ml-auto;
 }
 
 .sidebar .back-store {
-  margin-top: 25px;
-  border-top: 1px solid var(--line);
-  border-radius: 0;
-  padding-top: 20px;
+  @apply mt-[25px] [border-top:1px_solid_var(--line)];
+  @apply rounded-none pt-[20px];
 }
 
 .workspace-main {
@@ -1648,7 +1622,7 @@ tr:hover td {
     @apply grid-cols-[210px_1fr];
   }
   .sidebar {
-    padding: 25px 12px;
+    @apply p-[25px_12px];
   }
   .workspace-main {
     @apply p-[32px_3%];
@@ -1837,19 +1811,17 @@ tr:hover td {
     @apply block;
   }
   .sidebar {
-    display: none;
-    border-right: 0;
-    border-bottom: 1px solid var(--line);
-    padding: 18px 5%;
+    @apply hidden [border-right:0];
+    @apply [border-bottom:1px_solid_var(--line)] p-[18px_5%];
   }
   .sidebar.open {
-    display: block;
+    @apply block;
   }
   .sidebar .account-summary {
-    display: none;
+    @apply hidden;
   }
   .sidebar>button {
-    padding: 10px 12px;
+    @apply p-[10px_12px];
   }
   .workspace-main {
     @apply p-[24px_5%_32px];

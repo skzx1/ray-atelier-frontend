@@ -304,25 +304,23 @@ footer {
 }
 
 .sidebar>button.selected {
-  background: #edf0ff;
-  color: #5852aa;
+  @apply [background:#edf0ff] text-[#5852aa];
 }
 
 .sidebar>button:hover {
-  background: #f6f6ff;
+  @apply [background:#f6f6ff];
 }
 
 .account-summary>small {
-  color: #797493;
+  @apply text-[#797493];
 }
 
 .sidebar>button {
-  color: #797493;
+  @apply text-[#797493];
 }
 
 .avatar {
-  background: #edf0ff;
-  color: #5852aa;
+  @apply [background:#edf0ff] text-[#5852aa];
 }
 
 .panel {
@@ -881,15 +879,15 @@ body {
 }
 
 .sidebar>button {
-  font-size: 14px;
+  @apply text-[length:14px];
 }
 
 .account-summary>strong {
-  font-size: 15px;
+  @apply text-[length:15px];
 }
 
 .account-summary>small {
-  font-size: 12px;
+  @apply text-[length:12px];
 }
 
 .workspace-title p {
@@ -1176,7 +1174,7 @@ footer>small {
     @apply text-[length:12px];
   }
   .sidebar>button {
-    font-size: 13px;
+    @apply text-[length:13px];
   }
   .metric>div {
     font-size: 11px;
