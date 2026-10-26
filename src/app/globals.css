@@ -645,11 +645,6 @@ footer>small {
   @apply text-[#73916b];
 }
 
-.table-wrap {
-  width: 100%;
-  overflow: auto;
-}
-
 table {
   @apply w-full border-collapse text-left whitespace-normal text-[length:12px];
 }
@@ -676,98 +671,75 @@ tr:hover td {
 }
 
 .badge {
-  display: inline-block;
-  border-radius: 5px;
-  background: #eff2ec;
-  color: #64715e;
-  font-size: 10px;
-  padding: 4px 9px;
-  white-space: nowrap;
+  @apply inline-block rounded-[5px] [background:#eff2ec] text-[#64715e] text-[length:10px] p-[4px_9px] whitespace-nowrap;
 }
 
 .badge.available {
-  color: #46703c;
-  background: #e9f1e3;
+  @apply text-[#46703c] [background:#e9f1e3];
 }
 
 .badge.paid {
-  color: #46703c;
-  background: #e9f1e3;
+  @apply text-[#46703c] [background:#e9f1e3];
 }
 
 .badge.verified {
-  color: #46703c;
-  background: #e9f1e3;
+  @apply text-[#46703c] [background:#e9f1e3];
 }
 
 .badge.healthy {
-  color: #46703c;
-  background: #e9f1e3;
+  @apply text-[#46703c] [background:#e9f1e3];
 }
 
 .badge.completed {
-  color: #46703c;
-  background: #e9f1e3;
+  @apply text-[#46703c] [background:#e9f1e3];
 }
 
 .badge.pending_payment {
-  color: #977736;
-  background: #f8f0df;
+  @apply text-[#977736] [background:#f8f0df];
 }
 
 .badge.pending {
-  color: #977736;
-  background: #f8f0df;
+  @apply text-[#977736] [background:#f8f0df];
 }
 
 .badge.reserved {
-  color: #977736;
-  background: #f8f0df;
+  @apply text-[#977736] [background:#f8f0df];
 }
 
 .badge.packing {
-  color: #977736;
-  background: #f8f0df;
+  @apply text-[#977736] [background:#f8f0df];
 }
 
 .badge.shipping {
-  color: #496d7c;
-  background: #eaf1f3;
+  @apply text-[#496d7c] [background:#eaf1f3];
 }
 
 .badge.delivered {
-  color: #496d7c;
-  background: #eaf1f3;
+  @apply text-[#496d7c] [background:#eaf1f3];
 }
 
 .badge.ready {
-  color: #496d7c;
-  background: #eaf1f3;
+  @apply text-[#496d7c] [background:#eaf1f3];
 }
 
 .badge.handed_to_carrier {
-  color: #496d7c;
-  background: #eaf1f3;
+  @apply text-[#496d7c] [background:#eaf1f3];
 }
 
 .badge.cancelled {
-  color: #9a625a;
-  background: #f8eeeb;
+  @apply text-[#9a625a] [background:#f8eeeb];
 }
 
 .badge.failed {
-  color: #9a625a;
-  background: #f8eeeb;
+  @apply text-[#9a625a] [background:#f8eeeb];
 }
 
 .badge.unfit {
-  color: #9a625a;
-  background: #f8eeeb;
+  @apply text-[#9a625a] [background:#f8eeeb];
 }
 
 .badge.inactive {
-  color: #9a625a;
-  background: #f8eeeb;
+  @apply text-[#9a625a] [background:#f8eeeb];
 }
 
 .tab-row {
@@ -793,23 +765,11 @@ tr:hover td {
 }
 
 .table-fish {
-  display: flex;
-  gap: 12px;
-  align-items: center;
-  min-width: 170px;
+  @apply flex gap-[12px] items-center min-w-[170px];
 }
 
 .table-fish img {
-  width: 51px;
-  height: 46px;
-  object-fit: cover;
-  border-radius: 6px;
-}
-
-.row-actions {
-  display: flex;
-  gap: 15px;
-  align-items: center;
+  @apply w-[51px] h-[46px] object-cover rounded-[6px];
 }
 
 .row-actions .text-button {
@@ -1832,20 +1792,19 @@ tr:hover td {
     @apply text-[length:13px];
   }
   .table-wrap table {
-    font-size: 11px;
-    min-width: 610px;
+    @apply text-[length:11px] min-w-[610px];
   }
   .table-wrap th {
-    font-size: 9px;
+    @apply text-[length:9px];
   }
   .table-wrap td {
-    padding: 15px;
+    @apply p-[15px];
   }
   .table-fish {
-    min-width: 155px;
+    @apply min-w-[155px];
   }
   .badge {
-    font-size: 9px;
+    @apply text-[length:9px];
   }
   .cart-item {
     padding: 16px;
