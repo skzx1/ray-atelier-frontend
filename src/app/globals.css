@@ -611,42 +611,28 @@ footer>small {
 }
 
 .metrics {
-  display: grid;
-  grid-template-columns: repeat(4,minmax(0,1fr));
-  gap: 18px;
-  margin-bottom: 24px;
+  @apply grid-cols-[repeat(4,minmax(0,1fr))] gap-[18px] mb-[24px];
 }
 
 .metric {
-  padding: 20px;
-  background: white;
-  border: 1px solid var(--line);
-  border-radius: 12px;
+  @apply p-[20px] [border:1px_solid_var(--line)];
+  @apply rounded-[12px];
 }
 
 .metric>div {
-  display: flex;
-  gap: 10px;
-  align-items: center;
-  justify-content: space-between;
-  color: var(--muted);
-  font-size: 11px;
+  @apply flex gap-[10px] items-center justify-between text-muted text-[length:11px];
 }
 
 .metric>div svg {
-  color: #859d7e;
+  @apply text-[#859d7e];
 }
 
 .metric>strong {
-  display: block;
-  font-size: 24px;
-  letter-spacing: -.6px;
-  margin: 15px 0 7px;
+  @apply block text-[length:24px] tracking-[-.6px] m-[15px_0_7px];
 }
 
 .metric>small {
-  font-size: 9px;
-  color: var(--muted);
+  @apply text-[length:9px] text-muted;
 }
 
 .quick-grid {
@@ -1628,7 +1614,7 @@ tr:hover td {
     @apply p-[32px_3%];
   }
   .metrics {
-    grid-template-columns: repeat(2,1fr);
+    @apply grid-cols-[repeat(2,1fr)];
   }
   .cart-layout {
     grid-template-columns: 1fr;
@@ -1854,24 +1840,22 @@ tr:hover td {
     @apply text-[length:8px];
   }
   .metrics {
-    gap: 12px;
+    @apply gap-[12px];
   }
   .metric {
-    padding: 15px;
+    @apply p-[15px];
   }
   .metric>div {
-    font-size: 9px;
-    gap: 8px;
+    @apply text-[length:9px] gap-[8px];
   }
   .metric>div svg {
-    width: 16px;
+    @apply w-[16px];
   }
   .metric>strong {
-    font-size: 20px;
-    margin: 13px 0 5px;
+    @apply text-[length:20px] m-[13px_0_5px];
   }
   .metric>small {
-    font-size: 8px;
+    @apply text-[length:8px];
   }
   .quick-grid {
     grid-template-columns: 1fr;

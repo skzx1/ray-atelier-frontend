@@ -328,7 +328,7 @@ footer {
 }
 
 .metric {
-  border-color: #e3e5f4;
+  @apply border-[#e3e5f4];
 }
 
 .quick-grid button {
@@ -341,11 +341,11 @@ footer {
 }
 
 .metric>div svg {
-  color: #7b76c5;
+  @apply text-[#7b76c5];
 }
 
 .metric>strong {
-  color: #4d479a;
+  @apply text-[#4d479a];
 }
 
 .badge.available {
@@ -895,11 +895,11 @@ body {
 }
 
 .metric>div {
-  font-size: 13px;
+  @apply text-[length:13px];
 }
 
 .metric>small {
-  font-size: 11px;
+  @apply text-[length:11px];
 }
 
 .quick-grid button {
@@ -1177,10 +1177,10 @@ footer>small {
     @apply text-[length:13px];
   }
   .metric>div {
-    font-size: 11px;
+    @apply text-[length:11px];
   }
   .metric>small {
-    font-size: 10px;
+    @apply text-[length:10px];
   }
   .quick-grid button {
     font-size: 12px;
