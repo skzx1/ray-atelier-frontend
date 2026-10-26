@@ -1849,52 +1849,31 @@ tr:hover td {
 }
 
 .account-story h1 {
-  font-size: 36px;
-  letter-spacing: -1px;
-  line-height: 1.55;
+  @apply text-[length:36px] tracking-[-1px] leading-[1.55];
 }
 
 .account-story h1 em {
-  font-style: normal;
-  color: #607c65;
+  @apply not-italic text-[#607c65];
 }
 
 .account-story>p {
-  font-size: 13px;
-  color: var(--muted);
-  margin: 15px 0 22px;
-  max-width: 360px;
+  @apply text-[length:13px] text-muted m-[15px_0_22px] max-w-[360px];
 }
 
 .account-art {
-  position: relative;
-  overflow: hidden;
-  border-radius: 10px 50px 10px 10px;
-  max-width: 410px;
-  aspect-ratio: 1.45;
+  @apply relative overflow-hidden rounded-[10px_50px_10px_10px] max-w-[410px] aspect-[1.45];
 }
 
 .account-art>img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
+  @apply w-full h-full object-cover;
 }
 
 .account-art>small {
-  position: absolute;
-  bottom: 13px;
-  left: 17px;
-  font-size: 9px;
-  color: #e5eddc;
+  @apply absolute bottom-[13px] left-[17px] text-[length:9px] text-[#e5eddc];
 }
 
 .account-story>.account-assurance {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  color: var(--green);
-  font-size: 11px;
-  margin: 19px 0 0;
+  @apply flex items-center gap-[10px] text-brand text-[length:11px] m-[19px_0_0];
 }
 
 .account-card {
@@ -1931,7 +1910,7 @@ tr:hover td {
     @apply gap-[35px] grid-cols-[1fr_400px] p-[40px_5%];
   }
   .account-story h1 {
-    font-size: 30px;
+    @apply text-[length:30px];
   }
   .account-card {
     @apply p-[28px];
@@ -1958,23 +1937,22 @@ tr:hover td {
     @apply grid-cols-[1fr] gap-[24px] p-[32px_5%_45px] max-w-[500px];
   }
   .account-story .eyebrow {
-    margin-bottom: 9px;
+    @apply mb-[9px];
   }
   .account-story h1 {
-    font-size: 25px;
+    @apply text-[length:25px];
   }
   .account-story h1 br {
-    display: none;
+    @apply hidden;
   }
   .account-story>p {
-    font-size: 11px;
-    margin: 10px 0 0;
+    @apply text-[length:11px] m-[10px_0_0];
   }
   .account-art {
-    display: none;
+    @apply hidden;
   }
   .account-story>.account-assurance {
-    display: none;
+    @apply hidden;
   }
   .account-card {
     @apply p-[25px_22px];

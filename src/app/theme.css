@@ -443,32 +443,28 @@ tr:hover td {
 }
 
 .account-story h1 {
-  color: #5654ad;
-  font-size: 37px;
+  @apply text-[#5654ad] text-[length:37px];
 }
 
 .account-story h1 em {
-  color: #7b79c7;
+  @apply text-[#7b79c7];
 }
 
 .account-story>p {
-  color: #74718f;
+  @apply text-[#74718f];
 }
 
 .account-art {
-  max-width: 460px;
-  border-radius: 24px 70px 24px 24px;
-  aspect-ratio: 1.6;
-  background: #6c70c9;
+  @apply max-w-[460px] rounded-[24px_70px_24px_24px] aspect-[1.6] [background:#6c70c9];
 }
 
 .account-art>img {
-  object-position: 78% 60%;
+  @apply object-[78%_60%];
   transform: scale(1.15);
 }
 
 .account-story>.account-assurance {
-  color: #6760aa;
+  @apply text-[#6760aa];
 }
 
 .account-card {
@@ -512,7 +508,7 @@ tr:hover td {
     @apply gap-[35px];
   }
   .account-story h1 {
-    font-size: 30px;
+    @apply text-[length:30px];
   }
 }
 
@@ -572,13 +568,13 @@ tr:hover td {
     @apply p-[30px_5%_45px] gap-[24px] min-h-[calc(100vh_-_140px)];
   }
   .account-story h1 {
-    font-size: 25px;
+    @apply text-[length:25px];
   }
   .account-story h1 em {
-    display: block;
+    @apply block;
   }
   .account-story>p {
-    font-size: 11px;
+    @apply text-[length:11px];
   }
   .account-card {
     @apply rounded-[19px];
@@ -775,14 +771,8 @@ body {
 }
 
 .account-symbol {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  background: #e8ecff;
-  color: #6560b4;
-  border: 1px solid #dce1fa;
-  border-radius: 14px;
-  flex-shrink: 0;
+  @apply inline-flex items-center justify-center [background:#e8ecff] text-[#6560b4] [border:1px_solid_#dce1fa];
+  @apply rounded-[14px] shrink-0;
 }
 
 .step-icon {
@@ -794,9 +784,7 @@ body {
 }
 
 .account-symbol {
-  width: 56px;
-  height: 56px;
-  margin-bottom: 19px;
+  @apply w-[56px] h-[56px] mb-[19px];
 }
 
 .field>span {
@@ -824,7 +812,7 @@ body {
 }
 
 .account-story>p {
-  font-size: 14px;
+  @apply text-[length:14px];
 }
 
 .account-card .switch {
@@ -1107,7 +1095,7 @@ footer>small {
     @apply text-[length:13px];
   }
   .account-story>p {
-    font-size: 13px;
+    @apply text-[length:13px];
   }
   .account-card .switch {
     @apply text-[length:13px];
@@ -1128,9 +1116,7 @@ footer>small {
     @apply text-[length:16px];
   }
   .account-symbol {
-    width: 49px;
-    height: 49px;
-    margin-bottom: 16px;
+    @apply w-[49px] h-[49px] mb-[16px];
   }
   .workspace-title p {
     @apply text-[length:12px];
