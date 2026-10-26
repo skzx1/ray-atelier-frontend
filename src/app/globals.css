@@ -175,68 +175,32 @@ small {
   @apply h-[3px] w-[18px] [background:var(--gold)] absolute bottom-0 left-[calc(50%_-_9px)];
 }
 
-.header-actions {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
-
 .login {
-  display: flex;
-  align-items: center;
-  gap: 9px;
-  font-size: 13px;
+  @apply flex items-center gap-[9px] text-[length:13px];
 }
 
 .icon-button {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 36px;
-  height: 36px;
-  border-radius: 50%;
-  flex-shrink: 0;
+  @apply w-[36px] h-[36px] rounded-[50%];
 }
 
 .icon-button:hover {
-  background: var(--mint);
+  @apply [background:var(--mint)];
 }
 
 .counter {
-  position: relative;
+  @apply relative;
 }
 
 .counter b {
-  position: absolute;
-  top: -2px;
-  right: -3px;
-  border-radius: 10px;
-  background: var(--green);
-  color: white;
-  min-width: 16px;
-  line-height: 16px;
-  font-size: 9px;
+  @apply absolute top-[-2px] right-[-3px] rounded-[10px] [background:var(--green)] text-[white] min-w-[16px] leading-[16px] text-[length:9px];
 }
 
 .bag-button {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  background: var(--green);
-  color: #fff;
-  padding: 12px 17px;
-  border-radius: 7px;
-  font-size: 12px;
+  @apply flex items-center gap-[12px] [background:var(--green)] text-[#fff] p-[12px_17px] rounded-[7px] text-[length:12px];
 }
 
 .bag-button b {
-  background: #44695a;
-  width: 20px;
-  height: 20px;
-  border-radius: 50%;
-  font-size: 10px;
-  display: grid;
-  place-items: center;
+  @apply [background:#44695a] w-[20px] h-[20px] rounded-[50%] text-[length:10px] grid place-items-center;
 }
 
 .primary {
@@ -1928,22 +1892,19 @@ tr:hover td {
     @apply hidden;
   }
   .header-actions {
-    gap: 5px;
+    @apply gap-[5px];
   }
   .bag-button {
-    padding: 9px 11px;
-    gap: 8px;
+    @apply p-[9px_11px] gap-[8px];
   }
   .bag-button>span {
-    display: none;
+    @apply hidden;
   }
   .login {
-    font-size: 11px;
-    gap: 5px;
+    @apply text-[length:11px] gap-[5px];
   }
   .header-actions>.icon-button {
-    width: 30px;
-    height: 30px;
+    @apply w-[30px] h-[30px];
   }
   .hero {
     padding: 35px 5% 28px;
@@ -2220,7 +2181,7 @@ tr:hover td {
     font-size: 13px;
   }
   .cart-item .icon-button {
-    width: 24px;
+    @apply w-[24px];
   }
   .cart-summary {
     padding: 22px;
@@ -2350,13 +2311,13 @@ tr:hover td {
 
 @media (max-width:760px) {
   .header-actions>.mobile-account {
-    display: inline-flex;
+    @apply inline-flex;
   }
   .header-actions {
-    gap: 2px;
+    @apply gap-[2px];
   }
   .header-actions>.icon-button {
-    width: 28px;
+    @apply w-[28px];
   }
 }
 
