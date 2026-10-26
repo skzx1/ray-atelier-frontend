@@ -743,25 +743,15 @@ tr:hover td {
 }
 
 .tab-row {
-  display: flex;
-  gap: 5px;
-  padding: 15px 17px;
-  border-bottom: 1px solid var(--line);
-  overflow: auto;
+  @apply flex gap-[5px] p-[15px_17px] [border-bottom:1px_solid_var(--line)] overflow-auto;
 }
 
 .tab-row button {
-  padding: 7px 13px;
-  border-radius: 5px;
-  font-size: 11px;
-  color: var(--muted);
-  white-space: nowrap;
+  @apply p-[7px_13px] rounded-[5px] text-[length:11px] text-muted whitespace-nowrap;
 }
 
 .tab-row button.active {
-  background: var(--mint);
-  color: var(--green);
-  font-weight: 600;
+  @apply [background:var(--mint)] text-brand font-semibold;
 }
 
 .table-fish {
@@ -1962,11 +1952,7 @@ tr:hover td {
 }
 
 .order-toolbar {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  padding: 18px 22px;
-  border-bottom: 1px solid var(--line);
+  @apply flex items-center gap-[14px] p-[18px_22px] [border-bottom:1px_solid_var(--line)];
 }
 
 .order-toolbar .search {
@@ -1974,39 +1960,19 @@ tr:hover td {
 }
 
 .order-list-loading {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 12px;
-  min-height: 230px;
-  color: var(--muted);
-  font-size: 13px;
+  @apply flex items-center justify-center gap-[12px] min-h-[230px] text-muted text-[length:13px];
 }
 
 .order-list-error {
-  padding: 35px 22px;
-  color: var(--danger);
-  display: flex;
-  gap: 18px;
-  align-items: center;
-  justify-content: center;
+  @apply p-[35px_22px] text-danger flex gap-[18px] items-center justify-center;
 }
 
 .pagination {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 18px;
-  padding: 20px 22px;
-  border-top: 1px solid var(--line);
-  font-size: 11px;
-  color: var(--muted);
+  @apply p-[20px_22px] [border-top:1px_solid_var(--line)] text-[length:11px] text-muted;
 }
 
 .pagination>div {
-  display: flex;
-  align-items: center;
-  gap: 14px;
+  @apply flex items-center gap-[14px];
 }
 
 .pagination .compact {
@@ -2014,13 +1980,12 @@ tr:hover td {
 }
 
 .pagination>span {
-  white-space: nowrap;
+  @apply whitespace-nowrap;
 }
 
 @media (max-width:760px) {
   .order-toolbar {
-    flex-wrap: wrap;
-    padding: 16px;
+    @apply flex-wrap p-[16px];
   }
   .order-toolbar .search {
     @apply [flex:1_1_100%];
@@ -2029,14 +1994,10 @@ tr:hover td {
     @apply ml-auto;
   }
   .pagination {
-    flex-wrap: wrap;
-    gap: 14px;
-    padding: 17px 16px;
-    font-size: 10px;
+    @apply flex-wrap gap-[14px] p-[17px_16px] text-[length:10px];
   }
   .pagination>div {
-    margin-left: auto;
-    gap: 11px;
+    @apply ml-auto gap-[11px];
   }
 }
 
