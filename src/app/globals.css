@@ -1112,62 +1112,40 @@ tr:hover td {
 }
 
 .timeline {
-  display: flex;
-  gap: 0;
-  margin: 28px 0;
+  @apply m-[28px_0];
 }
 
 .timeline>div {
-  flex: 1;
-  position: relative;
-  text-align: center;
-  color: #a7b0a0;
+  @apply flex-1 relative text-center text-[#a7b0a0];
 }
 
 .timeline>div:before {
   content: '';
-  position: absolute;
-  height: 1px;
-  background: var(--line);
-  width: 100%;
-  top: 12px;
-  left: -50%;
+  @apply absolute h-[1px] [background:var(--line)] w-full top-[12px] left-[-50%];
 }
 
 .timeline>div:first-child:before {
-  display: none;
+  @apply hidden;
 }
 
 .timeline>div.done:before {
-  background: #8da185;
+  @apply [background:#8da185];
 }
 
 .timeline span {
-  position: relative;
-  z-index: 1;
-  width: 25px;
-  height: 25px;
-  border-radius: 50%;
-  background: #f1f4eb;
-  display: grid;
-  place-items: center;
-  margin: auto;
-  font-size: 10px;
+  @apply relative z-[1] w-[25px] h-[25px] rounded-[50%] [background:#f1f4eb] grid place-items-center m-auto text-[length:10px];
 }
 
 .timeline .done span {
-  background: var(--green);
-  color: #fff;
+  @apply [background:var(--green)] text-[#fff];
 }
 
 .timeline small {
-  display: block;
-  font-size: 9px;
-  margin-top: 8px;
+  @apply block text-[length:9px] mt-[8px];
 }
 
 .timeline .done small {
-  color: var(--green);
+  @apply text-brand;
 }
 
 .order-items>div {
@@ -1694,7 +1672,7 @@ tr:hover td {
     font-size: 20px;
   }
   .timeline small {
-    font-size: 8px;
+    @apply text-[length:8px];
   }
   .details {
     grid-template-columns: 90px 1fr;

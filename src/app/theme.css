@@ -409,15 +409,15 @@ tr:hover td {
 }
 
 .timeline .done span {
-  background: #6360ba;
+  @apply [background:#6360ba];
 }
 
 .timeline>div.done:before {
-  background: #a09bd5;
+  @apply [background:#a09bd5];
 }
 
 .timeline .done small {
-  color: #635da7;
+  @apply text-[#635da7];
 }
 
 .notice.unread {
@@ -945,7 +945,7 @@ td small {
 }
 
 .timeline small {
-  font-size: 11px;
+  @apply text-[length:11px];
 }
 
 .order-actions button {
@@ -1205,7 +1205,7 @@ footer>small {
     font-size: 12px;
   }
   .timeline small {
-    font-size: 10px;
+    @apply text-[length:10px];
   }
   .notice strong {
     @apply text-[length:13px];
