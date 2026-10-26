@@ -1070,38 +1070,23 @@ tr:hover td {
 }
 
 .detail-photo {
-  position: relative;
-  border-radius: 9px;
-  overflow: hidden;
+  @apply relative rounded-[9px] overflow-hidden;
 }
 
 .detail-photo img {
-  width: 100%;
-  height: 280px;
-  object-fit: cover;
+  @apply w-full h-[280px] object-cover;
 }
 
 .detail-photo>span {
-  position: absolute;
-  bottom: 12px;
-  right: 12px;
-  background: #eaf0e6dc;
-  padding: 5px 10px;
-  border-radius: 5px;
-  font-size: 10px;
+  @apply absolute bottom-[12px] right-[12px] [background:#eaf0e6dc] p-[5px_10px] rounded-[5px] text-[length:10px];
 }
 
 .fish-specs {
-  display: flex;
-  gap: 12px;
-  margin: 20px 0;
-  font-size: 11px;
+  @apply m-[20px_0] text-[length:11px];
 }
 
 .fish-specs span {
-  background: var(--paper);
-  padding: 7px 10px;
-  border-radius: 5px;
+  @apply [background:var(--paper)] p-[7px_10px] rounded-[5px];
 }
 
 .modal-body>h2 {
@@ -1757,7 +1742,7 @@ tr:hover td {
     @apply text-[length:11px];
   }
   .detail-photo img {
-    height: 230px;
+    @apply h-[230px];
   }
 }
 
