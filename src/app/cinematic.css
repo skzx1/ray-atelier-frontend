@@ -122,23 +122,20 @@
 
 .cinematic-hero .hero-copy h1 {
   animation: none;
-  line-height: 1.4;
+  @apply leading-[1.4];
 }
 
 .title-mask {
-  display: block;
-  overflow: hidden;
-  padding-bottom: 8px;
-  margin-bottom: -8px;
+  @apply block overflow-hidden pb-[8px] mb-[-8px];
 }
 
 .title-mask>span {
-  display: block;
+  @apply block;
   animation: title-entrance 1.1s .32s cubic-bezier(.16,1,.3,1) backwards;
 }
 
 .title-mask>em {
-  display: block;
+  @apply block;
   animation: title-entrance 1.1s .32s cubic-bezier(.16,1,.3,1) backwards;
 }
 
@@ -421,7 +418,7 @@
     padding-bottom: 415px;
   }
   .cinematic-hero .hero-copy h1 {
-    font-size: 36px;
+    @apply text-[length:36px];
   }
   .hero-type {
     left: 12%;
