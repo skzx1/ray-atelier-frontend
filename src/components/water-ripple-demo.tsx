@@ -23,6 +23,8 @@ export default function WaterRippleDemo() {
   const [params, setParams] = useState(defaults);
   const [source, setSource] = useState(presets[0]);
   const [paused, setPaused] = useState(false);
+  const [animating, setAnimating] = useState(false);
+  const [motionOptIn, setMotionOptIn] = useState(false);
   const [error, setError] = useState('');
   const fileRef = useRef<HTMLInputElement>(null);
   const uploadUrl = useRef<string | null>(null);
@@ -51,7 +53,7 @@ export default function WaterRippleDemo() {
     setSource({ name: 'Your image', label: file.name, src: uploadUrl.current }); setError('');
   }
   function reset() {
-    setParams(defaults); setPaused(false); selectPreset(presets[0]);
+    setParams(defaults); setPaused(false); setMotionOptIn(false); selectPreset(presets[0]);
   }
 
   return <div className="min-h-screen bg-paper pb-20 text-ink">
@@ -76,7 +78,7 @@ export default function WaterRippleDemo() {
         <section className="min-w-0" aria-label="ภาพตัวอย่างระลอกน้ำ">
           <div className="overflow-hidden rounded-[28px] border border-[#dce0f1] bg-white p-2 shadow-[0_20px_65px_-35px_#30345b55]">
             <div className="relative h-[390px] overflow-hidden rounded-[22px] sm:h-[540px]">
-              <WaterRippleImage src={source.src} alt={'ภาพระลอกน้ำ '+source.label} {...params} paused={paused} />
+              <WaterRippleImage src={source.src} alt={'ภาพระลอกน้ำ '+source.label} {...params} paused={paused} respectReducedMotion={!motionOptIn} onAnimationChange={setAnimating} />
               <div className="pointer-events-none absolute inset-x-0 top-0 flex items-start justify-between gap-4 bg-gradient-to-b from-[#0b1532]/75 to-transparent p-6 pb-12 text-white">
                 <div><p className="m-0 text-[10px] tracking-[.2em] text-[#c5d6ff]">NOW EXPLORING</p><h2 className="mb-1 mt-2 text-2xl font-medium">{source.name}</h2><p className="m-0 max-w-[230px] truncate text-xs text-[#d0ddf9]">{source.label}</p></div>
                 <Waves size={27} strokeWidth={1.4} aria-hidden="true" />
@@ -84,8 +86,8 @@ export default function WaterRippleDemo() {
             </div>
             <div className="flex flex-wrap items-center justify-between gap-3 px-3 py-4 sm:px-4">
               <p className="m-0 text-xs text-muted">ปรับภาพได้โดยไม่เปลี่ยนข้อมูลสินค้าในร้าน</p>
-              <button type="button" onClick={() => setPaused(value => !value)} aria-pressed={paused} className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full border border-line bg-white px-4 text-sm font-medium text-ink hover:bg-mint focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand">
-                {paused ? <Play size={16} aria-hidden="true" /> : <Pause size={16} aria-hidden="true" />}{paused ? 'เล่นต่อ' : 'หยุดภาพ'}
+              <button type="button" onClick={() => { if (animating) setPaused(true); else { setPaused(false); setMotionOptIn(true); } }} aria-pressed={animating} className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full border border-line bg-white px-4 text-sm font-medium text-ink hover:bg-mint focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand">
+                {animating ? <Pause size={16} aria-hidden="true" /> : <Play size={16} aria-hidden="true" />}{animating ? 'หยุดภาพ' : paused ? 'เล่นต่อ' : 'เล่นเอฟเฟกต์'}
               </button>
             </div>
           </div>
@@ -111,7 +113,7 @@ export default function WaterRippleDemo() {
           <p id={id + 'upload-hint'} className="mb-0 mt-3 text-xs leading-6 text-muted">JPG, PNG หรือ WebP ไม่เกิน 10 MB<br />ภาพอยู่ในเบราว์เซอร์ ไม่ส่งไปยังเซิร์ฟเวอร์</p>
           {error && <p role="alert" className="mt-3 text-xs leading-6 text-danger">{error}</p>}
           <button type="button" onClick={reset} className="mt-6 inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-xl border border-line bg-white px-4 text-sm text-ink hover:bg-paper"><RotateCcw size={15} aria-hidden="true" />คืนค่าเริ่มต้น</button>
-          <p className="mb-0 mt-5 text-[11px] leading-6 text-muted">เอฟเฟกต์จะหยุดตามการตั้งค่าลดการเคลื่อนไหวของอุปกรณ์ และปุ่มพักเอฟเฟกต์ของเว็บไซต์</p>
+          <p className="mb-0 mt-5 text-[11px] leading-6 text-muted">เริ่มต้นตามการตั้งค่าลดการเคลื่อนไหวของอุปกรณ์ กดเล่นเอฟเฟกต์เพื่อเปิดเฉพาะภาพนี้ได้ ปุ่มพักเอฟเฟกต์ของเว็บไซต์ยังมีผลเสมอ</p>
         </aside>
       </div>
       <div className="mt-9 flex flex-wrap items-center justify-between gap-4 border-t border-line pt-6 text-xs text-muted"><p className="m-0">RAY ATELIER · ภาพประกอบสำหรับทดลอง ไม่ใช้ตัดสินสีหรือลวดลายของปลาจริง</p><Link href="/#collection" className="inline-flex min-h-11 items-center gap-2 font-medium text-brand no-underline">เลือกชมปลาของเรา<ArrowUpRight size={15} aria-hidden="true" /></Link></div>

@@ -115,6 +115,32 @@ test('reduced motion and the existing website motion switch stop animation', asy
   await expect(surface(page)).toHaveAttribute('data-animation', 'running');
 });
 
+test('a reduced-motion user can explicitly play the preview without changing system preferences', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await openStudio(page);
+  await expect(surface(page)).toHaveAttribute('data-animation', 'paused');
+  await expect(surface(page).getByRole('status')).toContainText('เครื่องตั้งค่าให้ลดการเคลื่อนไหว');
+  await page.getByRole('button', { name: 'เล่นเอฟเฟกต์', exact: true }).click();
+  await expect(surface(page)).toHaveAttribute('data-animation', 'running');
+  await expect(page.getByRole('button', { name: 'หยุดภาพ', exact: true })).toHaveAttribute('aria-pressed', 'true');
+  expect(await page.evaluate(() => matchMedia('(prefers-reduced-motion: reduce)').matches)).toBe(true);
+  const frame = await surface(page).locator('canvas').screenshot();
+  await page.waitForTimeout(200);
+  expect((await surface(page).locator('canvas').screenshot()).equals(frame)).toBe(false);
+  await page.getByRole('button', { name: 'หยุดภาพ', exact: true }).click();
+  await expect(surface(page)).toHaveAttribute('data-animation', 'paused');
+  await page.getByRole('button', { name: 'เล่นต่อ', exact: true }).click();
+  await expect(surface(page)).toHaveAttribute('data-animation', 'running');
+  await page.getByRole('button', { name: 'พักแอนิเมชัน', exact: true }).click();
+  await expect(surface(page)).toHaveAttribute('data-animation', 'paused');
+  await expect(surface(page).getByRole('status')).toContainText('พักเอฟเฟกต์ทั้งเว็บไซต์');
+  await page.getByRole('button', { name: 'เปิดแอนิเมชัน', exact: true }).click();
+  await expect(surface(page)).toHaveAttribute('data-animation', 'running');
+  await page.getByRole('button', { name: 'คืนค่าเริ่มต้น', exact: true }).click();
+  await expect(surface(page)).toHaveAttribute('data-animation', 'paused');
+  await expect(page.getByRole('button', { name: 'เล่นเอฟเฟกต์', exact: true })).toBeVisible();
+});
+
 test('canvas follows its mobile container without overflowing or covering controls', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await openStudio(page);

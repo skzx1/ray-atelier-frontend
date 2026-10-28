@@ -12,6 +12,9 @@ export type WaterRippleImageProps = {
   surfaceDistortion?: number;
   waterDistortion?: number;
   paused?: boolean;
+  /** Keep automatic playback still for reduced-motion users unless they opt in. */
+  respectReducedMotion?: boolean;
+  onAnimationChange?: (animating: boolean) => void;
   className?: string;
 };
 
@@ -56,15 +59,16 @@ function createProgram(gl: WebGLRenderingContext) {
 export function WaterRippleImage({
   src = DEFAULT_IMAGE, alt = 'ภาพปลากระเบนผ่านผิวน้ำ', blueish = .4, scale = 7,
   illumination = .15, surfaceDistortion = .03, waterDistortion = .02,
-  paused = false, className = '',
+  paused = false, respectReducedMotion = true, onAnimationChange, className = '',
 }: WaterRippleImageProps) {
   const wrapperRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const rendererRef = useRef<Renderer | null>(null);
-  const paramsRef = useRef({ blueish, scale, illumination, surfaceDistortion, waterDistortion, paused });
+  const paramsRef = useRef({ blueish, scale, illumination, surfaceDistortion, waterDistortion, paused, respectReducedMotion });
   const sourceRef = useRef(src);
   const [status, setStatus] = useState<RenderStatus>('loading');
   const [animating, setAnimating] = useState(false);
+  const [pauseReason, setPauseReason] = useState<'system' | 'website' | null>(null);
   const [contextRevision, setContextRevision] = useState(0);
 
   useEffect(() => {
@@ -102,7 +106,7 @@ export function WaterRippleImage({
     let frame = 0, time = 0, lastTime = 0, request = 0;
     let pendingImage: HTMLImageElement | null = null;
 
-    const shouldAnimate = () => ready && !disposed && !lost && visible && !document.hidden && !reduced.matches && !paramsRef.current.paused && !document.documentElement.classList.contains('motion-paused');
+    const shouldAnimate = () => ready && !disposed && !lost && visible && !document.hidden && !(reduced.matches && paramsRef.current.respectReducedMotion) && !paramsRef.current.paused && !document.documentElement.classList.contains('motion-paused');
     function draw() {
       if (!ready || disposed || lost) return;
       const p = paramsRef.current;
@@ -127,6 +131,7 @@ export function WaterRippleImage({
       cancelAnimationFrame(frame); frame = 0; lastTime = 0;
       const active = shouldAnimate();
       setAnimating(active);
+      setPauseReason(document.documentElement.classList.contains('motion-paused') ? 'website' : reduced.matches && paramsRef.current.respectReducedMotion ? 'system' : null);
       draw();
       if (active) frame = requestAnimationFrame(tick);
     }
@@ -217,9 +222,10 @@ export function WaterRippleImage({
   }, [contextRevision]);
 
   useEffect(() => {
-    paramsRef.current = { blueish, scale, illumination, surfaceDistortion, waterDistortion, paused };
+    paramsRef.current = { blueish, scale, illumination, surfaceDistortion, waterDistortion, paused, respectReducedMotion };
     rendererRef.current?.sync();
-  }, [blueish, scale, illumination, surfaceDistortion, waterDistortion, paused]);
+  }, [blueish, scale, illumination, surfaceDistortion, waterDistortion, paused, respectReducedMotion]);
+  useEffect(() => { onAnimationChange?.(animating); }, [animating, onAnimationChange]);
   useEffect(() => {
     if (sourceRef.current === src) return;
     sourceRef.current = src;
@@ -232,7 +238,7 @@ export function WaterRippleImage({
       <canvas ref={canvasRef} aria-hidden="true" className={`absolute inset-0 block h-full w-full ${status === 'ready' ? 'opacity-100' : 'opacity-0'}`} />
     </div>
     <span className="absolute bottom-4 left-4 max-w-[calc(100%-2rem)] rounded-full bg-[#101934]/80 px-3 py-1.5 text-xs text-white" role="status">
-      {status === 'loading' ? 'กำลังเตรียมภาพ…' : status === 'error' ? 'อ่านภาพนี้ไม่ได้ กรุณาเลือกภาพอื่น' : status === 'static' ? 'อุปกรณ์นี้แสดงภาพนิ่ง' : animating ? 'ระลอกน้ำกำลังเคลื่อนไหว' : 'หยุดภาพแล้ว'}
+      {status === 'loading' ? 'กำลังเตรียมภาพ…' : status === 'error' ? 'อ่านภาพนี้ไม่ได้ กรุณาเลือกภาพอื่น' : status === 'static' ? 'อุปกรณ์นี้แสดงภาพนิ่ง' : animating ? 'ระลอกน้ำกำลังเคลื่อนไหว' : pauseReason === 'website' ? 'พักเอฟเฟกต์ทั้งเว็บไซต์อยู่' : pauseReason === 'system' ? 'เครื่องตั้งค่าให้ลดการเคลื่อนไหว · กดเล่นเอฟเฟกต์เพื่อเริ่ม' : 'หยุดภาพแล้ว'}
     </span>
   </div>;
 }
