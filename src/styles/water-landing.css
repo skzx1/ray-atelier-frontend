@@ -1,0 +1,48 @@
+.water-landing {
+  @apply relative isolate w-full overflow-hidden text-white;
+  min-height: 660px;
+  height: calc(100svh - 84px);
+  max-height: 980px;
+  background: #29365c;
+}
+.water-landing__surface { @apply absolute inset-0; }
+.water-landing__shade {
+  @apply pointer-events-none absolute inset-0;
+  background: linear-gradient(90deg, rgb(13 22 49 / .86), rgb(22 30 66 / .52) 38%, rgb(30 34 77 / .04) 75%), linear-gradient(0deg, rgb(18 27 58 / .45), transparent 45%);
+}
+.water-landing__content {
+  @apply pointer-events-none relative mx-auto flex h-full max-w-[1440px] items-center px-10 pb-32 pt-16;
+}
+.water-landing__copy { @apply max-w-[620px]; }
+.water-landing__eyebrow { @apply mb-6 flex items-center gap-3 text-[10px] font-medium tracking-[.22em] text-[#d6dfff]; }
+.water-landing__copy h1 { @apply m-0 text-[clamp(40px,4.9vw,76px)] font-semibold leading-[1.25] tracking-tight text-white; }
+.water-landing__copy h1 em { @apply not-italic text-[#c6d5ff]; }
+.water-landing__description { @apply mb-8 mt-6 max-w-[425px] text-base leading-8 text-[#e1e7ff]; }
+.water-landing__action {
+  @apply pointer-events-auto inline-flex min-h-14 items-center justify-center gap-4 rounded-full bg-white px-7 py-4 text-sm font-semibold text-[#39377f] no-underline;
+}
+.water-landing__action:hover { @apply bg-[#e8edff]; }
+.water-landing__action:focus-visible, .water-landing__play:focus-visible { outline: 3px solid white; outline-offset: 5px; }
+.water-landing__assurance { @apply mt-6 flex items-center gap-2.5 text-[11px] text-[#d3defa]; }
+.water-landing__caption { @apply pointer-events-none absolute bottom-40 right-[6%] text-right; }
+.water-landing__caption span { @apply block text-[9px] tracking-[.23em] text-[#d1ddff]; }
+.water-landing__caption strong { @apply my-3 block text-3xl font-medium leading-[1.4] text-white; }
+.water-landing__caption small { @apply text-[10px] text-[#d1ddff]; }
+.water-landing__bottom { @apply pointer-events-none absolute inset-x-0 bottom-20 z-[2] mx-auto flex max-w-[1440px] items-center gap-6 px-10; }
+.water-landing__hint { @apply m-0 flex items-center gap-2 text-[11px] text-[#d6e1ff]; }
+.water-landing__play { @apply pointer-events-auto inline-flex min-h-11 items-center gap-2 rounded-full border border-solid border-white/40 bg-[#17233e]/70 px-4 py-2 text-xs text-white; }
+.water-landing__wave { @apply pointer-events-none absolute inset-x-0 bottom-[-1px] h-[65px] w-full; }
+@media (max-width: 700px) {
+  .water-landing { min-height: 650px; max-height: 860px; height: calc(100svh - 70px); }
+  .water-landing__content { @apply items-end px-6 pb-[150px] pt-44; }
+  .water-landing__shade { background: linear-gradient(0deg, rgb(16 23 52 / .95), rgb(22 28 61 / .55) 40%, rgb(26 32 70 / .06) 80%); }
+  .water-landing__eyebrow { @apply mb-4 text-[8px] tracking-[.12em]; }
+  .water-landing__copy h1 { @apply text-[40px]; }
+  .water-landing__description { @apply mb-6 mt-4 max-w-[330px] text-sm leading-7; }
+  .water-landing__assurance { @apply mt-4 text-[9px]; }
+  .water-landing__caption { @apply bottom-auto right-6 top-9; }
+  .water-landing__caption strong { @apply text-xl; }
+  .water-landing__bottom { @apply bottom-[65px] flex-wrap gap-x-4 gap-y-2 px-6; }
+  .water-landing__hint { @apply text-[9px]; }
+  .water-landing__wave { @apply h-11; }
+}

@@ -12,6 +12,7 @@
 @import "../styles/cinematic.css";
 @import "../styles/login.css";
 @import "../styles/store-header.css";
+@import "../styles/water-landing.css";
 
 @theme inline {
   --color-ink: var(--ink);

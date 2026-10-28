@@ -10,7 +10,11 @@ void main() {
 `;
 
 export const FRAG = `
+#ifdef GL_FRAGMENT_PRECISION_HIGH
+precision highp float;
+#else
 precision mediump float;
+#endif
 
 varying vec2 vUv;
 uniform sampler2D u_image_texture;
@@ -22,6 +26,7 @@ uniform float u_scale;
 uniform float u_illumination;
 uniform float u_surface_distortion;
 uniform float u_water_distortion;
+uniform vec4 u_ripples[6];
 
 #define TWO_PI 6.28318530718
 #define PI 3.14159265358979323846
@@ -77,7 +82,7 @@ void main() {
   uv.y = 1. - uv.y;
   uv.x *= u_ratio;
 
-  float t = .002 * u_time;
+  float t = 2. * u_time;
   vec3 color = vec3(0.);
   float opacity = 0.;
 
@@ -101,11 +106,29 @@ void main() {
   img_uv += (u_water_distortion * outer_noise);
   img_uv += (u_surface_distortion * surf);
 
+  // Each ring stores its origin, age in seconds, and interaction strength.
+  vec2 point = vec2(vUv.x, 1. - vUv.y);
+  vec2 displacement = vec2(0.);
+  float ripple_light = 0.;
+  for (int i = 0; i < 6; i++) {
+    vec4 ripple = u_ripples[i];
+    vec2 delta = (point - ripple.xy) * vec2(u_ratio, 1.);
+    float distance = length(delta);
+    float front = distance - ripple.z * .38;
+    float envelope = exp(-front * front * 850.);
+    float fade = exp(-ripple.z * 1.6) * (1. - smoothstep(1.5, 2.2, ripple.z)) * ripple.w;
+    float wave = sin(front * 85.) * envelope * fade;
+    displacement += delta / max(distance, .001) * wave * .025;
+    ripple_light += wave * .18;
+  }
+  img_uv += displacement / vec2(u_ratio, 1.);
+
   vec4 img = texture2D(u_image_texture, img_uv);
   img *= (1. + u_illumination * surf);
 
   color += img.rgb;
   color += u_illumination * vec3(1. - u_blueish, 1., 1.) * surf;
+  color += vec3(.35, .7, 1.) * ripple_light;
   opacity += img.a;
 
   float edge_width = .02;

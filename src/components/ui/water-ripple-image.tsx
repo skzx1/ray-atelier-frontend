@@ -15,6 +15,9 @@ export type WaterRippleImageProps = {
   /** Keep automatic playback still for reduced-motion users unless they opt in. */
   respectReducedMotion?: boolean;
   onAnimationChange?: (animating: boolean) => void;
+  interactive?: boolean;
+  onInteract?: () => void;
+  showStatus?: boolean;
   className?: string;
 };
 
@@ -59,12 +62,13 @@ function createProgram(gl: WebGLRenderingContext) {
 export function WaterRippleImage({
   src = DEFAULT_IMAGE, alt = 'ภาพปลากระเบนผ่านผิวน้ำ', blueish = .4, scale = 7,
   illumination = .15, surfaceDistortion = .03, waterDistortion = .02,
-  paused = false, respectReducedMotion = true, onAnimationChange, className = '',
+  paused = false, respectReducedMotion = true, onAnimationChange,
+  interactive = true, onInteract, showStatus = true, className = '',
 }: WaterRippleImageProps) {
   const wrapperRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const rendererRef = useRef<Renderer | null>(null);
-  const paramsRef = useRef({ blueish, scale, illumination, surfaceDistortion, waterDistortion, paused, respectReducedMotion });
+  const paramsRef = useRef({ blueish, scale, illumination, surfaceDistortion, waterDistortion, paused, respectReducedMotion, interactive, onInteract });
   const sourceRef = useRef(src);
   const [status, setStatus] = useState<RenderStatus>('loading');
   const [animating, setAnimating] = useState(false);
@@ -100,11 +104,14 @@ export function WaterRippleImage({
       return;
     }
     const uniform = (name: string) => context.getUniformLocation(program, name);
-    const uniforms = Object.fromEntries(['u_time', 'u_ratio', 'u_img_ratio', 'u_blueish', 'u_scale', 'u_illumination', 'u_surface_distortion', 'u_water_distortion', 'u_image_texture'].map(name => [name, uniform(name)]));
+    const uniforms = Object.fromEntries(['u_time', 'u_ratio', 'u_img_ratio', 'u_blueish', 'u_scale', 'u_illumination', 'u_surface_distortion', 'u_water_distortion', 'u_image_texture', 'u_ripples[0]'].map(name => [name, uniform(name)]));
     const reduced = matchMedia('(prefers-reduced-motion: reduce)');
     let disposed = false, lost = false, ready = false, visible = true;
     let frame = 0, time = 0, lastTime = 0, request = 0;
     let pendingImage: HTMLImageElement | null = null;
+    const ripples = Array.from({ length: 6 }, () => ({ x: 0, y: 0, born: 0, strength: 0 }));
+    const rippleUniforms = new Float32Array(24);
+    let nextRipple = 0, lastPointerTime = -Infinity, lastPointerX = -1, lastPointerY = -1;
 
     const shouldAnimate = () => ready && !disposed && !lost && visible && !document.hidden && !(reduced.matches && paramsRef.current.respectReducedMotion) && !paramsRef.current.paused && !document.documentElement.classList.contains('motion-paused');
     function draw() {
@@ -116,7 +123,12 @@ export function WaterRippleImage({
       context.uniform1f(uniforms.u_illumination, clamp(p.illumination, 0, .5));
       context.uniform1f(uniforms.u_surface_distortion, clamp(p.surfaceDistortion, 0, .15));
       context.uniform1f(uniforms.u_water_distortion, clamp(p.waterDistortion, 0, .1));
-      context.uniform1f(uniforms.u_time, time);
+      context.uniform1f(uniforms.u_time, time / 1000);
+      for (let i = 0; i < ripples.length; i++) {
+        const ripple = ripples[i], age = (time - ripple.born) / 1000;
+        rippleUniforms.set([ripple.x, ripple.y, Math.min(age, 2.2), age < 2.2 ? ripple.strength : 0], i * 4);
+      }
+      context.uniform4fv(uniforms['u_ripples[0]'], rippleUniforms);
       context.drawArrays(context.TRIANGLE_STRIP, 0, 4);
     }
     function tick(now: number) {
@@ -137,8 +149,9 @@ export function WaterRippleImage({
     }
     function resize() {
       if (disposed || lost) return;
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
       const size = wrapper!.getBoundingClientRect();
+      // A pixel budget keeps the full-width landing interactive on integrated GPUs.
+      const dpr = Math.min(window.devicePixelRatio || 1, 1.5, Math.sqrt(1_500_000 / Math.max(1, size.width * size.height)), 4096 / Math.max(1, size.width, size.height));
       canvas!.width = Math.max(1, Math.min(4096, Math.round(size.width * dpr)));
       canvas!.height = Math.max(1, Math.min(4096, Math.round(size.height * dpr)));
       context.viewport(0, 0, canvas!.width, canvas!.height);
@@ -192,6 +205,22 @@ export function WaterRippleImage({
       cancelAnimationFrame(frame); frame = 0;
       setAnimating(false); setStatus('static');
     }
+    function disturb(event: PointerEvent) {
+      const p = paramsRef.current;
+      if (!p.interactive || !ready || p.paused || document.documentElement.classList.contains('motion-paused')) return;
+      const pressed = event.type === 'pointerdown';
+      if (pressed) p.onInteract?.();
+      if (!pressed && (event.pointerType !== 'mouse' || !shouldAnimate())) return;
+      const bounds = wrapper!.getBoundingClientRect();
+      if (!bounds.width || !bounds.height) return;
+      const x = clamp((event.clientX - bounds.left) / bounds.width, 0, 1);
+      const y = clamp((event.clientY - bounds.top) / bounds.height, 0, 1);
+      if (!pressed && (event.timeStamp - lastPointerTime < 65 || Math.hypot(x - lastPointerX, y - lastPointerY) < .012)) return;
+      ripples[nextRipple] = { x, y, born: time, strength: pressed ? 1 : .45 };
+      nextRipple = (nextRipple + 1) % ripples.length;
+      lastPointerTime = event.timeStamp; lastPointerX = x; lastPointerY = y;
+      draw();
+    }
     const onRestored = () => setContextRevision(value => value + 1);
     const sizeObserver = new ResizeObserver(resize); sizeObserver.observe(wrapper);
     const visibility = new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; sync(); }); visibility.observe(wrapper);
@@ -201,6 +230,8 @@ export function WaterRippleImage({
     window.addEventListener('resize', resize);
     canvas.addEventListener('webglcontextlost', onLost);
     canvas.addEventListener('webglcontextrestored', onRestored);
+    wrapper.addEventListener('pointermove', disturb, { passive: true });
+    wrapper.addEventListener('pointerdown', disturb, { passive: true });
     rendererRef.current = { sync, load };
     resize(); load(sourceRef.current);
     return () => {
@@ -212,6 +243,7 @@ export function WaterRippleImage({
       document.removeEventListener('visibilitychange', sync);
       reduced.removeEventListener('change', sync); window.removeEventListener('resize', resize);
       canvas.removeEventListener('webglcontextlost', onLost); canvas.removeEventListener('webglcontextrestored', onRestored);
+      wrapper.removeEventListener('pointermove', disturb); wrapper.removeEventListener('pointerdown', disturb);
       // Context loss already releases its resources; deleting the old handles
       // after restoration would leave INVALID_OPERATION errors in the new context.
       if (!lost) {
@@ -222,9 +254,9 @@ export function WaterRippleImage({
   }, [contextRevision]);
 
   useEffect(() => {
-    paramsRef.current = { blueish, scale, illumination, surfaceDistortion, waterDistortion, paused, respectReducedMotion };
+    paramsRef.current = { blueish, scale, illumination, surfaceDistortion, waterDistortion, paused, respectReducedMotion, interactive, onInteract };
     rendererRef.current?.sync();
-  }, [blueish, scale, illumination, surfaceDistortion, waterDistortion, paused, respectReducedMotion]);
+  }, [blueish, scale, illumination, surfaceDistortion, waterDistortion, paused, respectReducedMotion, interactive, onInteract]);
   useEffect(() => { onAnimationChange?.(animating); }, [animating, onAnimationChange]);
   useEffect(() => {
     if (sourceRef.current === src) return;
@@ -232,12 +264,12 @@ export function WaterRippleImage({
     rendererRef.current?.load(src);
   }, [src]);
 
-  return <div ref={wrapperRef} className={`relative isolate h-full w-full overflow-hidden bg-[#101934] ${className}`} data-renderer={status === 'ready' ? 'webgl' : status} data-animation={animating ? 'running' : 'paused'}>
+  return <div ref={wrapperRef} className={`relative isolate h-full w-full overflow-hidden bg-[#101934] ${interactive ? 'cursor-crosshair touch-pan-y' : ''} ${className}`} data-renderer={status === 'ready' ? 'webgl' : status} data-animation={animating ? 'running' : 'paused'}>
     <div className="absolute inset-0" role="img" aria-label={alt}>
       <img src={status === 'error' ? DEFAULT_IMAGE : src} alt="" aria-hidden="true" className="absolute inset-0 h-full w-full object-cover" />
       <canvas ref={canvasRef} aria-hidden="true" className={`absolute inset-0 block h-full w-full ${status === 'ready' ? 'opacity-100' : 'opacity-0'}`} />
     </div>
-    <span className="absolute bottom-4 left-4 max-w-[calc(100%-2rem)] rounded-full bg-[#101934]/80 px-3 py-1.5 text-xs text-white" role="status">
+    <span className={showStatus ? 'absolute bottom-4 left-4 max-w-[calc(100%-2rem)] rounded-full bg-[#101934]/80 px-3 py-1.5 text-xs text-white' : 'sr-only'} role="status">
       {status === 'loading' ? 'กำลังเตรียมภาพ…' : status === 'error' ? 'อ่านภาพนี้ไม่ได้ กรุณาเลือกภาพอื่น' : status === 'static' ? 'อุปกรณ์นี้แสดงภาพนิ่ง' : animating ? 'ระลอกน้ำกำลังเคลื่อนไหว' : pauseReason === 'website' ? 'พักเอฟเฟกต์ทั้งเว็บไซต์อยู่' : pauseReason === 'system' ? 'เครื่องตั้งค่าให้ลดการเคลื่อนไหว · กดเล่นเอฟเฟกต์เพื่อเริ่ม' : 'หยุดภาพแล้ว'}
     </span>
   </div>;

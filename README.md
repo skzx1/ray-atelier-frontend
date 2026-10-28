@@ -62,20 +62,20 @@ npm run test:e2e
 
 ภาพธีมเป็นภาพประกอบ ลิงก์เครดิตอยู่ในส่วนท้ายเว็บ ไม่มีไฟล์รายงาน SA แผนภาพ สำรอง ฐานข้อมูลจริง หรือข้อมูลเข้าสู่ระบบส่วนตัวใน repository นี้
 
-## Water Studio
+## Interactive Water Landing
 
-เปิด `/water-ripple` หรือลิงก์ “ลองภาพระลอกน้ำ” บนหน้าร้าน เพื่อเลือกภาพ ปรับแสงและระลอกน้ำ พัก/เล่นภาพ และทดลองไฟล์ JPG, PNG หรือ WebP ในเครื่องไม่เกิน 10 MB ไม่มีการอัปโหลดไฟล์เข้า API
+หน้าแรก `/` ใช้ฉากน้ำเต็มพื้นที่เหนือคอลเลกชัน เลื่อนเมาส์เพื่อทิ้งระลอก หรือคลิก/แตะเพื่อสร้างวงกระเพื่อม มีปุ่มเข้าชมคอลเลกชันและปุ่มพักเอฟเฟกต์ของเว็บไซต์ ไม่มีแผงตั้งค่า สไลเดอร์ หรือการเลือกไฟล์ เส้นทางเก่า `/water-ripple` เปลี่ยนทางมายังหน้าแรก
 
-`src/components/ui/water-ripple-image.tsx` เป็น Client Component ใช้ซ้ำได้ผ่าน `src`, `alt`, `blueish`, `scale`, `illumination`, `surfaceDistortion`, `waterDistortion`, `paused` และ `className` ให้ parent กำหนดความสูงเอง เช่น `h-[400px]` โดย canvas จะพอดีกับ container ตัวควบคุมอยู่ใน `src/components/water-ripple-demo.tsx` แยกจาก renderer ไม่ต้องเพิ่ม context provider หรือ dependency
+`src/components/ui/water-ripple-image.tsx` เป็น Client Component ใช้ซ้ำได้ ให้ parent กำหนดความสูงเอง โดย canvas จะพอดีกับ container ตั้งภาพและค่าสี/แสงผ่าน props ในโค้ด เปิด/ปิด pointer interaction ด้วย `interactive` และซ่อนป้ายสถานะที่มองเห็นด้วย `showStatus={false}` โดยยังมีสถานะสำหรับ screen reader ฉากหน้าแรกอยู่ใน `src/components/water-landing-hero.tsx` และสไตล์ที่ `src/styles/water-landing.css` ไม่ต้องเพิ่ม context provider หรือ dependency
 
 โครงการมี TypeScript และ Tailwind v4 พร้อมแล้ว ใช้วิธีคัดลอก UI เข้ามาจึงไม่จำเป็นต้องรัน shadcn CLI หรือเพิ่ม `components.json` ([เอกสาร shadcn](https://ui.shadcn.com/docs/components-json)) โฟลเดอร์ `ui` ช่วยแยก component ที่ใช้ซ้ำออกจากหน้าร้านและทำให้ path ตรงกับ component ที่นำเข้าจาก shadcn ส่วน CSS หลักยังอยู่ที่ `src/app/globals.css`
 
-เอฟเฟกต์เคารพ reduced motion โดยเริ่มเป็นภาพนิ่งพร้อมบอกเหตุผล ผู้ใช้กด “เล่นเอฟเฟกต์” เพื่อเปิดการเคลื่อนไหวเฉพาะ preview ได้ผ่าน `respectReducedMotion={false}` โดยไม่เปลี่ยนค่าของเครื่อง ปุ่มเล่น/พักอ้างอิงสถานะที่ renderer ส่งผ่าน `onAnimationChange` ปุ่มพักเอฟเฟกต์ทั้งเว็บยังมีผลเสมอ เมื่อคืนค่าเริ่มต้นจะกลับไปเคารพ reduced motion อีกครั้ง หยุดวาดเมื่ออยู่นอกหน้าจอหรือแท็บถูกซ่อน และแสดงภาพนิ่งเมื่อ WebGL ใช้งานไม่ได้ ภาพเริ่มต้นใช้ทรัพยากรของร้านใน `public/theme` จึงไม่ต้องพึ่งภาพภายนอก
+เริ่มต้นตาม reduced motion ผู้ใช้คลิก/แตะผิวน้ำหรือกด “เล่นเอฟเฟกต์น้ำ” เพื่อเริ่มเฉพาะฉากนี้ได้ โดยไม่เปลี่ยนค่าของเครื่อง ปุ่มพักเอฟเฟกต์ทั้งเว็บยังมีผลเสมอ หยุดวาดเมื่ออยู่นอกหน้าจอหรือแท็บถูกซ่อน และแสดงภาพนิ่งเมื่อ WebGL ใช้งานไม่ได้ Pointer events เป็น passive และใช้ touch pan-y จึงเลื่อนหน้าบนมือถือได้ ความละเอียด canvas มีเพดานพิกเซลสำหรับฉากเต็มจอ ภาพใช้ทรัพยากรใน `public/theme` จึงไม่ต้องพึ่งภาพภายนอก
 
 ทดสอบเฉพาะฟีเจอร์นี้หลังเปิด frontend (ไม่ต้องเปิด backend):
 
 ```sh
-npm run test:demo -- water-ripple.spec.ts
+npm run test:demo -- water-landing.spec.ts
 ```
 
 ## การจัดสไตล์ด้วย Tailwind
