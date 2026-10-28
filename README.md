@@ -52,6 +52,7 @@ npm run test:e2e
 
 - `src/app/` หน้าและ CSS
 - `src/components/` หน้าร้าน บัญชี คำสั่งซื้อ และฉากใต้น้ำ
+- `src/components/ui/` UI ที่ใช้ซ้ำ ตามโครงสร้าง shadcn และ alias `@/components/ui`
 - `src/lib/types.ts` รูปแบบข้อมูล API และตัวช่วยแสดงผล
 - `src/lib/demo.ts` บัญชีสาธิตที่ตั้งใจแสดงสาธารณะ
 - `public/` ภาพประกอบและทรัพยากรที่หน้าเว็บใช้
@@ -60,6 +61,22 @@ npm run test:e2e
 `types.ts` และ `demo.ts` เป็นสัญญาข้อมูลที่ใช้ร่วมกับ backend หากเปลี่ยนต้องปรับทั้งสอง repository ให้ตรงกัน
 
 ภาพธีมเป็นภาพประกอบ ลิงก์เครดิตอยู่ในส่วนท้ายเว็บ ไม่มีไฟล์รายงาน SA แผนภาพ สำรอง ฐานข้อมูลจริง หรือข้อมูลเข้าสู่ระบบส่วนตัวใน repository นี้
+
+## Water Studio
+
+เปิด `/water-ripple` หรือลิงก์ “ลองภาพระลอกน้ำ” บนหน้าร้าน เพื่อเลือกภาพ ปรับแสงและระลอกน้ำ พัก/เล่นภาพ และทดลองไฟล์ JPG, PNG หรือ WebP ในเครื่องไม่เกิน 10 MB ไม่มีการอัปโหลดไฟล์เข้า API
+
+`src/components/ui/water-ripple-image.tsx` เป็น Client Component ใช้ซ้ำได้ผ่าน `src`, `alt`, `blueish`, `scale`, `illumination`, `surfaceDistortion`, `waterDistortion`, `paused` และ `className` ให้ parent กำหนดความสูงเอง เช่น `h-[400px]` โดย canvas จะพอดีกับ container ตัวควบคุมอยู่ใน `src/components/water-ripple-demo.tsx` แยกจาก renderer ไม่ต้องเพิ่ม context provider หรือ dependency
+
+โครงการมี TypeScript และ Tailwind v4 พร้อมแล้ว ใช้วิธีคัดลอก UI เข้ามาจึงไม่จำเป็นต้องรัน shadcn CLI หรือเพิ่ม `components.json` ([เอกสาร shadcn](https://ui.shadcn.com/docs/components-json)) โฟลเดอร์ `ui` ช่วยแยก component ที่ใช้ซ้ำออกจากหน้าร้านและทำให้ path ตรงกับ component ที่นำเข้าจาก shadcn ส่วน CSS หลักยังอยู่ที่ `src/app/globals.css`
+
+เอฟเฟกต์เคารพ reduced motion และปุ่มพักเอฟเฟกต์ของเว็บ หยุดวาดเมื่ออยู่นอกหน้าจอหรือแท็บถูกซ่อน และแสดงภาพนิ่งเมื่อ WebGL ใช้งานไม่ได้ ภาพเริ่มต้นใช้ทรัพยากรของร้านใน `public/theme` จึงไม่ต้องพึ่งภาพภายนอก
+
+ทดสอบเฉพาะฟีเจอร์นี้หลังเปิด frontend (ไม่ต้องเปิด backend):
+
+```sh
+npm run test:demo -- water-ripple.spec.ts
+```
 
 ## การจัดสไตล์ด้วย Tailwind
 

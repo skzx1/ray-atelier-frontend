@@ -2,6 +2,7 @@
 import {useEffect,useLayoutEffect,useRef,useState} from 'react';
 import {ArrowDown,ArrowLeft,ArrowRight,ShieldCheck,Waves} from 'lucide-react';
 import OceanCurrent from './ocean-current';
+import Link from 'next/link';
 
 const scenes=[
  {name:'Black Diamond',label:'เสน่ห์ของลายจุดบนพื้นเข้ม',image:'/theme/ocean-ray.svg'},
@@ -90,6 +91,7 @@ export default function OceanHero({description}:{description:string}){
   <div className="hero-copy"><div className="eyebrow flex items-center gap-2.5"><Waves size={20} aria-hidden="true"/> SELECTED WITH CARE</div><h1><span className="title-mask"><span>ปลากระเบนตัวที่ใช่</span></span><span className="title-mask"><em>เริ่มต้นที่นี่</em></span></h1><p>{description}</p><button className="primary inline-flex items-center justify-center gap-2.5" onClick={collection}>เลือกชมปลาของเรา <ArrowRight size={18}/></button><div className="hero-assurance flex items-center gap-3"><ShieldCheck size={20}/><span>เลือกรายตัว · ตรวจสุขภาพก่อนแพ็ค<br/><small>ดูแลการส่งมอบในทุกขั้นตอน</small></span></div></div>
   <div className="scene-caption">{slide.previous!==null&&<div className="scene-caption-out" key={'caption-out-'+slide.revision} aria-hidden="true"><span className="scene-number">0{slide.previous+1}<small> / 0{scenes.length}</small></span><strong>{scenes[slide.previous].name}</strong><p>{scenes[slide.previous].label}</p><small>ภาพประกอบสายพันธุ์</small></div>}<div className={'scene-current-caption'+(slide.revision?' scene-caption-in':'')} key={selected}><span className="scene-number">0{selected+1}<small> / 0{scenes.length}</small></span><strong>{scene.name}</strong><p>{scene.label}</p><small>ภาพประกอบสายพันธุ์</small></div></div>
   <div className="scene-controls" role="group" aria-label="เลือกภาพสายพันธุ์"><button className="scene-arrow" aria-label="สายพันธุ์ก่อนหน้า" onClick={()=>selectScene((selected+scenes.length-1)%scenes.length,-1)}><ArrowLeft size={18}/></button>{scenes.map((item,index)=><button key={item.name} aria-label={'แสดง '+item.name} className={'scene-choice'+(selected===index?' selected':'')} aria-pressed={selected===index} onClick={()=>selectScene(index)}><span>0{index+1}</span></button>)}<button className="scene-arrow" aria-label="สายพันธุ์ถัดไป" onClick={()=>selectScene((selected+1)%scenes.length,1)}><ArrowRight size={18}/></button></div>
+  <Link href="/water-ripple" className="absolute right-6 top-6 z-10 inline-flex min-h-11 items-center gap-2 rounded-full border border-white/25 bg-[#17233e]/60 px-4 text-xs text-white no-underline backdrop-blur-sm hover:bg-[#17233e]/80 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"><Waves size={16} aria-hidden="true"/>ลองภาพระลอกน้ำ<ArrowRight size={14} aria-hidden="true"/></Link>
   <button className="scene-scroll" onClick={collection}><span className="scroll-line" aria-hidden="true"/><span>สำรวจคอลเลกชัน</span><ArrowDown size={16}/></button>
   <svg className="ocean-waves" viewBox="0 0 1600 110" preserveAspectRatio="none" aria-hidden="true"><path d="M0 17Q460 145 950 56T1600 39V110H0Z" fill="#dfe6ff"/><path d="M0 32Q480 149 960 78T1600 52V110H0Z" fill="white"/></svg>
  </section>;
