@@ -1,5 +1,7 @@
 # รัน Ray Atelier ด้วย Docker
 
+เว็บออนไลน์ใช้ Vercel Container runtime ตาม [DEPLOY-VERCEL.md](DEPLOY-VERCEL.md) ส่วนคำสั่ง Compose ด้านล่างใช้สำหรับรันในเครื่อง
+
 วางสอง repository ไว้ข้างกัน:
 
 ```text
