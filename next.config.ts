@@ -8,6 +8,7 @@ if (!['http:', 'https:'].includes(backend.protocol) || backend.username || backe
 }
 
 const config: NextConfig = {
+  output: 'standalone',
   poweredByHeader: false,
   async rewrites() {
     return [{ source: '/api/:path*', destination: `${backend.origin}/api/:path*` }];

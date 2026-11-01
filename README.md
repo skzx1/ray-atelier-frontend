@@ -2,6 +2,10 @@
 
 หน้าเว็บระบบซื้อขายปลากระเบน Ray Atelier สร้างด้วย Next.js, React, TypeScript และ Tailwind CSS v4
 
+## รันด้วย Docker
+
+วาง repo Backend ไว้ข้าง repo นี้ เปิด Docker Desktop แล้วเรียก `./scripts/start-docker.ps1` หรือเพิ่ม `-Demo` เพื่อสร้างร้านสาธิตในฐานข้อมูล Docker ที่ว่าง เปิดเว็บที่ `http://127.0.0.1:3100` ดูรายละเอียดและคำสั่งดูแลระบบใน [DOCKER.md](DOCKER.md)
+
 เว็บ Production: https://ray-atelier-lake.vercel.app
 
 API Production: https://ray-atelier-backend.vercel.app

@@ -10,6 +10,7 @@ coverage/
 # Local configuration, credentials, databases and uploads
 .env*
 !.env.example
+!.env.docker.example
 .local-data/
 .vercel/
 uploads/

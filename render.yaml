@@ -1,0 +1,38 @@
+# Docker services only. The persistent PostgreSQL connection is supplied securely at deployment.
+# Free services use public HTTPS URLs; Render Free does not accept private-network inbound traffic.
+services:
+  - type: web
+    name: ray-atelier-api
+    runtime: docker
+    repo: https://github.com/skzx1/ray-atelier-backend
+    branch: deploy/render-docker
+    region: singapore
+    plan: free
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    healthCheckPath: /api/health
+    autoDeployTrigger: "off"
+    envVars:
+      - key: PORT
+        value: "10000"
+      - key: DATABASE_URL
+        sync: false
+      - key: APP_URL
+        sync: false
+
+  - type: web
+    name: ray-atelier-web
+    runtime: docker
+    repo: https://github.com/skzx1/ray-atelier-frontend
+    branch: deploy/render-docker
+    region: singapore
+    plan: free
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    healthCheckPath: /
+    autoDeployTrigger: "off"
+    envVars:
+      - key: PORT
+        value: "10000"
+      - key: BACKEND_URL
+        sync: false

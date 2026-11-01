@@ -1,0 +1,90 @@
+name: ray-atelier-docker
+
+services:
+  db:
+    image: postgres:17-bookworm
+    environment:
+      POSTGRES_USER: ray_atelier
+      POSTGRES_DB: ray_atelier
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Run scripts/start-docker.ps1 first}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ray_atelier -d ray_atelier"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+    restart: unless-stopped
+
+  migrate:
+    image: ray-atelier-backend-tools:local
+    build:
+      context: ../ray-atelier-backend
+      target: tools
+    environment:
+      DATABASE_URL: postgresql://ray_atelier:${POSTGRES_PASSWORD}@db:5432/ray_atelier
+    depends_on:
+      db:
+        condition: service_healthy
+    init: true
+    restart: "no"
+
+  backend:
+    image: ray-atelier-backend:local
+    build:
+      context: ../ray-atelier-backend
+      target: runner
+    environment:
+      DATABASE_URL: postgresql://ray_atelier:${POSTGRES_PASSWORD}@db:5432/ray_atelier
+      APP_URL: http://127.0.0.1:${FRONTEND_PORT:-3100}
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:4000/api/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 10s
+      timeout: 5s
+      start_period: 20s
+      retries: 12
+    init: true
+    restart: unless-stopped
+
+  frontend:
+    image: ray-atelier-frontend:local
+    build:
+      context: .
+      target: runner
+      args:
+        BACKEND_URL: http://backend:4000
+    ports:
+      - "127.0.0.1:${FRONTEND_PORT:-3100}:3000"
+    depends_on:
+      backend:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3000/').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 10s
+      timeout: 5s
+      start_period: 20s
+      retries: 12
+    init: true
+    restart: unless-stopped
+
+  tools:
+    image: ray-atelier-backend-tools:local
+    build:
+      context: ../ray-atelier-backend
+      target: tools
+    profiles: ["tools"]
+    environment:
+      DATABASE_URL: postgresql://ray_atelier:${POSTGRES_PASSWORD}@db:5432/ray_atelier
+    volumes:
+      - private_setup:/app/.local-data
+    depends_on:
+      db:
+        condition: service_healthy
+    init: true
+
+volumes:
+  postgres_data:
+  private_setup:
