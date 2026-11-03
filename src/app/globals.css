@@ -14,6 +14,7 @@
 @import "../styles/store-header.css";
 @import "../styles/water-landing.css";
 @import "../styles/photos.css";
+@import "../styles/report-print.css";
 
 @theme inline {
   --color-ink: var(--ink);
