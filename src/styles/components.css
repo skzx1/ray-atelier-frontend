@@ -439,6 +439,11 @@ small {
   @apply text-[length:11px] text-muted mt-[7px] flex gap-[7px];
 }
 
+.fish-content>.fish-note {
+  display: block;
+  line-height: 1.6;
+}
+
 .fish-bottom {
   @apply mt-[17px] pt-[14px] [border-top:1px_solid_#edf0e9];
 }
