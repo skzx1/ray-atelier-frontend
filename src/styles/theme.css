@@ -172,27 +172,6 @@ body {
   @apply absolute bottom-[-1px] left-0 w-full h-[100px] z-[2];
 }
 
-.demo-entry {
-  @apply pt-[10px] mb-[42px];
-}
-
-.demo-account {
-  @apply [background:#f7f7ff] border-[#e0e2f3];
-  @apply rounded-[18px];
-}
-
-.seller-demo {
-  @apply [background:#edf0ff];
-}
-
-.demo-account code {
-  @apply text-[#5352a4];
-}
-
-.demo-entry h2 {
-  @apply text-[#4d4b9b];
-}
-
 .section-title h2 {
   @apply text-[#4d4b9b];
 }
@@ -548,16 +527,7 @@ tr:hover td {
   .ocean-waves {
     @apply h-[55px];
   }
-  .demo-entry {
-    @apply pt-0 mb-[30px];
-  }
-  .demo-entry h2 {
-    @apply text-[length:22px];
-  }
-  .demo-account {
-    @apply rounded-[14px];
-  }
-  .fish-card {
+.fish-card {
     @apply rounded-[13px];
   }
   .how {
@@ -649,30 +619,6 @@ body {
 
 .hero-assurance small {
   @apply text-[length:12px];
-}
-
-.demo-entry>div>p {
-  @apply text-[length:14px];
-}
-
-.demo-account>strong {
-  @apply text-[length:19px];
-}
-
-.demo-account code {
-  @apply text-[length:14px];
-}
-
-.demo-account>small {
-  @apply text-[length:12px];
-}
-
-.demo-account>button {
-  @apply text-[length:13px];
-}
-
-.demo-account>svg {
-  @apply w-[30px] h-[30px];
 }
 
 .service-strip {
@@ -942,10 +888,6 @@ td small {
   @apply text-[length:14px];
 }
 
-.demo-banner {
-  @apply text-[length:12px];
-}
-
 footer {
   @apply text-[length:13px];
 }
@@ -991,22 +933,7 @@ footer>small {
   .ocean-hero {
     @apply min-h-[725px];
   }
-  .demo-entry>div>p {
-    @apply text-[length:12px];
-  }
-  .demo-account>strong {
-    @apply text-[length:16px];
-  }
-  .demo-account code {
-    @apply text-[length:12px];
-  }
-  .demo-account>small {
-    @apply text-[length:11px] leading-[1.8];
-  }
-  .demo-account>button {
-    @apply text-[length:12px] flex-wrap;
-  }
-  .service-strip {
+.service-strip {
     @apply text-[length:12px];
   }
   .section-title {
@@ -1189,10 +1116,7 @@ footer>small {
   .toast {
     @apply text-[length:13px];
   }
-  .demo-banner {
-    @apply text-[length:11px];
-  }
-  .service-strip>span {
+.service-strip>span {
     @apply text-[length:12px];
   }
   footer>p {

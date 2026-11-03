@@ -63,10 +63,6 @@
   @apply relative z-[1];
 }
 
-.account-page>.demo-banner {
-  @apply relative z-[1];
-}
-
 .account-page>.account-layout {
   @apply relative z-[1];
 }
@@ -141,10 +137,6 @@
 }
 
 .add-button {
-  transition: transform .22s ease,box-shadow .22s ease,background .22s ease;
-}
-
-.demo-account {
   transition: transform .22s ease,box-shadow .22s ease,background .22s ease;
 }
 
@@ -388,11 +380,7 @@
     transform: translateY(-6px);
     @apply [box-shadow:0_16px_40px_#5653b11c];
   }
-  .demo-account:hover {
-    transform: translateY(-4px);
-    @apply [box-shadow:0_12px_30px_#5653b115];
-  }
-  .add-button:hover {
+.add-button:hover {
     transform: rotate(6deg) scale(1.08);
   }
   .icon-button:hover {

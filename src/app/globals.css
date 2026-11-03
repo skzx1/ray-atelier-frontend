@@ -13,6 +13,7 @@
 @import "../styles/login.css";
 @import "../styles/store-header.css";
 @import "../styles/water-landing.css";
+@import "../styles/photos.css";
 
 @theme inline {
   --color-ink: var(--ink);

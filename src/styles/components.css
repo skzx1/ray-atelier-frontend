@@ -1193,10 +1193,6 @@ tr:hover td {
   @apply flex text-[#c4d3bc];
 }
 
-.demo-banner {
-  @apply p-[10px] text-center [background:#fff3d6] text-[#8b7448] text-[length:11px];
-}
-
 .error-banner {
   @apply p-[18px_5.5%] [background:#fbefec] text-danger flex gap-[12px] items-center;
 }
@@ -1637,10 +1633,7 @@ tr:hover td {
   .toast {
     @apply bottom-[14px] p-[13px_16px] text-[length:11px];
   }
-  .demo-banner {
-    @apply text-[length:10px];
-  }
-  .empty {
+.empty {
     @apply min-h-[230px] p-[40px_20px];
   }
   .empty h3 {
@@ -1734,88 +1727,10 @@ tr:hover td {
   }
 }
 
-.demo-entry {
-  @apply max-w-[1175px] m-[0_auto_40px] grid-cols-[1.15fr_1fr_1fr] gap-[22px] p-[26px_0];
-}
-
-.demo-entry h2 {
-  @apply text-[length:25px];
-}
-
-.demo-entry>div>p {
-  @apply text-[length:12px] text-muted m-[10px_0] leading-[1.9];
-}
-
-.demo-account {
-  @apply [border:1px_solid_var(--line)] p-[23px];
-  @apply rounded-[12px] [background:var(--paper)];
-}
-
-.demo-account>svg {
-  @apply text-brand mb-[14px];
-}
-
-.demo-account>strong {
-  @apply text-[length:17px];
-}
-
-.demo-account code {
-  @apply text-[length:12px] text-brand [overflow-wrap:anywhere];
-}
-
-.demo-account>small {
-  @apply text-[length:10px] text-muted m-[5px_0_17px] [overflow-wrap:anywhere];
-}
-
-.demo-account>button {
-  @apply w-full text-[length:11px];
-}
-
-.seller-demo {
-  @apply [background:#edf2e8];
-}
-
-.demo-banner {
-  @apply leading-[1.8] p-[10px_5%];
-}
-
 @media (max-width:1250px) {
-  .demo-entry {
-    @apply m-[0_5.5%_30px];
-  }
 }
 
 @media (max-width:760px) {
-  .demo-entry {
-    @apply grid-cols-[1fr_1fr] gap-[12px] m-[0_5%_25px] p-[15px_0];
-  }
-  .demo-entry>div:first-child {
-    @apply [grid-column:1/-1];
-  }
-  .demo-entry h2 {
-    @apply text-[length:22px];
-  }
-  .demo-account {
-    @apply p-[15px] min-w-0;
-  }
-  .demo-account>strong {
-    @apply text-[length:14px];
-  }
-  .demo-entry>div>p {
-    @apply text-[length:10px];
-  }
-  .demo-account code {
-    @apply text-[length:10px];
-  }
-  .demo-account>small {
-    @apply text-[length:9px];
-  }
-  .demo-account>button {
-    @apply p-[10px_6px] gap-[5px] text-[length:10px];
-  }
-  .demo-account>button svg {
-    @apply w-[13px];
-  }
 }
 
 .account-page {

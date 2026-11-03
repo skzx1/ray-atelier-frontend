@@ -22,10 +22,6 @@
   @apply rounded-[24px] text-[#edf4ff];
 }
 
-.login-ocean .demo-banner {
-  @apply [background:#eff2ffed] text-[#555175] [border-bottom:1px_solid_#d6dfff55];
-}
-
 .login-ocean .account-layout {
   @apply max-w-[1240px] grid-cols-[minmax(0,1fr)_440px] gap-[75px] min-h-[calc(100svh_-_155px)] p-[55px_40px_65px];
 }

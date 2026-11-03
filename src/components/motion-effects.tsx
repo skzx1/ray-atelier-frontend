@@ -9,7 +9,7 @@ export default function MotionEffects(){
  useEffect(()=>{
   const seen=new WeakSet<Element>();let frame=0;
   const observer=new IntersectionObserver(entries=>{for(const entry of entries)if(entry.isIntersecting){entry.target.classList.add('reveal-once');observer.unobserve(entry.target);}},{threshold:.08});
-  function scan(){for(const element of document.querySelectorAll('.fish-card:not(.skeleton),.demo-account,.how-step,.metric,.species-card,.panel')){
+  function scan(){for(const element of document.querySelectorAll('.fish-card:not(.skeleton),.how-step,.metric,.species-card,.panel')){
    if(seen.has(element))continue;seen.add(element);
    const index=element.parentElement?Array.from(element.parentElement.children).indexOf(element):0;
    (element as HTMLElement).style.setProperty('--enter-delay',Math.min(index%4,3)*70+'ms');observer.observe(element);
