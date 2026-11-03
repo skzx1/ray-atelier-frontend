@@ -13,13 +13,24 @@
 .print-report-sheet h3{margin:22px 0 8px;font-size:11pt;font-weight:700;color:#111;break-after:avoid}
 .print-report-table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:11pt}
 .print-report-table th,.print-report-table td{padding:9px 12px;border:1px solid #333;vertical-align:middle;overflow-wrap:anywhere;white-space:normal;background:white;color:#111}
-.print-report-table:not(.print-report-stock) thead th:first-child{width:70%}
+.print-report-table:not(.print-report-stock):not(.print-report-orders) thead th:first-child{width:70%}
 .print-report-table thead th{background:#f5f5f5;text-align:center;font-weight:700;white-space:normal}
 .print-report-table tbody th{font-weight:400;text-align:left}
 .print-report-table .print-report-number{text-align:right;font-variant-numeric:tabular-nums}
 .print-report-table .print-report-total th,.print-report-table .print-report-total td{font-weight:700}
 .print-report-stock th:first-child{width:45%}
 .print-report-stock th:last-child{width:20%}
+.print-report-filters{margin:0 0 14px;font-size:10pt}
+.print-report-orders{font-size:9pt}
+.print-report-orders th,.print-report-orders td{padding:8px 6px;font-size:9pt;line-height:1.6}
+.print-report-orders th:nth-child(1){width:17%}
+.print-report-orders th:nth-child(2){width:18%}
+.print-report-orders th:nth-child(3){width:20%}
+.print-report-orders th:nth-child(4){width:13%}
+.print-report-orders th:nth-child(5){width:15%}
+.print-report-orders th:nth-child(6){width:17%}
+.print-report-orders tfoot{display:table-row-group}
+.print-report-orders tfoot th{text-align:right}
 .print-report-count{margin:8px 0 20px;font-size:10pt}
 .print-report-note{display:block;margin:28px 0 0;padding:0;border:0;border-radius:0;background:transparent;color:#333;font-size:9pt;line-height:1.7;break-inside:avoid}
 .print-report-message{min-height:0}
@@ -39,4 +50,5 @@ body:has(.print-report-page)>.motion-toggle{display:none}
  .print-report-table thead th{background:white}
  .print-report-table th,.print-report-table td{padding:9px 12px;font-size:11pt}
  .print-report-note{position:static;width:auto}
+ .print-report-orders th,.print-report-orders td{padding:8px 6px;font-size:9pt}
 }
